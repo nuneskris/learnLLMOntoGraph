@@ -1,0 +1,18 @@
+{
+  "proposals": [
+    {
+      "entity": "agr_voltcells_cells",
+      "property": "leadTimeDays",
+      "keep_value": null,
+      "reasoning": "The email (2026-03-20) says the lead time rises from 21 to 28 days effective 1 April 2026, so both values are true at different times. The graph likely needs a time-bounded value rather than a single one.",
+      "needs_human": true
+    },
+    {
+      "entity": "sh_1042",
+      "property": "status",
+      "keep_value": "delayed",
+      "reasoning": "The dated supplier email (2026-03-20) says the status is 'now' delayed, which supersedes the undated overview's 'in transit'.",
+      "needs_human": false
+    }
+  ]
+}

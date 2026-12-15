@@ -1,0 +1,190 @@
+{
+  "matches": [
+    {
+      "reference_term": "Facility",
+      "draft_term": "Facility",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Item",
+      "draft_term": "Product",
+      "relation": "equivalent",
+      "note": "Draft Product is the top-level item class covering components and finished products."
+    },
+    {
+      "reference_term": "Location",
+      "draft_term": "Location",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Manufacturer",
+      "draft_term": "Manufacturer",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Organization",
+      "draft_term": "Organization",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Part",
+      "draft_term": "Component",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Plant",
+      "draft_term": "Plant",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Product",
+      "draft_term": "FinishedProduct",
+      "relation": "equivalent",
+      "note": "The reference Product, as opposed to Part, corresponds to the draft FinishedProduct."
+    },
+    {
+      "reference_term": "Shipment",
+      "draft_term": "Shipment",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Supplier",
+      "draft_term": "Supplier",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "SupplyAgreement",
+      "draft_term": "SupplyAgreement",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Warehouse",
+      "draft_term": "Warehouse",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "country",
+      "draft_term": "countryName",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "leadTimeDays",
+      "draft_term": "leadTimeDays",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "name",
+      "draft_term": "organizationName",
+      "relation": "draft_is_narrower",
+      "note": "The draft splits name into per-class properties (organizationName, facilityName, productName)."
+    },
+    {
+      "reference_term": "quantity",
+      "draft_term": "shippedQuantity",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "shipDate",
+      "draft_term": "departureDate",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "sku",
+      "draft_term": "sku",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "status",
+      "draft_term": "shipmentStatus",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "carries",
+      "draft_term": "shipsProduct",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "coversPart",
+      "draft_term": "coversProduct",
+      "relation": "draft_is_broader",
+      "note": "The draft range is Product rather than only parts."
+    },
+    {
+      "reference_term": "hasAgreement",
+      "draft_term": "agreementSupplier",
+      "relation": "related",
+      "note": "The draft property runs in the inverse direction (SupplyAgreement -> Supplier)."
+    },
+    {
+      "reference_term": "hasComponent",
+      "draft_term": "hasComponent",
+      "relation": "draft_is_broader",
+      "note": "The draft range is Product rather than Part."
+    },
+    {
+      "reference_term": "locatedIn",
+      "draft_term": "locatedIn",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "manufactures",
+      "draft_term": "assembledAt",
+      "relation": "related",
+      "note": "The draft links products to plants, not to manufacturers."
+    },
+    {
+      "reference_term": "operates",
+      "draft_term": "operatedBy",
+      "relation": "related",
+      "note": "The draft property is the inverse of operates."
+    },
+    {
+      "reference_term": "shipsFrom",
+      "draft_term": "shippedFrom",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "shipsTo",
+      "draft_term": "shippedTo",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "stores",
+      "draft_term": "stores",
+      "relation": "draft_is_broader",
+      "note": "The draft domain is Facility rather than only Warehouse."
+    },
+    {
+      "reference_term": "suppliedBy",
+      "draft_term": "agreementSupplier",
+      "relation": "related",
+      "note": "The draft links suppliers only through agreements."
+    },
+    {
+      "reference_term": "supplies",
+      "draft_term": null,
+      "relation": "none",
+      "note": "The draft has no direct Supplier-to-part property."
+    }
+  ]
+}

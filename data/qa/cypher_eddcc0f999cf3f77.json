@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (o:Organization)-[r:OPERATES]->(f:Facility) WHERE toLower(o.name) CONTAINS 'acme' OR any(a IN coalesce(o.aliases, []) WHERE toLower(a) CONTAINS 'acme') OPTIONAL MATCH (f)-[:LOCATED_IN]->(c:City) OPTIONAL MATCH (c)-[:IN_COUNTRY]->(k:Country) RETURN o.name AS organization, f.name AS facility, [l IN labels(f) WHERE l IN ['Plant','Warehouse']] AS facilityType, c.name AS city, k.name AS country, r.sources AS sources ORDER BY country, facility",
+  "explanation": "Finds facilities operated by the organization matching 'Acme', then walks to each facility's city and country, returning the operates-relationship sources."
+}

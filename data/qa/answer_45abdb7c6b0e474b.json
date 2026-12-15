@@ -1,0 +1,7 @@
+{
+  "answer": "One shipment headed to the Acme plant in Lyon is not yet delivered: SH-1042, shipped 2026-03-03 from the VoltCells warehouse in Wrocław. It carries 20,000 Li-ion 21700 cells (SKU CL-21700). Its status is \"delayed\" rather than strictly \"in transit\". These facts come from the email and story documents.",
+  "sources": [
+    "email",
+    "story"
+  ]
+}

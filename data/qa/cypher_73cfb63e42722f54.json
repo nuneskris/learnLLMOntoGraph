@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Supplier)-[r:SUPPLIES]->(p:Part) WITH p, collect(DISTINCT s) AS suppliers, collect(r) AS rels WHERE size(suppliers) = 1 WITH p, suppliers[0] AS s, rels RETURN p.name AS part, p.sku AS sku, s.name AS supplier, p.sources AS sources, [x IN rels | x.via] AS via ORDER BY part",
+  "explanation": "Groups SUPPLIES relationships by part and keeps parts with exactly one distinct supplier, returning the part, its single supplier, the part's sources and the derivation path (via) of the supply link."
+}

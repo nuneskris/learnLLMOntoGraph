@@ -1,0 +1,4 @@
+{
+  "verdict": "correct",
+  "reason": "The answer gives the same shipment, SH-1042, with the same delayed status, cargo (Li-ion 21700 cells) and quantity (20,000) as the reference, plus extra context that does not conflict with it."
+}

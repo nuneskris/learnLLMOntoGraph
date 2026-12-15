@@ -1,0 +1,24 @@
+[project]
+name = "ontograph"
+version = "0.1.0"
+description = "Learning project: LLM + OWL ontology + property graph (Neo4j)"
+requires-python = ">=3.11"
+dependencies = [
+    "rdflib>=7.0",        # OWL/RDF parsing + SPARQL
+    "owlrl>=7.0",         # OWL 2 RL reasoner (shows what OWL infers)
+    "neo4j>=5.20",        # property graph driver (Module 5+)
+    "anthropic>=0.70",    # Claude API (Module 2+)
+    "pydantic>=2.7",      # typed extraction schemas
+    "python-dotenv>=1.0",
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "pyshacl>=0.26",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ontograph"]

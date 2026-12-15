@@ -1,0 +1,7 @@
+{
+  "answer": "Two warehouses store Li-ion cells (item: Li-ion cell 21700): the VoltCells warehouse in Poznań (city: Poznań), per the \"email\" source, and the VoltCells warehouse in Wrocław (city: Wrocław), per the \"story\" source.",
+  "sources": [
+    "email",
+    "story"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment)-[t:SHIPS_TO]->(pl:Plant) WHERE toLower(pl.name) CONTAINS 'lyon' AND toLower(s.status) CONTAINS 'transit' OPTIONAL MATCH (s)-[c:CARRIES]->(p:Part) RETURN s.name AS shipment, s.status AS status, s.shipDate AS shipDate, s.quantity AS quantity, pl.name AS plant, collect(DISTINCT p.name) AS parts, s.sources AS sources, t.sources AS shipsToSources",
+  "explanation": "Finds shipments whose status contains 'transit' and that ship to a plant whose name contains 'Lyon', and lists the parts each one carries along with the supporting sources."
+}

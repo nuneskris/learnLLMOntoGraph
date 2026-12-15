@@ -1,0 +1,304 @@
+{
+  "classes": [
+    {
+      "name": "Company",
+      "parent": null,
+      "description": "A legal business organization, e.g. a manufacturer or supplier."
+    },
+    {
+      "name": "Supplier",
+      "parent": "Company",
+      "description": "A company that offers items for supply to other companies."
+    },
+    {
+      "name": "Item",
+      "parent": null,
+      "description": "Any physical thing that can be built, supplied, stored or shipped."
+    },
+    {
+      "name": "Product",
+      "parent": "Item",
+      "description": "A finished, sellable item such as an e-bike model."
+    },
+    {
+      "name": "Part",
+      "parent": "Item",
+      "description": "A component or material used to build other items, e.g. Li-ion cells."
+    },
+    {
+      "name": "SupplyOffer",
+      "parent": null,
+      "description": "Reified supplier-item relationship: a supplier's offering of a specific item, carrying attributes such as lead time."
+    },
+    {
+      "name": "Facility",
+      "parent": null,
+      "description": "A physical site operated by a company."
+    },
+    {
+      "name": "Warehouse",
+      "parent": "Facility",
+      "description": "A facility used to store items."
+    },
+    {
+      "name": "Plant",
+      "parent": "Facility",
+      "description": "A facility where items are manufactured or assembled."
+    },
+    {
+      "name": "City",
+      "parent": null,
+      "description": "A city in which facilities are located."
+    },
+    {
+      "name": "Country",
+      "parent": null,
+      "description": "A country containing cities."
+    },
+    {
+      "name": "Shipment",
+      "parent": null,
+      "description": "A movement of items from an origin facility to a destination facility."
+    }
+  ],
+  "object_properties": [
+    {
+      "name": "hasComponent",
+      "domain": "Item",
+      "range": "Item",
+      "transitive": true,
+      "functional": false,
+      "description": "Bill-of-materials link: the subject item contains the object item, directly or (via transitivity) indirectly."
+    },
+    {
+      "name": "offeredBy",
+      "domain": "SupplyOffer",
+      "range": "Supplier",
+      "transitive": false,
+      "functional": true,
+      "description": "The supplier making this supply offer."
+    },
+    {
+      "name": "offersItem",
+      "domain": "SupplyOffer",
+      "range": "Item",
+      "transitive": false,
+      "functional": true,
+      "description": "The item supplied under this supply offer."
+    },
+    {
+      "name": "operatedBy",
+      "domain": "Facility",
+      "range": "Company",
+      "transitive": false,
+      "functional": true,
+      "description": "The company operating the facility."
+    },
+    {
+      "name": "locatedIn",
+      "domain": "Facility",
+      "range": "City",
+      "transitive": false,
+      "functional": true,
+      "description": "The city where the facility is located."
+    },
+    {
+      "name": "inCountry",
+      "domain": "City",
+      "range": "Country",
+      "transitive": false,
+      "functional": true,
+      "description": "The country the city belongs to."
+    },
+    {
+      "name": "stores",
+      "domain": "Warehouse",
+      "range": "Item",
+      "transitive": false,
+      "functional": false,
+      "description": "An item kept in stock at the warehouse."
+    },
+    {
+      "name": "originFacility",
+      "domain": "Shipment",
+      "range": "Facility",
+      "transitive": false,
+      "functional": true,
+      "description": "The facility the shipment departed from."
+    },
+    {
+      "name": "destinationFacility",
+      "domain": "Shipment",
+      "range": "Facility",
+      "transitive": false,
+      "functional": true,
+      "description": "The facility the shipment is headed to."
+    },
+    {
+      "name": "carriesItem",
+      "domain": "Shipment",
+      "range": "Item",
+      "transitive": false,
+      "functional": false,
+      "description": "An item carried by the shipment."
+    }
+  ],
+  "datatype_properties": [
+    {
+      "name": "itemName",
+      "domain": "Item",
+      "datatype": "string",
+      "description": "Human-readable name of the item, e.g. 'E-Bike X1', 'Li-ion cell'."
+    },
+    {
+      "name": "companyName",
+      "domain": "Company",
+      "datatype": "string",
+      "description": "Name of the company, e.g. 'VoltCells', 'Acme Bikes'."
+    },
+    {
+      "name": "facilityName",
+      "domain": "Facility",
+      "datatype": "string",
+      "description": "Name of the facility, e.g. 'Lyon plant'."
+    },
+    {
+      "name": "cityName",
+      "domain": "City",
+      "datatype": "string",
+      "description": "Name of the city."
+    },
+    {
+      "name": "countryName",
+      "domain": "Country",
+      "datatype": "string",
+      "description": "Name of the country."
+    },
+    {
+      "name": "leadTimeDays",
+      "domain": "SupplyOffer",
+      "datatype": "integer",
+      "description": "Lead time in days for the supplier to deliver the item."
+    },
+    {
+      "name": "shipmentStatus",
+      "domain": "Shipment",
+      "datatype": "string",
+      "description": "Current status, e.g. 'planned', 'in transit', 'delivered'."
+    },
+    {
+      "name": "departureDate",
+      "domain": "Shipment",
+      "datatype": "date",
+      "description": "Date the shipment left its origin facility."
+    }
+  ],
+  "question_coverage": [
+    {
+      "question": "Which suppliers provide parts used, directly or indirectly, in the E-Bike X1?",
+      "terms_used": [
+        "Product",
+        "itemName",
+        "hasComponent",
+        "SupplyOffer",
+        "offersItem",
+        "offeredBy",
+        "Supplier"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which products are at risk if VoltCells stops delivering?",
+      "terms_used": [
+        "Supplier",
+        "companyName",
+        "SupplyOffer",
+        "offeredBy",
+        "offersItem",
+        "hasComponent",
+        "Product"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What is the lead time of each part in the E-Bike X1, and which is the longest?",
+      "terms_used": [
+        "Product",
+        "itemName",
+        "hasComponent",
+        "Part",
+        "SupplyOffer",
+        "offersItem",
+        "leadTimeDays"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which parts have only one supplier (single-source risk)?",
+      "terms_used": [
+        "Part",
+        "SupplyOffer",
+        "offersItem",
+        "offeredBy",
+        "Supplier"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which warehouses store Li-ion cells, and in which city are they?",
+      "terms_used": [
+        "Warehouse",
+        "stores",
+        "Part",
+        "itemName",
+        "locatedIn",
+        "City",
+        "cityName"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which shipments are in transit to the Lyon plant, and what do they carry?",
+      "terms_used": [
+        "Shipment",
+        "shipmentStatus",
+        "destinationFacility",
+        "Plant",
+        "facilityName",
+        "carriesItem",
+        "Item"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which facilities does Acme Bikes operate, and in which countries?",
+      "terms_used": [
+        "Facility",
+        "operatedBy",
+        "Company",
+        "companyName",
+        "locatedIn",
+        "City",
+        "inCountry",
+        "Country"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which shipments left a facility in Poland in March 2026?",
+      "terms_used": [
+        "Shipment",
+        "originFacility",
+        "Facility",
+        "locatedIn",
+        "City",
+        "inCountry",
+        "Country",
+        "countryName",
+        "departureDate"
+      ],
+      "answerable": true
+    }
+  ],
+  "design_notes": "Product and Part share a parent Item so a single transitive hasComponent property models multi-level bills of materials (direct and indirect use). Lead time depends on both supplier and item, so the supplier-item link is reified as SupplyOffer; single-source risk is a count of distinct suppliers across offers per part, and the longest lead time per part can be taken as max over its offers. Specific entities (E-Bike X1, VoltCells, Acme Bikes, Lyon plant, Li-ion cells, Poland) are individuals, not classes. Location is normalized Facility->City->Country so both city and country questions are answered without duplication. Shipment status is a simple string; per-line quantities and stock levels were omitted because no question needs them (they would require ShipmentLine/StockLevel classes)."
+}

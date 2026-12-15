@@ -1,0 +1,190 @@
+{
+  "matches": [
+    {
+      "reference_term": "Facility",
+      "draft_term": "Facility",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Item",
+      "draft_term": "Item",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Location",
+      "draft_term": "City",
+      "relation": "draft_is_narrower",
+      "note": "Draft models location as City (with Country), a more specific notion."
+    },
+    {
+      "reference_term": "Manufacturer",
+      "draft_term": "Manufacturer",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Organization",
+      "draft_term": "Organization",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Part",
+      "draft_term": "Part",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Plant",
+      "draft_term": "Plant",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Product",
+      "draft_term": "Product",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Shipment",
+      "draft_term": "Shipment",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Supplier",
+      "draft_term": "Supplier",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "SupplyAgreement",
+      "draft_term": "SupplyAgreement",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "Warehouse",
+      "draft_term": "Warehouse",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "country",
+      "draft_term": "cityInCountry",
+      "relation": "related",
+      "note": "Draft reifies country as a class linked from City rather than a literal on Location."
+    },
+    {
+      "reference_term": "leadTimeDays",
+      "draft_term": "leadTimeDays",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "name",
+      "draft_term": "organizationName",
+      "relation": "draft_is_narrower",
+      "note": "Draft splits generic name into per-class name properties."
+    },
+    {
+      "reference_term": "quantity",
+      "draft_term": "carriedQuantity",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "shipDate",
+      "draft_term": "departureDate",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "sku",
+      "draft_term": "sku",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "status",
+      "draft_term": "shipmentStatus",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "carries",
+      "draft_term": "carriesItem",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "coversPart",
+      "draft_term": "agreementPart",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "hasAgreement",
+      "draft_term": "agreementSupplier",
+      "relation": "related",
+      "note": "Inverse direction: draft links agreement to supplier."
+    },
+    {
+      "reference_term": "hasComponent",
+      "draft_term": "hasComponent",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "locatedIn",
+      "draft_term": "facilityLocatedIn",
+      "relation": "draft_is_narrower",
+      "note": "Draft range is City rather than general Location."
+    },
+    {
+      "reference_term": "manufactures",
+      "draft_term": "producesItem",
+      "relation": "related",
+      "note": "Draft relates Plant to Item rather than Manufacturer to Product."
+    },
+    {
+      "reference_term": "operates",
+      "draft_term": "operatedBy",
+      "relation": "related",
+      "note": "Inverse direction of the same relation."
+    },
+    {
+      "reference_term": "shipsFrom",
+      "draft_term": "shipmentOrigin",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "shipsTo",
+      "draft_term": "shipmentDestination",
+      "relation": "equivalent",
+      "note": ""
+    },
+    {
+      "reference_term": "stores",
+      "draft_term": "storesItem",
+      "relation": "draft_is_broader",
+      "note": "Draft domain is any Facility, not only Warehouse."
+    },
+    {
+      "reference_term": "suppliedBy",
+      "draft_term": "agreementSupplier",
+      "relation": "related",
+      "note": "Draft links agreements to suppliers; reference property has unspecified domain/range."
+    },
+    {
+      "reference_term": "supplies",
+      "draft_term": null,
+      "relation": "none",
+      "note": "Draft only captures supply indirectly via SupplyAgreement."
+    }
+  ]
+}

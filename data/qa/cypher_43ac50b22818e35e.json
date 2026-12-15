@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment)-[:SHIPS_TO]->(f:Plant) OPTIONAL MATCH (f)-[:LOCATED_IN]->(c:City) WITH s, f, c WHERE (toLower(f.name) CONTAINS 'lyon' OR any(a IN coalesce(f.aliases, []) WHERE toLower(a) CONTAINS 'lyon') OR toLower(coalesce(c.name, '')) CONTAINS 'lyon') AND (s.status IS NULL OR toLower(s.status) <> 'delivered') OPTIONAL MATCH (s)-[:CARRIES]->(i:Item) OPTIONAL MATCH (s)-[:SHIPS_FROM]->(src:Facility) RETURN s.name AS shipment, s.status AS status, s.shipDate AS shipDate, src.name AS shipsFrom, f.name AS shipsTo, i.name AS item, i.sku AS sku, s.quantity AS quantity, s.sources AS sources ORDER BY s.shipDate",
+  "explanation": "Finds shipments going to the plant in Lyon whose status is not 'delivered' (delayed or unknown), so they are treated as in transit. It returns each shipment with the item it carries, the quantity, its origin and its source documents."
+}

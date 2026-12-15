@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (p:Part) OPTIONAL MATCH (p)<-[:SUPPLIES]-(s:Supplier) WITH p, collect(DISTINCT s) AS sups WHERE size(sups) = 1 WITH p, sups[0] AS s MATCH (s)-[r:SUPPLIES]->(p) RETURN p.name AS part, s.name AS onlySupplier, p.sources AS partSources, r.sources AS sources ORDER BY part",
+  "explanation": "For each part, collects the distinct suppliers via the SUPPLIES relationship and keeps parts with exactly one supplier, returning that supplier and the supporting sources."
+}

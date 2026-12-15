@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment)-[:SHIPS_FROM]->(f:Facility)-[:LOCATED_IN]->(c:City)-[:IN_COUNTRY]->(co:Country) WHERE toLower(co.name) CONTAINS 'poland' AND s.shipDate >= date('2026-03-01') AND s.shipDate < date('2026-04-01') OPTIONAL MATCH (s)-[:CARRIES]->(i:Item) OPTIONAL MATCH (s)-[:SHIPS_TO]->(t:Facility) RETURN s.name AS shipment, s.shipDate AS shipDate, s.status AS status, s.quantity AS quantity, i.name AS item, f.name AS fromFacility, c.name AS fromCity, t.name AS toFacility, s.sources AS sources ORDER BY shipDate",
+  "explanation": "Walks from each shipment to its origin facility, city and country, keeps those whose origin is in Poland with a ship date in March 2026, and returns the shipment details with sources."
+}

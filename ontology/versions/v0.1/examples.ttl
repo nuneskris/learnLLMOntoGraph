@@ -1,0 +1,31 @@
+@prefix sc:  <http://example.org/supplychain#> .
+@prefix ex:  <http://example.org/data#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# A handful of hand-written facts ("individuals") used in Module 1
+# to see what an OWL reasoner adds. Notice how little is stated:
+# no ex:Acme a sc:Organization, no suppliedBy, no indirect components.
+
+ex:Acme        a sc:Manufacturer ; sc:name "Acme Bikes" ;
+               sc:manufactures ex:EBike ;
+               sc:operates ex:AcmePlant .
+
+# Note: we do NOT state "VoltCells supplies Cell". We state the agreement,
+# and the property chain lets the reasoner derive the shortcut.
+ex:VoltCells   a sc:Supplier ; sc:name "VoltCells Ltd" ;
+               sc:hasAgreement ex:AgreementVC1 .
+ex:AgreementVC1 a sc:SupplyAgreement ; sc:coversPart ex:Cell ; sc:leadTimeDays 21 .
+
+ex:EBike       a sc:Product ; sc:name "E-Bike X1" ; sc:sku "EB-X1" ;
+               sc:hasComponent ex:BatteryPack .
+ex:BatteryPack a sc:Part ; sc:name "Battery Pack 500Wh" ; sc:sku "BP-500" ;
+               sc:hasComponent ex:Cell .
+ex:Cell        a sc:Part ; sc:name "Li-ion Cell 21700" ; sc:sku "CL-21700" .
+
+ex:AcmePlant   a sc:Plant ; sc:name "Acme Plant Lyon" ; sc:locatedIn ex:Lyon .
+ex:Lyon        a sc:Location ; sc:name "Lyon" ; sc:country "France" .
+
+# A deliberately sloppy fact: 'stores' has domain Warehouse,
+# so a reasoner will *infer* that AcmePlant is a Warehouse too.
+# (Open world: OWL infers, it does not reject. Remember this in Module 4.)
+ex:AcmePlant   sc:stores ex:Cell .

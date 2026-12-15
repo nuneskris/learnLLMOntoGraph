@@ -1,0 +1,198 @@
+@prefix ex: <http://example.org/data#> .
+@prefix sc: <http://example.org/supplychain#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:acme_bikes a sc:Manufacturer ;
+    sc:manufactures ex:city_c2,
+        ex:ebike_x1 ;
+    sc:name "Acme Bikes"^^xsd:string ;
+    sc:operates ex:acme_lyon_plant,
+        ex:acme_macon_warehouse,
+        ex:acme_porto_plant .
+
+ex:alu_tech a sc:Supplier ;
+    sc:hasAgreement ex:agr_alutech_frames ;
+    sc:name "Alu Tech"^^xsd:string .
+
+ex:circuitra a sc:Supplier ;
+    sc:hasAgreement ex:agr_circuitra_bms ;
+    sc:name "Circuitra"^^xsd:string .
+
+ex:driveco a sc:Supplier ;
+    sc:hasAgreement ex:agr_driveco_motors ;
+    sc:name "DriveCo"^^xsd:string .
+
+ex:ferro_frames a sc:Supplier ;
+    sc:hasAgreement ex:agr_ferro_frames ;
+    sc:name "Ferro Frames"^^xsd:string ;
+    sc:operates ex:ferro_brescia_plant .
+
+ex:rhone_freight a sc:Organization ;
+    sc:name "Rhône Freight"^^xsd:string .
+
+ex:sh_1042 a sc:Shipment ;
+    sc:carries ex:cl_21700 ;
+    sc:name "SH-1042"^^xsd:string ;
+    sc:quantity 20000 ;
+    sc:shipDate "2026-03-03"^^xsd:date ;
+    sc:shipsFrom ex:voltcells_wroclaw_warehouse ;
+    sc:shipsTo ex:acme_lyon_plant ;
+    sc:status "in transit"^^xsd:string .
+
+ex:sh_1043 a sc:Shipment ;
+    sc:carries ex:fr_al7 ;
+    sc:name "SH-1043"^^xsd:string ;
+    sc:quantity 500 ;
+    sc:shipsFrom ex:ferro_brescia_plant ;
+    sc:shipsTo ex:acme_lyon_plant ;
+    sc:status "delivered"^^xsd:string .
+
+ex:shenzhen a sc:City ;
+    sc:inCountry ex:china ;
+    sc:name "Shenzhen"^^xsd:string .
+
+ex:tallinn a sc:City ;
+    sc:inCountry ex:estonia ;
+    sc:name "Tallinn"^^xsd:string .
+
+ex:valencia a sc:City ;
+    sc:inCountry ex:spain ;
+    sc:name "Valencia"^^xsd:string .
+
+ex:velo_distribution a sc:Organization ;
+    sc:name "Velo Distribution"^^xsd:string .
+
+ex:voltcells a sc:Supplier ;
+    sc:hasAgreement ex:agr_voltcells_cells ;
+    sc:name "VoltCells Ltd"^^xsd:string ;
+    sc:operates ex:voltcells_wroclaw_warehouse .
+
+ex:acme_macon_warehouse a sc:Warehouse ;
+    sc:locatedIn ex:macon ;
+    sc:name "Acme central warehouse in Mâcon"^^xsd:string ;
+    sc:stores ex:city_c2,
+        ex:ebike_x1 .
+
+ex:acme_porto_plant a sc:Plant ;
+    sc:locatedIn ex:porto ;
+    sc:name "Acme plant in Porto"^^xsd:string .
+
+ex:agr_alutech_frames a sc:SupplyAgreement ;
+    sc:coversPart ex:fr_al7 ;
+    sc:leadTimeDays 28 ;
+    sc:name "Alu Tech FR-AL7 supply agreement"^^xsd:string .
+
+ex:agr_circuitra_bms a sc:SupplyAgreement ;
+    sc:coversPart ex:bms_12 ;
+    sc:leadTimeDays 14 ;
+    sc:name "Circuitra BMS supply agreement"^^xsd:string .
+
+ex:agr_driveco_motors a sc:SupplyAgreement ;
+    sc:coversPart ex:hm_250 ;
+    sc:leadTimeDays 60 ;
+    sc:name "DriveCo hub motor supply agreement"^^xsd:string .
+
+ex:agr_ferro_frames a sc:SupplyAgreement ;
+    sc:coversPart ex:fr_al7 ;
+    sc:leadTimeDays 35 ;
+    sc:name "Ferro Frames FR-AL7 supply agreement"^^xsd:string .
+
+ex:agr_voltcells_cells a sc:SupplyAgreement ;
+    sc:coversPart ex:cl_21700 ;
+    sc:leadTimeDays 21 ;
+    sc:name "VoltCells 21700 cell supply agreement"^^xsd:string .
+
+ex:bp_300 a sc:Part ;
+    sc:hasComponent ex:cl_21700 ;
+    sc:name "battery pack BP-300"^^xsd:string ;
+    sc:sku "BP-300"^^xsd:string .
+
+ex:bp_500 a sc:Part ;
+    sc:hasComponent ex:bms_12,
+        ex:cl_21700 ;
+    sc:name "battery pack BP-500"^^xsd:string ;
+    sc:sku "BP-500"^^xsd:string .
+
+ex:brescia a sc:City ;
+    sc:inCountry ex:italy ;
+    sc:name "Brescia"^^xsd:string .
+
+ex:china a sc:Country ;
+    sc:name "China"^^xsd:string .
+
+ex:estonia a sc:Country ;
+    sc:name "Estonia"^^xsd:string .
+
+ex:italy a sc:Country ;
+    sc:name "Italy"^^xsd:string .
+
+ex:lyon a sc:City ;
+    sc:inCountry ex:france ;
+    sc:name "Lyon"^^xsd:string .
+
+ex:macon a sc:City ;
+    sc:inCountry ex:france ;
+    sc:name "Mâcon"^^xsd:string .
+
+ex:poland a sc:Country ;
+    sc:name "Poland"^^xsd:string .
+
+ex:porto a sc:City ;
+    sc:inCountry ex:portugal ;
+    sc:name "Porto"^^xsd:string .
+
+ex:portugal a sc:Country ;
+    sc:name "Portugal"^^xsd:string .
+
+ex:spain a sc:Country ;
+    sc:name "Spain"^^xsd:string .
+
+ex:wroclaw a sc:City ;
+    sc:inCountry ex:poland ;
+    sc:name "Wrocław"^^xsd:string .
+
+ex:bms_12 a sc:Part ;
+    sc:name "battery management board BMS-12"^^xsd:string ;
+    sc:sku "BMS-12"^^xsd:string .
+
+ex:city_c2 a sc:Product ;
+    sc:hasComponent ex:bp_300,
+        ex:fr_al7,
+        ex:hm_250 ;
+    sc:name "City C2"^^xsd:string .
+
+ex:ebike_x1 a sc:Product ;
+    sc:hasComponent ex:bp_500,
+        ex:fr_al7,
+        ex:hm_250 ;
+    sc:name "E-Bike X1"^^xsd:string ;
+    sc:sku "EB-X1"^^xsd:string .
+
+ex:ferro_brescia_plant a sc:Plant ;
+    sc:locatedIn ex:brescia ;
+    sc:name "Ferro Frames plant in Brescia"^^xsd:string .
+
+ex:france a sc:Country ;
+    sc:name "France"^^xsd:string .
+
+ex:voltcells_wroclaw_warehouse a sc:Warehouse ;
+    sc:locatedIn ex:wroclaw ;
+    sc:name "VoltCells warehouse in Wrocław"^^xsd:string ;
+    sc:stores ex:cl_21700 .
+
+ex:acme_lyon_plant a sc:Plant ;
+    sc:locatedIn ex:lyon ;
+    sc:name "Acme plant in Lyon"^^xsd:string .
+
+ex:hm_250 a sc:Part ;
+    sc:name "hub motor HM-250"^^xsd:string ;
+    sc:sku "HM-250"^^xsd:string .
+
+ex:cl_21700 a sc:Part ;
+    sc:name "Li-ion cell 21700"^^xsd:string ;
+    sc:sku "CL-21700"^^xsd:string .
+
+ex:fr_al7 a sc:Part ;
+    sc:name "aluminium frame FR-AL7"^^xsd:string ;
+    sc:sku "FR-AL7"^^xsd:string .
+

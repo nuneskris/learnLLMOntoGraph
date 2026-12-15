@@ -1,0 +1,4 @@
+{
+  "verdict": "correct",
+  "reason": "The answer names both shipments, SH-1042 and SH-1051, with origins and ship dates matching the reference, and adds extra context."
+}

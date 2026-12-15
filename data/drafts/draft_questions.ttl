@@ -1,0 +1,144 @@
+@prefix d: <http://example.org/draft#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:Part a owl:Class ;
+    rdfs:comment "A component or material used to build other items, e.g. Li-ion cells." ;
+    rdfs:subClassOf d:Item .
+
+d:Plant a owl:Class ;
+    rdfs:comment "A facility where items are manufactured or assembled." ;
+    rdfs:subClassOf d:Facility .
+
+d:Product a owl:Class ;
+    rdfs:comment "A finished, sellable item such as an e-bike model." ;
+    rdfs:subClassOf d:Item .
+
+d:carriesItem a owl:ObjectProperty ;
+    rdfs:comment "An item carried by the shipment." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:Item .
+
+d:cityName a owl:DatatypeProperty ;
+    rdfs:comment "Name of the city." ;
+    rdfs:domain d:City ;
+    rdfs:range xsd:string .
+
+d:companyName a owl:DatatypeProperty ;
+    rdfs:comment "Name of the company, e.g. 'VoltCells', 'Acme Bikes'." ;
+    rdfs:domain d:Company ;
+    rdfs:range xsd:string .
+
+d:countryName a owl:DatatypeProperty ;
+    rdfs:comment "Name of the country." ;
+    rdfs:domain d:Country ;
+    rdfs:range xsd:string .
+
+d:departureDate a owl:DatatypeProperty ;
+    rdfs:comment "Date the shipment left its origin facility." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:date .
+
+d:destinationFacility a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The facility the shipment is headed to." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:Facility .
+
+d:facilityName a owl:DatatypeProperty ;
+    rdfs:comment "Name of the facility, e.g. 'Lyon plant'." ;
+    rdfs:domain d:Facility ;
+    rdfs:range xsd:string .
+
+d:hasComponent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:comment "Bill-of-materials link: the subject item contains the object item, directly or (via transitivity) indirectly." ;
+    rdfs:domain d:Item ;
+    rdfs:range d:Item .
+
+d:inCountry a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The country the city belongs to." ;
+    rdfs:domain d:City ;
+    rdfs:range d:Country .
+
+d:itemName a owl:DatatypeProperty ;
+    rdfs:comment "Human-readable name of the item, e.g. 'E-Bike X1', 'Li-ion cell'." ;
+    rdfs:domain d:Item ;
+    rdfs:range xsd:string .
+
+d:leadTimeDays a owl:DatatypeProperty ;
+    rdfs:comment "Lead time in days for the supplier to deliver the item." ;
+    rdfs:domain d:SupplyOffer ;
+    rdfs:range xsd:integer .
+
+d:locatedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The city where the facility is located." ;
+    rdfs:domain d:Facility ;
+    rdfs:range d:City .
+
+d:offeredBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The supplier making this supply offer." ;
+    rdfs:domain d:SupplyOffer ;
+    rdfs:range d:Supplier .
+
+d:offersItem a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The item supplied under this supply offer." ;
+    rdfs:domain d:SupplyOffer ;
+    rdfs:range d:Item .
+
+d:operatedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The company operating the facility." ;
+    rdfs:domain d:Facility ;
+    rdfs:range d:Company .
+
+d:originFacility a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The facility the shipment departed from." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:Facility .
+
+d:shipmentStatus a owl:DatatypeProperty ;
+    rdfs:comment "Current status, e.g. 'planned', 'in transit', 'delivered'." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:string .
+
+d:stores a owl:ObjectProperty ;
+    rdfs:comment "An item kept in stock at the warehouse." ;
+    rdfs:domain d:Warehouse ;
+    rdfs:range d:Item .
+
+d:Supplier a owl:Class ;
+    rdfs:comment "A company that offers items for supply to other companies." ;
+    rdfs:subClassOf d:Company .
+
+d:Warehouse a owl:Class ;
+    rdfs:comment "A facility used to store items." ;
+    rdfs:subClassOf d:Facility .
+
+d:Country a owl:Class ;
+    rdfs:comment "A country containing cities." .
+
+d:City a owl:Class ;
+    rdfs:comment "A city in which facilities are located." .
+
+d:Company a owl:Class ;
+    rdfs:comment "A legal business organization, e.g. a manufacturer or supplier." .
+
+d:SupplyOffer a owl:Class ;
+    rdfs:comment "Reified supplier-item relationship: a supplier's offering of a specific item, carrying attributes such as lead time." .
+
+d:Shipment a owl:Class ;
+    rdfs:comment "A movement of items from an origin facility to a destination facility." .
+
+d:Facility a owl:Class ;
+    rdfs:comment "A physical site operated by a company." .
+
+d:Item a owl:Class ;
+    rdfs:comment "Any physical thing that can be built, supplied, stored or shipped." .
+

@@ -1,0 +1,4 @@
+{
+  "verdict": "correct",
+  "reason": "The answer names all five suppliers with the same parts as the reference, and the extra provenance details do not contradict it."
+}

@@ -1,0 +1,10 @@
+{
+  "answer": "Three parts have a single supplier: Li-ion cell 21700 (CL-21700) from VoltCells Sp. z o.o., via agreements ag_voltcells_cells and ag_voltcells_cells_2026_04. Battery management board BMS-12 (BMS-12) from Circuitra, via ag_circuitra_bms. Hub motor HM-250 (HM-250) from DriveCo, via ag_driveco_motors. All three facts come from the 'story' source document.",
+  "sources": [
+    "story",
+    "ag_voltcells_cells",
+    "ag_voltcells_cells_2026_04",
+    "ag_circuitra_bms",
+    "ag_driveco_motors"
+  ]
+}

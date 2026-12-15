@@ -1,0 +1,35 @@
+@prefix sc:  <http://example.org/supplychain#> .
+@prefix ex:  <http://example.org/data#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# A test file for the validator: each block imitates a typical LLM extraction mistake.
+# Every fact uses valid ontology NAMES (structured output guarantees that much);
+# the errors are in how the names are COMBINED. That's what validation must catch.
+
+# Background entities (all correct)
+ex:voltcells   a sc:Supplier ; sc:name "VoltCells Ltd" .
+ex:ebike_x1    a sc:Product  ; sc:name "E-Bike X1" .
+ex:cl_21700    a sc:Part     ; sc:name "Li-ion cell 21700" .
+ex:fr_al7      a sc:Part     ; sc:name "aluminium frame FR-AL7" .
+ex:wroclaw_wh  a sc:Warehouse ; sc:name "VoltCells warehouse Wrocław" .
+ex:sh_9001     a sc:Shipment ; sc:name "SH-9001" .
+ex:sh_9001     sc:shipsFrom ex:wroclaw_wh .            # correct fact: should pass
+
+# Mistake 1 - role confusion: a Supplier "manufactures" (only a Manufacturer may)
+ex:voltcells   sc:manufactures ex:ebike_x1 .
+
+# Mistake 2 - "shipped to Lyon": points at the city instead of a facility
+ex:lyon        a sc:City ; sc:name "Lyon" .
+ex:sh_9001     sc:shipsTo ex:lyon .
+
+# Mistake 3 - a shipment carrying two item types (v0.2+: one item type per shipment)
+ex:sh_9001     sc:carries ex:cl_21700 , ex:fr_al7 .
+
+# Mistake 4 - a number written as words
+ex:sh_9001     sc:quantity "about five hundred" .
+
+# Mistake 5 - an entity typed as two disjoint classes ("Lyon" as a city AND a company)
+ex:lyon        a sc:Organization .
+
+# Mistake 6 - two documents disagree: two statuses for one shipment
+ex:sh_9001     sc:status "delivered"^^xsd:string , "in transit"^^xsd:string .

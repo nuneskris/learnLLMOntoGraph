@@ -1,0 +1,197 @@
+@prefix sc:   <http://example.org/supplychain#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#  Supply Chain Ontology  (Module 1 - hand-crafted baseline)
+#  Deliberately small: the point is the technology, not the domain.
+#################################################################
+
+<http://example.org/supplychain> a owl:Ontology ;
+    rdfs:label "Supply Chain Ontology" ;
+    rdfs:comment "Minimal supply-chain vocabulary for learning how OWL, LLMs and property graphs fit together." ;
+    owl:versionInfo "0.1" .
+
+#################################################################
+#  Classes  (-> become Neo4j node labels)
+#################################################################
+
+# --- Organizations -------------------------------------------------
+sc:Organization a owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:comment "Any company participating in the supply chain." .
+
+sc:Supplier a owl:Class ;
+    rdfs:subClassOf sc:Organization ;
+    rdfs:label "Supplier" ;
+    rdfs:comment "An organization that supplies parts." .
+
+sc:Manufacturer a owl:Class ;
+    rdfs:subClassOf sc:Organization ;
+    rdfs:label "Manufacturer" ;
+    rdfs:comment "An organization that manufactures finished products." .
+
+# --- Items ---------------------------------------------------------
+sc:Item a owl:Class ;
+    rdfs:label "Item" ;
+    rdfs:comment "Any physical thing that moves through the supply chain." .
+
+sc:Part a owl:Class ;
+    rdfs:subClassOf sc:Item ;
+    rdfs:label "Part" ;
+    rdfs:comment "A component or raw material used to build something else." .
+
+sc:Product a owl:Class ;
+    rdfs:subClassOf sc:Item ;
+    rdfs:label "Product" ;
+    rdfs:comment "A finished good sold to customers." .
+
+# --- Facilities ----------------------------------------------------
+sc:Facility a owl:Class ;
+    rdfs:label "Facility" ;
+    rdfs:comment "A physical site operated by an organization." .
+
+sc:Plant a owl:Class ;
+    rdfs:subClassOf sc:Facility ;
+    rdfs:label "Plant" ;
+    rdfs:comment "A facility where things are produced." .
+
+sc:Warehouse a owl:Class ;
+    rdfs:subClassOf sc:Facility ;
+    rdfs:label "Warehouse" ;
+    rdfs:comment "A facility where items are stored." .
+
+# --- Other ---------------------------------------------------------
+sc:Location a owl:Class ;
+    rdfs:label "Location" ;
+    rdfs:comment "A geographic place (city / region)." .
+
+sc:Shipment a owl:Class ;
+    rdfs:label "Shipment" ;
+    rdfs:comment "A movement of items from one facility to another." .
+
+# --- Reified relationship (decision 1: "model it properly") ---------
+# Lead time is a fact about a (Supplier, Part) PAIR, not about the supplier.
+# OWL properties are binary and cannot carry attributes, so the standard OWL
+# pattern is to turn the relationship itself into a class ("reification").
+sc:SupplyAgreement a owl:Class ;
+    rdfs:label "Supply agreement" ;
+    rdfs:comment "Terms under which one supplier provides one part (lead time, ...). A relationship promoted to a class." .
+
+# Things in different top-level groups can never be the same thing.
+# (Open-world OWL needs this said explicitly; a property graph never would.)
+[] a owl:AllDisjointClasses ;
+    owl:members ( sc:Organization sc:Item sc:Facility sc:Location sc:Shipment sc:SupplyAgreement ) .
+
+#################################################################
+#  Object properties  (-> become Neo4j relationship types)
+#################################################################
+
+sc:hasAgreement a owl:ObjectProperty ;
+    rdfs:label "has agreement" ;
+    rdfs:domain sc:Supplier ;
+    rdfs:range  sc:SupplyAgreement .
+
+sc:coversPart a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "covers part" ;
+    rdfs:domain sc:SupplyAgreement ;
+    rdfs:range  sc:Part ;
+    rdfs:comment "Functional: one agreement is about exactly one part." .
+
+sc:supplies a owl:ObjectProperty ;
+    rdfs:label "supplies" ;
+    rdfs:domain sc:Supplier ;
+    rdfs:range  sc:Part ;
+    # Property chain: hasAgreement followed by coversPart implies supplies.
+    # The detailed (reified) form and the simple shortcut stay consistent automatically.
+    owl:propertyChainAxiom ( sc:hasAgreement sc:coversPart ) ;
+    rdfs:comment "A supplier provides a part. Derived from SupplyAgreement via a property chain, or stated directly." .
+
+sc:suppliedBy a owl:ObjectProperty ;
+    owl:inverseOf sc:supplies ;
+    rdfs:label "supplied by" ;
+    rdfs:comment "Inverse of supplies. A reasoner derives it; a property graph just traverses the edge backwards." .
+
+sc:manufactures a owl:ObjectProperty ;
+    rdfs:label "manufactures" ;
+    rdfs:domain sc:Manufacturer ;
+    rdfs:range  sc:Product .
+
+sc:hasComponent a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "has component" ;
+    rdfs:domain sc:Item ;
+    rdfs:range  sc:Part ;
+    rdfs:comment "Bill of materials. Transitive: if A has B and B has C, then A has C." .
+
+sc:operates a owl:ObjectProperty ;
+    rdfs:label "operates" ;
+    rdfs:domain sc:Organization ;
+    rdfs:range  sc:Facility .
+
+sc:locatedIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "located in" ;
+    rdfs:domain sc:Facility ;
+    rdfs:range  sc:Location ;
+    rdfs:comment "Functional: a facility is in exactly one location." .
+
+sc:stores a owl:ObjectProperty ;
+    rdfs:label "stores" ;
+    rdfs:domain sc:Warehouse ;
+    rdfs:range  sc:Item .
+
+sc:shipsFrom a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "ships from" ;
+    rdfs:domain sc:Shipment ;
+    rdfs:range  sc:Facility .
+
+sc:shipsTo a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "ships to" ;
+    rdfs:domain sc:Shipment ;
+    rdfs:range  sc:Facility .
+
+sc:carries a owl:ObjectProperty ;
+    rdfs:label "carries" ;
+    rdfs:domain sc:Shipment ;
+    rdfs:range  sc:Item .
+
+#################################################################
+#  Datatype properties  (-> become Neo4j node properties)
+#################################################################
+
+sc:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Human-readable name. No domain: anything may have a name." .
+
+sc:sku a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "SKU" ;
+    rdfs:domain sc:Item ;
+    rdfs:range  xsd:string .
+
+sc:leadTimeDays a owl:DatatypeProperty ;
+    rdfs:label "lead time (days)" ;
+    rdfs:domain sc:SupplyAgreement ;
+    rdfs:range  xsd:integer ;
+    rdfs:comment "Days from order to delivery under this agreement. Lives on the agreement, i.e. on the (supplier, part) pair." .
+
+sc:country a owl:DatatypeProperty ;
+    rdfs:label "country" ;
+    rdfs:domain sc:Location ;
+    rdfs:range  xsd:string .
+
+sc:quantity a owl:DatatypeProperty ;
+    rdfs:label "quantity" ;
+    rdfs:domain sc:Shipment ;
+    rdfs:range  xsd:integer .
+
+sc:shipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date" ;
+    rdfs:domain sc:Shipment ;
+    rdfs:range  xsd:date .
+
+sc:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:domain sc:Shipment ;
+    rdfs:range  xsd:string .

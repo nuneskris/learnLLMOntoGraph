@@ -1,0 +1,250 @@
+@prefix d: <http://example.org/draft#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:Component a owl:Class ;
+    rdfs:comment "A part or sub-assembly used to build other products." ;
+    rdfs:subClassOf d:Product .
+
+d:Manufacturer a owl:Class ;
+    rdfs:comment "An organization that assembles finished products, e.g. a bicycle maker." ;
+    rdfs:subClassOf d:Organization .
+
+d:Warehouse a owl:Class ;
+    rdfs:comment "A facility whose primary purpose is storing goods." ;
+    rdfs:subClassOf d:Facility .
+
+d:agreementCustomer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Buying party of the agreement." ;
+    rdfs:domain d:SupplyAgreement ;
+    rdfs:range d:Organization .
+
+d:agreementStartDate a owl:DatatypeProperty ;
+    rdfs:comment "Date from which the agreement is in effect." ;
+    rdfs:domain d:SupplyAgreement ;
+    rdfs:range xsd:date .
+
+d:agreementSupplier a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Supplier party of the agreement." ;
+    rdfs:domain d:SupplyAgreement ;
+    rdfs:range d:Supplier .
+
+d:assembledAt a owl:ObjectProperty ;
+    rdfs:comment "Plant where the product is assembled or built." ;
+    rdfs:domain d:Product ;
+    rdfs:range d:Plant .
+
+d:basedIn a owl:ObjectProperty ;
+    rdfs:comment "Location where the organization is headquartered or based." ;
+    rdfs:domain d:Organization ;
+    rdfs:range d:Location .
+
+d:bomComponent a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "The component product referenced by a bill of materials line." ;
+    rdfs:domain d:BillOfMaterialsLine ;
+    rdfs:range d:Product .
+
+d:carriedBy a owl:ObjectProperty ;
+    rdfs:comment "Carrier transporting the shipment." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:FreightCarrier .
+
+d:certificationStandard a owl:DatatypeProperty ;
+    rdfs:comment "Standard certified against, e.g. ISO 9001." ;
+    rdfs:domain d:Certification ;
+    rdfs:range xsd:string .
+
+d:cityName a owl:DatatypeProperty ;
+    rdfs:comment "City name." ;
+    rdfs:domain d:Location ;
+    rdfs:range xsd:string .
+
+d:countryName a owl:DatatypeProperty ;
+    rdfs:comment "Country name." ;
+    rdfs:domain d:Location ;
+    rdfs:range xsd:string .
+
+d:coversProduct a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Product supplied under the agreement." ;
+    rdfs:domain d:SupplyAgreement ;
+    rdfs:range d:Product .
+
+d:deliveryDate a owl:DatatypeProperty ;
+    rdfs:comment "Date the shipment was delivered." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:date .
+
+d:departureDate a owl:DatatypeProperty ;
+    rdfs:comment "Date the shipment left its origin." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:date .
+
+d:distributedBy a owl:ObjectProperty ;
+    rdfs:comment "Distributor that sells the finished product onward." ;
+    rdfs:domain d:FinishedProduct ;
+    rdfs:range d:Distributor .
+
+d:expiryDate a owl:DatatypeProperty ;
+    rdfs:comment "Date the certification expires or expired." ;
+    rdfs:domain d:Certification ;
+    rdfs:range xsd:date .
+
+d:facilityName a owl:DatatypeProperty ;
+    rdfs:comment "Name of the facility." ;
+    rdfs:domain d:Facility ;
+    rdfs:range xsd:string .
+
+d:hasBomLine a owl:ObjectProperty ;
+    rdfs:comment "Links a product to a line of its bill of materials." ;
+    rdfs:domain d:Product ;
+    rdfs:range d:BillOfMaterialsLine .
+
+d:hasComponent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:comment "Product is built (directly or indirectly) from the other product; transitive shortcut over BOM lines for multi-level traversal." ;
+    rdfs:domain d:Product ;
+    rdfs:range d:Product .
+
+d:holdsCertification a owl:ObjectProperty ;
+    rdfs:comment "Certification held (currently or formerly) by the organization." ;
+    rdfs:domain d:Organization ;
+    rdfs:range d:Certification .
+
+d:isValid a owl:DatatypeProperty ;
+    rdfs:comment "Whether the certification is currently valid." ;
+    rdfs:domain d:Certification ;
+    rdfs:range xsd:boolean .
+
+d:leadTimeDays a owl:DatatypeProperty ;
+    rdfs:comment "Lead time in days agreed for this supplier-product-customer combination." ;
+    rdfs:domain d:SupplyAgreement ;
+    rdfs:range xsd:integer .
+
+d:locatedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Location where the facility is situated." ;
+    rdfs:domain d:Facility ;
+    rdfs:range d:Location .
+
+d:operatedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Organization that operates the facility." ;
+    rdfs:domain d:Facility ;
+    rdfs:range d:Organization .
+
+d:organizationName a owl:DatatypeProperty ;
+    rdfs:comment "Name of the organization." ;
+    rdfs:domain d:Organization ;
+    rdfs:range xsd:string .
+
+d:productName a owl:DatatypeProperty ;
+    rdfs:comment "Human-readable product name." ;
+    rdfs:domain d:Product ;
+    rdfs:range xsd:string .
+
+d:quantityPerUnit a owl:DatatypeProperty ;
+    rdfs:comment "Number of component units needed per unit of the parent product." ;
+    rdfs:domain d:BillOfMaterialsLine ;
+    rdfs:range xsd:integer .
+
+d:sellsTo a owl:ObjectProperty ;
+    rdfs:comment "Retailer that a distributor sells to." ;
+    rdfs:domain d:Distributor ;
+    rdfs:range d:Retailer .
+
+d:shipmentId a owl:DatatypeProperty ;
+    rdfs:comment "Identifier of the shipment, e.g. SH-1042." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:string .
+
+d:shipmentStatus a owl:DatatypeProperty ;
+    rdfs:comment "Current status, e.g. in transit or delivered." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:string .
+
+d:shippedFrom a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Origin facility of the shipment." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:Facility .
+
+d:shippedQuantity a owl:DatatypeProperty ;
+    rdfs:comment "Number of product units in the shipment." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range xsd:integer .
+
+d:shippedTo a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Destination facility of the shipment." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:Facility .
+
+d:shipsProduct a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:comment "Product type carried in the shipment." ;
+    rdfs:domain d:Shipment ;
+    rdfs:range d:Product .
+
+d:sku a owl:DatatypeProperty ;
+    rdfs:comment "Stock keeping unit code of the product." ;
+    rdfs:domain d:Product ;
+    rdfs:range xsd:string .
+
+d:stores a owl:ObjectProperty ;
+    rdfs:comment "Product kept in stock at the facility (warehouse stock or plant buffer stock)." ;
+    rdfs:domain d:Facility ;
+    rdfs:range d:Product .
+
+d:FinishedProduct a owl:Class ;
+    rdfs:comment "A sellable end product, e.g. a complete bicycle model." ;
+    rdfs:subClassOf d:Product .
+
+d:FreightCarrier a owl:Class ;
+    rdfs:comment "An organization that physically moves goods between facilities." ;
+    rdfs:subClassOf d:Organization .
+
+d:Plant a owl:Class ;
+    rdfs:comment "A facility where products are manufactured or assembled." ;
+    rdfs:subClassOf d:Facility .
+
+d:Retailer a owl:Class ;
+    rdfs:comment "An organization selling products to end customers, e.g. a bike shop." ;
+    rdfs:subClassOf d:Organization .
+
+d:Supplier a owl:Class ;
+    rdfs:comment "An organization that supplies parts to another organization." ;
+    rdfs:subClassOf d:Organization .
+
+d:Distributor a owl:Class ;
+    rdfs:comment "An organization that buys finished products and sells them on to retailers." ;
+    rdfs:subClassOf d:Organization .
+
+d:BillOfMaterialsLine a owl:Class ;
+    rdfs:comment "One line of a product's bill of materials: a component and the quantity of it needed per unit of the parent product." .
+
+d:Certification a owl:Class ;
+    rdfs:comment "A quality or compliance certification held by an organization, with validity dates." .
+
+d:Location a owl:Class ;
+    rdfs:comment "A geographic place (city and country) where organizations or facilities are situated." .
+
+d:SupplyAgreement a owl:Class ;
+    rdfs:comment "An agreement under which a supplier provides a specific product to a customer organization, with agreement-specific terms such as lead time." .
+
+d:Facility a owl:Class ;
+    rdfs:comment "A physical site operated by an organization." .
+
+d:Shipment a owl:Class ;
+    rdfs:comment "A movement of a quantity of a product from an origin facility to a destination facility by a carrier." .
+
+d:Organization a owl:Class ;
+    rdfs:comment "A company or legal entity participating in the supply chain." .
+
+d:Product a owl:Class ;
+    rdfs:comment "A type of manufactured item identified by a SKU (a product type, not an individual unit)." .
+

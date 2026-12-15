@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (p:Part)<-[r:SUPPLIES]-(s:Supplier) WITH p, collect(DISTINCT s.name) AS suppliers, collect(r.sources) AS srcLists WITH p, suppliers, reduce(acc = [], l IN srcLists | acc + coalesce(l, [])) AS relSources WHERE size(suppliers) = 1 RETURN p.name AS part, suppliers[0] AS onlySupplier, [x IN relSources | x] + coalesce(p.sources, []) AS sources ORDER BY part",
+  "explanation": "Counts the distinct suppliers linked to each part via the SUPPLIES relationship and keeps the parts that have exactly one supplier, which signals single-source risk. It returns the part, its only supplier, and the document sources of the part and the supply link."
+}

@@ -1,0 +1,50 @@
+@prefix ex: <http://example.org/data#> .
+@prefix sc: <http://example.org/supplychain#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:sh_1042 a sc:Shipment ;
+    sc:carries ex:cl_21700 ;
+    sc:name "SH-1042"^^xsd:string ;
+    sc:quantity 20000 ;
+    sc:shipsTo ex:acme_lyon_plant ;
+    sc:status "delayed"^^xsd:string .
+
+ex:sh_1051 a sc:Shipment ;
+    sc:carries ex:cl_21700 ;
+    sc:name "SH-1051"^^xsd:string ;
+    sc:quantity 15000 ;
+    sc:shipDate "2026-03-18"^^xsd:date ;
+    sc:shipsFrom ex:voltcells_poznan_warehouse ;
+    sc:shipsTo ex:acme_porto_plant .
+
+ex:voltcells a sc:Supplier ;
+    sc:hasAgreement ex:agr_voltcells_cells ;
+    sc:name "VoltCells Ltd"^^xsd:string ;
+    sc:operates ex:voltcells_poznan_warehouse .
+
+ex:acme_lyon_plant a sc:Plant ;
+    sc:name "Acme plant in Lyon"^^xsd:string .
+
+ex:acme_porto_plant a sc:Plant ;
+    sc:name "Acme plant in Porto"^^xsd:string .
+
+ex:agr_voltcells_cells a sc:SupplyAgreement ;
+    sc:coversPart ex:cl_21700 ;
+    sc:leadTimeDays 28 ;
+    sc:name "VoltCells 21700 cell supply agreement"^^xsd:string .
+
+ex:poland a sc:Country ;
+    sc:name "Poland"^^xsd:string .
+
+ex:poznan a sc:City ;
+    sc:inCountry ex:poland ;
+    sc:name "Poznań"^^xsd:string .
+
+ex:voltcells_poznan_warehouse a sc:Warehouse ;
+    sc:locatedIn ex:poznan ;
+    sc:name "VoltCells warehouse in Poznań"^^xsd:string ;
+    sc:stores ex:cl_21700 .
+
+ex:cl_21700 a sc:Part ;
+    sc:name "Li-ion cell 21700"^^xsd:string .
+

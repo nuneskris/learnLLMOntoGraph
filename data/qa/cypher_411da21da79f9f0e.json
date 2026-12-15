@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment)-[:SHIPS_TO]->(f:Facility) WHERE (toLower(f.name) CONTAINS 'lyon' OR any(a IN coalesce(f.aliases, []) WHERE toLower(a) CONTAINS 'lyon')) AND (s.status IS NULL OR toLower(s.status) <> 'delivered') OPTIONAL MATCH (s)-[:CARRIES]->(i:Item) OPTIONAL MATCH (s)-[:SHIPS_FROM]->(src:Facility) RETURN s.name AS shipment, s.status AS status, s.shipDate AS shipDate, i.name AS item, s.quantity AS quantity, src.name AS shipsFrom, f.name AS destination, s.sources AS sources ORDER BY s.shipDate",
+  "explanation": "Finds shipments headed to the facility matching 'Lyon' whose status is not 'delivered' (either delayed or unknown), and returns what each carries, with quantity, origin and sources."
+}

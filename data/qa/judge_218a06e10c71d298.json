@@ -1,0 +1,4 @@
+{
+  "verdict": "incorrect",
+  "reason": "The reference lists shipment SH-1042 (delayed, carrying 20000 Li-ion cell 21700) heading to Lyon, but the answer says no such shipment exists."
+}

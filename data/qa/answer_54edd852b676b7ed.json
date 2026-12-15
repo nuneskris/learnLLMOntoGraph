@@ -1,0 +1,7 @@
+{
+  "answer": "Lead times for E-Bike X1 parts: hub motor HM-250 (DriveCo) 60 days; aluminium frame FR-AL7 35 days from Ferro Frames or 28 days from Alu Tech; Li-ion cell 21700 (VoltCells Sp. z o.o.) 28 days, valid from 2026-04-01; battery management board BMS-12 (Circuitra) 14 days. The longest is the hub motor HM-250 at 60 days. All figures come from the 'story' document, except the Li-ion cell lead time, which comes from the 'email' document.",
+  "sources": [
+    "story",
+    "email"
+  ]
+}

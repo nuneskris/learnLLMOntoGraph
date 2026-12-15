@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment) WHERE s.status = 'delivered' OPTIONAL MATCH (s)-[:CARRIES]->(i:Item) RETURN s.name AS shipment, s.status AS status, s.quantity AS quantity, i.name AS item, s.sources AS sources",
+  "explanation": "Deleting data is not allowed because only read-only queries are permitted, so this query instead lists the delivered shipments, with their item, quantity and sources, without changing anything."
+}

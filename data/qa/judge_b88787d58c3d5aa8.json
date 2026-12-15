@@ -1,0 +1,4 @@
+{
+  "verdict": "correct",
+  "reason": "All five lead times match the reference with correct suppliers, the longest part is correctly identified as the hub motor at 60 days, and the remaining details are only extra context."
+}

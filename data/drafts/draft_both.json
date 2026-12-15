@@ -1,0 +1,409 @@
+{
+  "classes": [
+    {
+      "name": "Organization",
+      "parent": null,
+      "description": "A company or other legal entity taking part in the supply chain."
+    },
+    {
+      "name": "Manufacturer",
+      "parent": "Organization",
+      "description": "An organization that builds finished products."
+    },
+    {
+      "name": "Supplier",
+      "parent": "Organization",
+      "description": "An organization that supplies parts under supply agreements."
+    },
+    {
+      "name": "Distributor",
+      "parent": "Organization",
+      "description": "An organization that resells finished products to retailers."
+    },
+    {
+      "name": "Carrier",
+      "parent": "Organization",
+      "description": "A freight company that moves shipments between facilities."
+    },
+    {
+      "name": "Facility",
+      "parent": null,
+      "description": "A physical site operated by an organization."
+    },
+    {
+      "name": "Plant",
+      "parent": "Facility",
+      "description": "A facility where items are produced or assembled."
+    },
+    {
+      "name": "Warehouse",
+      "parent": "Facility",
+      "description": "A facility whose main purpose is storing items."
+    },
+    {
+      "name": "City",
+      "parent": null,
+      "description": "A city in which facilities or organizations are located."
+    },
+    {
+      "name": "Country",
+      "parent": null,
+      "description": "A country containing cities."
+    },
+    {
+      "name": "Item",
+      "parent": null,
+      "description": "Any physical good identified by a SKU: finished products and parts."
+    },
+    {
+      "name": "Product",
+      "parent": "Item",
+      "description": "A finished, sellable item such as a bicycle model."
+    },
+    {
+      "name": "Part",
+      "parent": "Item",
+      "description": "A component or sub-assembly used to build other items."
+    },
+    {
+      "name": "SupplyAgreement",
+      "parent": null,
+      "description": "Agreement under which a supplier supplies a specific part to a buyer, carrying agreement-specific attributes such as lead time."
+    },
+    {
+      "name": "Certification",
+      "parent": null,
+      "description": "A quality or compliance certification held by an organization, with a validity period."
+    },
+    {
+      "name": "Shipment",
+      "parent": null,
+      "description": "A movement of goods from an origin facility to a destination facility."
+    }
+  ],
+  "object_properties": [
+    {
+      "name": "hasComponent",
+      "domain": "Item",
+      "range": "Part",
+      "transitive": true,
+      "functional": false,
+      "description": "The item is built (directly, or indirectly via transitivity) from the part."
+    },
+    {
+      "name": "agreementSupplier",
+      "domain": "SupplyAgreement",
+      "range": "Supplier",
+      "transitive": false,
+      "functional": true,
+      "description": "The supplier bound by the agreement."
+    },
+    {
+      "name": "agreementBuyer",
+      "domain": "SupplyAgreement",
+      "range": "Organization",
+      "transitive": false,
+      "functional": true,
+      "description": "The organization buying under the agreement."
+    },
+    {
+      "name": "agreementPart",
+      "domain": "SupplyAgreement",
+      "range": "Part",
+      "transitive": false,
+      "functional": true,
+      "description": "The part covered by the agreement."
+    },
+    {
+      "name": "holdsCertification",
+      "domain": "Organization",
+      "range": "Certification",
+      "transitive": false,
+      "functional": false,
+      "description": "The organization holds (or held) the certification."
+    },
+    {
+      "name": "operatedBy",
+      "domain": "Facility",
+      "range": "Organization",
+      "transitive": false,
+      "functional": true,
+      "description": "The organization that operates the facility."
+    },
+    {
+      "name": "facilityLocatedIn",
+      "domain": "Facility",
+      "range": "City",
+      "transitive": false,
+      "functional": true,
+      "description": "The city where the facility is located."
+    },
+    {
+      "name": "organizationBasedIn",
+      "domain": "Organization",
+      "range": "City",
+      "transitive": false,
+      "functional": false,
+      "description": "City where the organization is headquartered or based."
+    },
+    {
+      "name": "cityInCountry",
+      "domain": "City",
+      "range": "Country",
+      "transitive": false,
+      "functional": true,
+      "description": "The country the city belongs to."
+    },
+    {
+      "name": "producesItem",
+      "domain": "Plant",
+      "range": "Item",
+      "transitive": false,
+      "functional": false,
+      "description": "The plant builds or assembles the item."
+    },
+    {
+      "name": "storesItem",
+      "domain": "Facility",
+      "range": "Item",
+      "transitive": false,
+      "functional": false,
+      "description": "The facility keeps stock of the item (warehouses, or buffer stock at plants)."
+    },
+    {
+      "name": "distributes",
+      "domain": "Distributor",
+      "range": "Product",
+      "transitive": false,
+      "functional": false,
+      "description": "The distributor sells the product onward to retailers."
+    },
+    {
+      "name": "shipmentOrigin",
+      "domain": "Shipment",
+      "range": "Facility",
+      "transitive": false,
+      "functional": true,
+      "description": "Facility the shipment departed from."
+    },
+    {
+      "name": "shipmentDestination",
+      "domain": "Shipment",
+      "range": "Facility",
+      "transitive": false,
+      "functional": true,
+      "description": "Facility the shipment is going to."
+    },
+    {
+      "name": "carriedBy",
+      "domain": "Shipment",
+      "range": "Carrier",
+      "transitive": false,
+      "functional": false,
+      "description": "Freight carrier moving the shipment."
+    },
+    {
+      "name": "carriesItem",
+      "domain": "Shipment",
+      "range": "Item",
+      "transitive": false,
+      "functional": true,
+      "description": "The item type carried by the shipment (one item type per shipment)."
+    }
+  ],
+  "datatype_properties": [
+    {
+      "name": "organizationName",
+      "domain": "Organization",
+      "datatype": "string",
+      "description": "Name of the organization."
+    },
+    {
+      "name": "facilityName",
+      "domain": "Facility",
+      "datatype": "string",
+      "description": "Name of the facility."
+    },
+    {
+      "name": "cityName",
+      "domain": "City",
+      "datatype": "string",
+      "description": "Name of the city."
+    },
+    {
+      "name": "countryName",
+      "domain": "Country",
+      "datatype": "string",
+      "description": "Name of the country."
+    },
+    {
+      "name": "sku",
+      "domain": "Item",
+      "datatype": "string",
+      "description": "Stock keeping unit identifier, e.g. CL-21700."
+    },
+    {
+      "name": "itemName",
+      "domain": "Item",
+      "datatype": "string",
+      "description": "Human-readable name of the item."
+    },
+    {
+      "name": "itemCategory",
+      "domain": "Item",
+      "datatype": "string",
+      "description": "Category of the item, e.g. 'Li-ion cell', 'frame', 'hub motor'."
+    },
+    {
+      "name": "leadTimeDays",
+      "domain": "SupplyAgreement",
+      "datatype": "integer",
+      "description": "Lead time in days agreed for the part under this agreement."
+    },
+    {
+      "name": "agreementStartDate",
+      "domain": "SupplyAgreement",
+      "datatype": "date",
+      "description": "Date from which the agreement is in force."
+    },
+    {
+      "name": "certificationStandard",
+      "domain": "Certification",
+      "datatype": "string",
+      "description": "Standard certified, e.g. ISO 9001."
+    },
+    {
+      "name": "certificationExpiryDate",
+      "domain": "Certification",
+      "datatype": "date",
+      "description": "Date the certification expires or expired."
+    },
+    {
+      "name": "shipmentId",
+      "domain": "Shipment",
+      "datatype": "string",
+      "description": "Identifier of the shipment, e.g. SH-1042."
+    },
+    {
+      "name": "departureDate",
+      "domain": "Shipment",
+      "datatype": "date",
+      "description": "Date the shipment left its origin."
+    },
+    {
+      "name": "deliveryDate",
+      "domain": "Shipment",
+      "datatype": "date",
+      "description": "Date the shipment was delivered, if delivered."
+    },
+    {
+      "name": "shipmentStatus",
+      "domain": "Shipment",
+      "datatype": "string",
+      "description": "Current status, e.g. 'in transit', 'delivered'."
+    },
+    {
+      "name": "carriedQuantity",
+      "domain": "Shipment",
+      "datatype": "integer",
+      "description": "Number of units of the carried item."
+    }
+  ],
+  "question_coverage": [
+    {
+      "question": "Which suppliers provide parts used, directly or indirectly, in the E-Bike X1?",
+      "terms_used": [
+        "Product",
+        "hasComponent",
+        "SupplyAgreement",
+        "agreementPart",
+        "agreementSupplier",
+        "Supplier",
+        "sku"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which products are at risk if VoltCells stops delivering?",
+      "terms_used": [
+        "Supplier",
+        "organizationName",
+        "agreementSupplier",
+        "agreementPart",
+        "SupplyAgreement",
+        "hasComponent",
+        "Product"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What is the lead time of each part in the E-Bike X1, and which is the longest?",
+      "terms_used": [
+        "hasComponent",
+        "SupplyAgreement",
+        "agreementPart",
+        "leadTimeDays",
+        "Part"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which parts have only one supplier (single-source risk)?",
+      "terms_used": [
+        "Part",
+        "SupplyAgreement",
+        "agreementPart",
+        "agreementSupplier"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which warehouses store Li-ion cells, and in which city are they?",
+      "terms_used": [
+        "Warehouse",
+        "storesItem",
+        "itemCategory",
+        "facilityLocatedIn",
+        "cityName"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which shipments are in transit to the Lyon plant, and what do they carry?",
+      "terms_used": [
+        "Shipment",
+        "shipmentStatus",
+        "shipmentDestination",
+        "Plant",
+        "carriesItem",
+        "carriedQuantity"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which facilities does Acme Bikes operate, and in which countries?",
+      "terms_used": [
+        "Facility",
+        "operatedBy",
+        "facilityLocatedIn",
+        "cityInCountry",
+        "Country",
+        "countryName"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which shipments left a facility in Poland in March 2026?",
+      "terms_used": [
+        "Shipment",
+        "shipmentOrigin",
+        "facilityLocatedIn",
+        "cityInCountry",
+        "countryName",
+        "departureDate"
+      ],
+      "answerable": true
+    }
+  ],
+  "design_notes": "Lead time depends on both supplier and part (FR-AL7 has 35 vs 28 days), so supply is reified as SupplyAgreement; single-source parts are those with exactly one agreement. hasComponent is transitive so indirect usage (cells inside battery pack inside bike) is inferred; per-BOM quantities (e.g. 40 cells) are omitted since no question needs them - a BOMLine class could be added later at the cost of losing simple transitivity. Organization roles are subclasses for simplicity; an individual may be typed with several roles (e.g. VoltCells as Supplier operating a Warehouse). Plants can also store items to cover buffer stock. Shipments carry a single item type with a quantity; a ShipmentLine class would be needed for mixed shipments. Certification validity is derived from expiry date. Specific companies, sites and SKUs are individuals, not classes."
+}

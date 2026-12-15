@@ -1,0 +1,4 @@
+{
+  "verdict": "partially_correct",
+  "reason": "All lead times and the longest (hub motor, 60 days) match, but the Li-ion cell is given as 21 days currently rather than the reference's 28 days, with 28 only as a future value."
+}

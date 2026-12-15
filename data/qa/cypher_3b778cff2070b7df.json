@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (p:Product)-[:HAS_COMPONENT*1..]->(part:Part)<-[r:SUPPLIES]-(s:Supplier) WHERE toLower(p.name) CONTAINS 'e-bike x1' OR any(a IN coalesce(p.aliases, []) WHERE toLower(a) CONTAINS 'e-bike x1') RETURN s.name AS supplier, collect(DISTINCT part.name) AS parts, apoc.coll.toSet(apoc.coll.flatten(collect(coalesce(r.sources, [])))) AS sources ORDER BY supplier",
+  "explanation": "Walks the transitive bill of materials from E-Bike X1 to all its parts, then follows the SUPPLIES relationships back to the suppliers, listing the parts each one provides along with the source documents."
+}

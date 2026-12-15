@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Supplier) WHERE toLower(s.name) CONTAINS 'voltcells' OR any(a IN coalesce(s.aliases, []) WHERE toLower(a) CONTAINS 'voltcells') MATCH (s)-[r:SUPPLIES]->(p:Part)<-[:HAS_COMPONENT*1..]-(prod:Product) OPTIONAL MATCH (p)<-[:SUPPLIES]-(alt:Supplier) WHERE alt <> s RETURN prod.name AS product, p.name AS partFromVoltCells, collect(DISTINCT alt.name) AS otherSuppliersOfPart, r.sources AS sources ORDER BY product, partFromVoltCells",
+  "explanation": "Finds the parts VoltCells supplies and walks the bill of materials upward, including indirect components, to the products that contain them. It also lists any other suppliers of each part, which shows how exposed each product is, along with the sources of the supply link."
+}

@@ -1,0 +1,201 @@
+{
+  "entities": [
+    {
+      "id": "voltcells",
+      "name": "VoltCells Sp. z o.o.",
+      "type": "Supplier"
+    },
+    {
+      "id": "sh_1042",
+      "name": "SH-1042",
+      "type": "Shipment"
+    },
+    {
+      "id": "cl_21700",
+      "name": "21700 cells",
+      "type": "Part"
+    },
+    {
+      "id": "acme_lyon_plant",
+      "name": "Acme plant in Lyon",
+      "type": "Plant"
+    },
+    {
+      "id": "voltcells_poznan_warehouse",
+      "name": "VoltCells warehouse in Poznań",
+      "type": "Warehouse"
+    },
+    {
+      "id": "poznan",
+      "name": "Poznań",
+      "type": "City"
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "type": "Country"
+    },
+    {
+      "id": "acme_porto_plant",
+      "name": "Acme plant in Porto",
+      "type": "Plant"
+    },
+    {
+      "id": "sh_1051",
+      "name": "SH-1051",
+      "type": "Shipment"
+    },
+    {
+      "id": "ag_voltcells_cells",
+      "name": "VoltCells 21700 cell supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "ag_voltcells_cells_2026_04",
+      "name": "VoltCells 21700 cell supply agreement (from 1 April 2026)",
+      "type": "SupplyAgreement"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1042",
+      "predicate": "carries",
+      "object": "cl_21700",
+      "evidence": "Shipment SH-1042 (20,000 x 21700 cells for your Lyon plant)"
+    },
+    {
+      "subject": "sh_1042",
+      "predicate": "shipsTo",
+      "object": "acme_lyon_plant",
+      "evidence": "20,000 x 21700 cells for your Lyon plant"
+    },
+    {
+      "subject": "voltcells",
+      "predicate": "operates",
+      "object": "voltcells_poznan_warehouse",
+      "evidence": "We have opened a second warehouse in Poznań, Poland."
+    },
+    {
+      "subject": "voltcells_poznan_warehouse",
+      "predicate": "locatedIn",
+      "object": "poznan",
+      "evidence": "a second warehouse in Poznań, Poland"
+    },
+    {
+      "subject": "poznan",
+      "predicate": "inCountry",
+      "object": "poland",
+      "evidence": "Poznań, Poland"
+    },
+    {
+      "subject": "voltcells_poznan_warehouse",
+      "predicate": "stores",
+      "object": "cl_21700",
+      "evidence": "It already stores 21700 cells"
+    },
+    {
+      "subject": "sh_1051",
+      "predicate": "shipsFrom",
+      "object": "voltcells_poznan_warehouse",
+      "evidence": "The first shipment from Poznań, SH-1051"
+    },
+    {
+      "subject": "sh_1051",
+      "predicate": "shipsTo",
+      "object": "acme_porto_plant",
+      "evidence": "with 15,000 cells bound for Porto"
+    },
+    {
+      "subject": "sh_1051",
+      "predicate": "carries",
+      "object": "cl_21700",
+      "evidence": "SH-1051, left on 18 March 2026 with 15,000 cells"
+    },
+    {
+      "subject": "voltcells",
+      "predicate": "hasAgreement",
+      "object": "ag_voltcells_cells_2026_04",
+      "evidence": "the lead time under our supply agreement for 21700 cells increases from 21 to 28 days"
+    },
+    {
+      "subject": "ag_voltcells_cells_2026_04",
+      "predicate": "coversPart",
+      "object": "cl_21700",
+      "evidence": "our supply agreement for 21700 cells"
+    },
+    {
+      "subject": "voltcells",
+      "predicate": "hasAgreement",
+      "object": "ag_voltcells_cells",
+      "evidence": "our supply agreement for 21700 cells"
+    },
+    {
+      "subject": "ag_voltcells_cells",
+      "predicate": "coversPart",
+      "object": "cl_21700",
+      "evidence": "our supply agreement for 21700 cells"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1042",
+      "property": "quantity",
+      "value": "20000",
+      "evidence": "20,000 x 21700 cells"
+    },
+    {
+      "subject": "sh_1042",
+      "property": "status",
+      "value": "delayed",
+      "evidence": "Its status is now \"delayed\""
+    },
+    {
+      "subject": "sh_1051",
+      "property": "shipDate",
+      "value": "2026-03-18",
+      "evidence": "SH-1051, left on 18 March 2026"
+    },
+    {
+      "subject": "sh_1051",
+      "property": "quantity",
+      "value": "15000",
+      "evidence": "with 15,000 cells bound for Porto"
+    },
+    {
+      "subject": "ag_voltcells_cells",
+      "property": "leadTimeDays",
+      "value": "21",
+      "evidence": "increases from 21 to 28 days"
+    },
+    {
+      "subject": "ag_voltcells_cells_2026_04",
+      "property": "leadTimeDays",
+      "value": "28",
+      "evidence": "increases from 21 to 28 days"
+    },
+    {
+      "subject": "ag_voltcells_cells_2026_04",
+      "property": "validFrom",
+      "value": "2026-04-01",
+      "evidence": "effective 1 April 2026"
+    },
+    {
+      "subject": "sh_1051",
+      "property": "name",
+      "value": "SH-1051",
+      "evidence": "SH-1051"
+    },
+    {
+      "subject": "voltcells_poznan_warehouse",
+      "property": "name",
+      "value": "VoltCells warehouse in Poznań",
+      "evidence": "a second warehouse in Poznań, Poland"
+    },
+    {
+      "subject": "poznan",
+      "property": "name",
+      "value": "Poznań",
+      "evidence": "Poznań, Poland"
+    }
+  ]
+}

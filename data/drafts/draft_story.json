@@ -1,0 +1,341 @@
+{
+  "classes": [
+    {
+      "name": "Organization",
+      "parent": null,
+      "description": "A company or legal entity participating in the supply chain."
+    },
+    {
+      "name": "Manufacturer",
+      "parent": "Organization",
+      "description": "An organization that assembles finished products, e.g. a bicycle maker."
+    },
+    {
+      "name": "Supplier",
+      "parent": "Organization",
+      "description": "An organization that supplies parts to another organization."
+    },
+    {
+      "name": "Distributor",
+      "parent": "Organization",
+      "description": "An organization that buys finished products and sells them on to retailers."
+    },
+    {
+      "name": "Retailer",
+      "parent": "Organization",
+      "description": "An organization selling products to end customers, e.g. a bike shop."
+    },
+    {
+      "name": "FreightCarrier",
+      "parent": "Organization",
+      "description": "An organization that physically moves goods between facilities."
+    },
+    {
+      "name": "Location",
+      "parent": null,
+      "description": "A geographic place (city and country) where organizations or facilities are situated."
+    },
+    {
+      "name": "Facility",
+      "parent": null,
+      "description": "A physical site operated by an organization."
+    },
+    {
+      "name": "Plant",
+      "parent": "Facility",
+      "description": "A facility where products are manufactured or assembled."
+    },
+    {
+      "name": "Warehouse",
+      "parent": "Facility",
+      "description": "A facility whose primary purpose is storing goods."
+    },
+    {
+      "name": "Product",
+      "parent": null,
+      "description": "A type of manufactured item identified by a SKU (a product type, not an individual unit)."
+    },
+    {
+      "name": "FinishedProduct",
+      "parent": "Product",
+      "description": "A sellable end product, e.g. a complete bicycle model."
+    },
+    {
+      "name": "Component",
+      "parent": "Product",
+      "description": "A part or sub-assembly used to build other products."
+    },
+    {
+      "name": "BillOfMaterialsLine",
+      "parent": null,
+      "description": "One line of a product's bill of materials: a component and the quantity of it needed per unit of the parent product."
+    },
+    {
+      "name": "SupplyAgreement",
+      "parent": null,
+      "description": "An agreement under which a supplier provides a specific product to a customer organization, with agreement-specific terms such as lead time."
+    },
+    {
+      "name": "Certification",
+      "parent": null,
+      "description": "A quality or compliance certification held by an organization, with validity dates."
+    },
+    {
+      "name": "Shipment",
+      "parent": null,
+      "description": "A movement of a quantity of a product from an origin facility to a destination facility by a carrier."
+    }
+  ],
+  "object_properties": [
+    {
+      "name": "basedIn",
+      "domain": "Organization",
+      "range": "Location",
+      "transitive": false,
+      "functional": false,
+      "description": "Location where the organization is headquartered or based."
+    },
+    {
+      "name": "locatedIn",
+      "domain": "Facility",
+      "range": "Location",
+      "transitive": false,
+      "functional": true,
+      "description": "Location where the facility is situated."
+    },
+    {
+      "name": "operatedBy",
+      "domain": "Facility",
+      "range": "Organization",
+      "transitive": false,
+      "functional": true,
+      "description": "Organization that operates the facility."
+    },
+    {
+      "name": "assembledAt",
+      "domain": "Product",
+      "range": "Plant",
+      "transitive": false,
+      "functional": false,
+      "description": "Plant where the product is assembled or built."
+    },
+    {
+      "name": "stores",
+      "domain": "Facility",
+      "range": "Product",
+      "transitive": false,
+      "functional": false,
+      "description": "Product kept in stock at the facility (warehouse stock or plant buffer stock)."
+    },
+    {
+      "name": "distributedBy",
+      "domain": "FinishedProduct",
+      "range": "Distributor",
+      "transitive": false,
+      "functional": false,
+      "description": "Distributor that sells the finished product onward."
+    },
+    {
+      "name": "sellsTo",
+      "domain": "Distributor",
+      "range": "Retailer",
+      "transitive": false,
+      "functional": false,
+      "description": "Retailer that a distributor sells to."
+    },
+    {
+      "name": "hasBomLine",
+      "domain": "Product",
+      "range": "BillOfMaterialsLine",
+      "transitive": false,
+      "functional": false,
+      "description": "Links a product to a line of its bill of materials."
+    },
+    {
+      "name": "bomComponent",
+      "domain": "BillOfMaterialsLine",
+      "range": "Product",
+      "transitive": false,
+      "functional": true,
+      "description": "The component product referenced by a bill of materials line."
+    },
+    {
+      "name": "hasComponent",
+      "domain": "Product",
+      "range": "Product",
+      "transitive": true,
+      "functional": false,
+      "description": "Product is built (directly or indirectly) from the other product; transitive shortcut over BOM lines for multi-level traversal."
+    },
+    {
+      "name": "agreementSupplier",
+      "domain": "SupplyAgreement",
+      "range": "Supplier",
+      "transitive": false,
+      "functional": true,
+      "description": "Supplier party of the agreement."
+    },
+    {
+      "name": "agreementCustomer",
+      "domain": "SupplyAgreement",
+      "range": "Organization",
+      "transitive": false,
+      "functional": true,
+      "description": "Buying party of the agreement."
+    },
+    {
+      "name": "coversProduct",
+      "domain": "SupplyAgreement",
+      "range": "Product",
+      "transitive": false,
+      "functional": true,
+      "description": "Product supplied under the agreement."
+    },
+    {
+      "name": "holdsCertification",
+      "domain": "Organization",
+      "range": "Certification",
+      "transitive": false,
+      "functional": false,
+      "description": "Certification held (currently or formerly) by the organization."
+    },
+    {
+      "name": "shippedFrom",
+      "domain": "Shipment",
+      "range": "Facility",
+      "transitive": false,
+      "functional": true,
+      "description": "Origin facility of the shipment."
+    },
+    {
+      "name": "shippedTo",
+      "domain": "Shipment",
+      "range": "Facility",
+      "transitive": false,
+      "functional": true,
+      "description": "Destination facility of the shipment."
+    },
+    {
+      "name": "carriedBy",
+      "domain": "Shipment",
+      "range": "FreightCarrier",
+      "transitive": false,
+      "functional": false,
+      "description": "Carrier transporting the shipment."
+    },
+    {
+      "name": "shipsProduct",
+      "domain": "Shipment",
+      "range": "Product",
+      "transitive": false,
+      "functional": true,
+      "description": "Product type carried in the shipment."
+    }
+  ],
+  "datatype_properties": [
+    {
+      "name": "organizationName",
+      "domain": "Organization",
+      "datatype": "string",
+      "description": "Name of the organization."
+    },
+    {
+      "name": "cityName",
+      "domain": "Location",
+      "datatype": "string",
+      "description": "City name."
+    },
+    {
+      "name": "countryName",
+      "domain": "Location",
+      "datatype": "string",
+      "description": "Country name."
+    },
+    {
+      "name": "facilityName",
+      "domain": "Facility",
+      "datatype": "string",
+      "description": "Name of the facility."
+    },
+    {
+      "name": "sku",
+      "domain": "Product",
+      "datatype": "string",
+      "description": "Stock keeping unit code of the product."
+    },
+    {
+      "name": "productName",
+      "domain": "Product",
+      "datatype": "string",
+      "description": "Human-readable product name."
+    },
+    {
+      "name": "quantityPerUnit",
+      "domain": "BillOfMaterialsLine",
+      "datatype": "integer",
+      "description": "Number of component units needed per unit of the parent product."
+    },
+    {
+      "name": "leadTimeDays",
+      "domain": "SupplyAgreement",
+      "datatype": "integer",
+      "description": "Lead time in days agreed for this supplier-product-customer combination."
+    },
+    {
+      "name": "agreementStartDate",
+      "domain": "SupplyAgreement",
+      "datatype": "date",
+      "description": "Date from which the agreement is in effect."
+    },
+    {
+      "name": "certificationStandard",
+      "domain": "Certification",
+      "datatype": "string",
+      "description": "Standard certified against, e.g. ISO 9001."
+    },
+    {
+      "name": "expiryDate",
+      "domain": "Certification",
+      "datatype": "date",
+      "description": "Date the certification expires or expired."
+    },
+    {
+      "name": "isValid",
+      "domain": "Certification",
+      "datatype": "boolean",
+      "description": "Whether the certification is currently valid."
+    },
+    {
+      "name": "shipmentId",
+      "domain": "Shipment",
+      "datatype": "string",
+      "description": "Identifier of the shipment, e.g. SH-1042."
+    },
+    {
+      "name": "shippedQuantity",
+      "domain": "Shipment",
+      "datatype": "integer",
+      "description": "Number of product units in the shipment."
+    },
+    {
+      "name": "departureDate",
+      "domain": "Shipment",
+      "datatype": "date",
+      "description": "Date the shipment left its origin."
+    },
+    {
+      "name": "deliveryDate",
+      "domain": "Shipment",
+      "datatype": "date",
+      "description": "Date the shipment was delivered."
+    },
+    {
+      "name": "shipmentStatus",
+      "domain": "Shipment",
+      "datatype": "string",
+      "description": "Current status, e.g. in transit or delivered."
+    }
+  ],
+  "question_coverage": [],
+  "design_notes": "Organization roles (Manufacturer, Supplier, Distributor, Retailer, FreightCarrier) are subclasses; an individual may have several types (e.g. VoltCells is a supplier that also operates a warehouse). Specific companies, plants, products and shipments are individuals, not classes. Lead time depends on supplier+product+customer, so it lives on a reified SupplyAgreement; sole-sourcing is derivable by counting agreements per product. BOM quantities (40 cells per pack) need a reified BillOfMaterialsLine; a transitive hasComponent shortcut supports multi-level part explosion (cells -> battery pack -> bike). Certification is a class so expiry/validity can be recorded. Shipment is reified with origin/destination facilities, carrier, product, quantity, dates and status. Stock is modeled simply via 'stores' without quantities, since no stock levels are given."
+}
