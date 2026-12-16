@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "The E-Bike X1 is built from a BP-500 battery pack (made of CL-21700 cells and a BMS-12 board), an FR-AL7 frame and an HM-250 hub motor. Today these parts come from: VoltCells Ltd (Wrocław/Poznań, Poland) and, since 1 May 2026, Nordcell AB (Västerås, Sweden) for CL-21700 cells, which were previously single-sourced from VoltCells; Circuitra (Tallinn, Estonia) for BMS-12 boards; Ferro Frames (Brescia, Italy) and Alu Tech (Valencia, Spain) for FR-AL7 frames; and DriveCo (Shenzhen, China) for HM-250 hub motors.",
+  "sources": [
+   "story",
+   "meeting_second_source",
+   "nordcell_agreement",
+   "q2_review"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10649,
+  "output_tokens": 291
+ }
+}

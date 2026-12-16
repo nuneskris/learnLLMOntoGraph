@@ -1,0 +1,107 @@
+{
+  "entities": [
+    {
+      "id": "sh_1060",
+      "name": "SH-1060",
+      "type": "Shipment"
+    },
+    {
+      "id": "acme_lyon_plant",
+      "name": "Acme plant in Lyon",
+      "type": "Plant"
+    },
+    {
+      "id": "bms_12",
+      "name": "battery management board BMS-12",
+      "type": "Part"
+    },
+    {
+      "id": "circuitra",
+      "name": "Circuitra",
+      "type": "Supplier"
+    },
+    {
+      "id": "cl_21700",
+      "name": "Li-ion cell 21700",
+      "type": "Part"
+    },
+    {
+      "id": "hm_250",
+      "name": "hub motor HM-250",
+      "type": "Part"
+    },
+    {
+      "id": "e_bike_x1",
+      "name": "E-Bike X1",
+      "type": "Product"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "type": "City"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1060",
+      "predicate": "shipsTo",
+      "object": "acme_lyon_plant",
+      "evidence": "Shipment SH-1060 arrived at the Lyon plant on 15 April 2026."
+    },
+    {
+      "subject": "sh_1060",
+      "predicate": "carries",
+      "object": "bms_12",
+      "evidence": "It carried 3,000 BMS-12 boards from Circuitra"
+    },
+    {
+      "subject": "acme_lyon_plant",
+      "predicate": "stores",
+      "object": "cl_21700",
+      "evidence": "The Lyon plant continues to keep buffer stock of CL-21700 cells and HM-250 hub motors."
+    },
+    {
+      "subject": "acme_lyon_plant",
+      "predicate": "stores",
+      "object": "hm_250",
+      "evidence": "The Lyon plant continues to keep buffer stock of CL-21700 cells and HM-250 hub motors."
+    },
+    {
+      "subject": "acme_bikes",
+      "predicate": "operates",
+      "object": "acme_lyon_plant",
+      "evidence": "From: Acme plant in Lyon"
+    },
+    {
+      "subject": "acme_lyon_plant",
+      "predicate": "locatedIn",
+      "object": "lyon",
+      "evidence": "From: Acme plant in Lyon"
+    },
+    {
+      "subject": "acme_bikes",
+      "predicate": "manufactures",
+      "object": "e_bike_x1",
+      "evidence": "Production of the E-Bike X1 is back to normal"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1060",
+      "property": "quantity",
+      "value": "3000",
+      "evidence": "It carried 3,000 BMS-12 boards from Circuitra"
+    },
+    {
+      "subject": "sh_1060",
+      "property": "status",
+      "value": "delivered",
+      "evidence": "its status is now delivered"
+    }
+  ]
+}

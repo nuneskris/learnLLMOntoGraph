@@ -9,6 +9,7 @@ The API key is read from the project's .env (ANTHROPIC_API_KEY).
 from __future__ import annotations
 
 import os
+import threading
 from typing import TypeVar
 
 import anthropic
@@ -26,6 +27,27 @@ _FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
 T = TypeVar("T", bound=BaseModel)
 
 _client: anthropic.Anthropic | None = None
+
+# Token usage of every real call made in this Python session (cached answers cost nothing and aren't listed).
+USAGE: list[dict] = []
+_last = threading.local()
+
+
+def _record(response) -> dict:
+    u = {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
+    USAGE.append(u)
+    _last.usage = u
+    return u
+
+
+def last_usage() -> dict | None:
+    """Token usage of the most recent call made by this thread."""
+    return getattr(_last, "usage", None)
+
+
+def cost_usd(usage: list[dict]) -> float:
+    """Price of claude-opus-5-5: $4 per million input tokens, $20 per million output tokens."""
+    return sum(u["input_tokens"] * 4e-6 + u["output_tokens"] * 20e-6 for u in usage)
 
 
 def client() -> anthropic.Anthropic:
@@ -55,6 +77,7 @@ def ask(prompt: str, system: str | None = None, effort: str = "medium", max_toke
         **_FALLBACK,
     )
     _check(response)
+    _record(response)
     return "".join(b.text for b in response.content if b.type == "text")
 
 
@@ -71,4 +94,5 @@ def parse(prompt: str, schema: type[T], system: str | None = None, effort: str =
         **_FALLBACK,
     )
     _check(response)
+    _record(response)
     return response.parsed_output

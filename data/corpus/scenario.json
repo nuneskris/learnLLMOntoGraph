@@ -1,0 +1,222 @@
+{
+ "about": "Ground truth for the GraphRAG experiment: what happened at Acme Bikes from March to June 2026. Each brief becomes one document (Claude writes the text). The answer key is written from these briefs, so it does not depend on any pipeline.",
+ "as_of": "2026-06-30",
+ "documents": [
+  {
+   "id": "story", "date": null, "kind": "company overview", "file": "supply_chain_story.md",
+   "note": "Existing document from the earlier experiments (undated)."
+  },
+  {
+   "id": "email", "date": "2026-03-20", "kind": "supplier email", "file": "email_voltcells_update.md",
+   "note": "Existing document from the earlier experiments."
+  },
+  {
+   "id": "ferro_leadtime", "date": "2026-03-25", "kind": "supplier email",
+   "sender": "Ferro Frames sales, Brescia", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Ferro Frames announces new supply agreement terms for the aluminium frame FR-AL7.",
+    "Under the new terms the lead time for FR-AL7 frames is 42 days (it was 35 days), effective 1 May 2026."
+   ],
+   "context": ["The reason: Ferro Frames' Brescia plant is moving to a new welding line.", "The price per frame is unchanged."],
+   "must_include": ["FR-AL7", "42", "35", "1 May 2026"]
+  },
+  {
+   "id": "customs_release", "date": "2026-03-27", "kind": "goods-receipt note (internal email)",
+   "sender": "Acme plant in Lyon, goods receiving", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Shipment SH-1042 was released by German customs on 25 March 2026.",
+    "SH-1042 arrived at the Acme plant in Lyon on 27 March 2026; its status is now delivered.",
+    "All 20,000 CL-21700 cells were received."
+   ],
+   "context": ["Customs held the shipment because the dangerous-goods declaration for the lithium cells was incomplete.", "The missing paperwork was sent by VoltCells on 24 March."],
+   "must_include": ["SH-1042", "27 March 2026", "delivered", "20,000", "dangerous-goods"]
+  },
+  {
+   "id": "sh1051_delivered", "date": "2026-04-02", "kind": "goods-receipt email",
+   "sender": "Acme plant in Porto, goods receiving", "recipient": "VoltCells logistics",
+   "facts": [
+    "Shipment SH-1051 (15,000 CL-21700 cells from the VoltCells warehouse in Poznań) arrived at the Acme plant in Porto on 2 April 2026; its status is delivered."
+   ],
+   "context": ["The packaging was in good condition.", "Porto thanks VoltCells for the quick first delivery from Poznań."],
+   "must_include": ["SH-1051", "15,000", "Poznań", "2 April 2026", "delivered"]
+  },
+  {
+   "id": "meeting_second_source", "date": "2026-04-03", "kind": "meeting notes",
+   "sender": "Acme Bikes purchasing team", "recipient": "internal",
+   "facts": [
+    "Acme decides to qualify a second supplier for the 21700 Li-ion cells (CL-21700).",
+    "The selected candidate is Nordcell AB, a cell maker based in Västerås, Sweden."
+   ],
+   "context": [
+    "Reasons: VoltCells is today the only source of the cells; the customs hold of SH-1042 stopped the Lyon assembly line for two days; and VoltCells raised its lead time from 21 to 28 days because of raw-material shortages.",
+    "A second candidate, a cell maker in South Korea, was rejected because its lead time was 90 days.",
+    "Action: the legal team drafts the supply agreement with Nordcell."
+   ],
+   "must_include": ["Nordcell", "Västerås", "two days", "90 days", "21 to 28"]
+  },
+  {
+   "id": "circuitra_sh1060", "date": "2026-04-08", "kind": "supplier email",
+   "sender": "Circuitra logistics, Tallinn", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Circuitra operates a warehouse in Tallinn, Estonia, which stores BMS-12 battery management boards.",
+    "Shipment SH-1060 left the Circuitra warehouse in Tallinn on 8 April 2026, carrying 3,000 BMS-12 boards to the Acme plant in Lyon; its status is in transit."
+   ],
+   "context": ["The shipment travels by truck."],
+   "must_include": ["SH-1060", "3,000", "BMS-12", "Tallinn", "8 April 2026", "in transit"]
+  },
+  {
+   "id": "rhone_freight", "date": "2026-04-10", "kind": "carrier email",
+   "sender": "Rhône Freight account manager", "recipient": "Acme Bikes logistics",
+   "facts": [],
+   "context": [
+    "Rhône Freight, a freight carrier, announces a 6% increase in its truck rates from 1 July 2026 because of fuel and toll costs.",
+    "Rhône Freight is opening a new cross-dock depot near Lyon in the summer to shorten pick-up times."
+   ],
+   "must_include": ["Rhône Freight", "6%"]
+  },
+  {
+   "id": "nordcell_agreement", "date": "2026-04-14", "kind": "purchasing memo",
+   "sender": "Acme Bikes purchasing", "recipient": "Acme Bikes management",
+   "facts": [
+    "Acme signed a supply agreement with Nordcell AB for CL-21700 cells, with a lead time of 35 days, valid from 1 May 2026.",
+    "Nordcell operates a warehouse in Västerås, Sweden, which stores 21700 cells."
+   ],
+   "context": ["With this agreement the cells are dual-sourced (VoltCells and Nordcell)."],
+   "must_include": ["Nordcell", "35 days", "1 May 2026", "Västerås"]
+  },
+  {
+   "id": "lyon_weekly_apr", "date": "2026-04-17", "kind": "plant weekly report",
+   "sender": "Acme plant in Lyon", "recipient": "Acme Bikes operations",
+   "facts": [
+    "Shipment SH-1060 (3,000 BMS-12 boards from Circuitra) arrived at the Lyon plant on 15 April 2026; its status is delivered.",
+    "The Lyon plant keeps buffer stock of CL-21700 cells and HM-250 hub motors."
+   ],
+   "context": [
+    "At incoming inspection, 2% of the BMS-12 boards (60 boards) failed the electrical test and were sent back to Circuitra.",
+    "Production of the E-Bike X1 is back to normal after the two-day stop in March."
+   ],
+   "must_include": ["SH-1060", "15 April 2026", "delivered", "60 boards", "HM-250"]
+  },
+  {
+   "id": "cargo_k3_launch", "date": "2026-04-20", "kind": "press release",
+   "sender": "Acme Bikes communications", "recipient": "public",
+   "facts": [
+    "Acme Bikes announces a new product, the Cargo K3 cargo e-bike (SKU CG-K3), which Acme manufactures at its plant in Porto.",
+    "The Cargo K3 is built from the battery pack BP-500, the aluminium frame FR-AL7 and the hub motor HM-250."
+   ],
+   "context": ["It targets delivery companies and goes on sale in September 2026."],
+   "must_include": ["Cargo K3", "CG-K3", "BP-500", "FR-AL7", "HM-250", "Porto"]
+  },
+  {
+   "id": "driveco_sh1070", "date": "2026-04-28", "kind": "supplier email",
+   "sender": "DriveCo export department, Shenzhen", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "DriveCo operates a plant in Shenzhen, China.",
+    "Shipment SH-1070 left the DriveCo plant in Shenzhen on 28 April 2026, carrying 1,200 HM-250 hub motors to the Acme plant in Lyon; its status is in transit."
+   ],
+   "context": ["The motors travel by sea freight; DriveCo will confirm the arrival date once the vessel reaches Europe."],
+   "must_include": ["SH-1070", "1,200", "HM-250", "Shenzhen", "28 April 2026", "in transit"]
+  },
+  {
+   "id": "alu_tech_sh1075", "date": "2026-05-12", "kind": "supplier email",
+   "sender": "Alu Tech logistics, Valencia", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Alu Tech has opened a warehouse in Valencia, Spain, which stores FR-AL7 frames.",
+    "Shipment SH-1075 left the Alu Tech warehouse in Valencia on 12 May 2026, carrying 300 FR-AL7 frames to the Acme plant in Porto; its status is in transit."
+   ],
+   "context": ["The new warehouse lets Alu Tech deliver from stock."],
+   "must_include": ["SH-1075", "300", "FR-AL7", "Valencia", "12 May 2026", "in transit"]
+  },
+  {
+   "id": "velo_complaint", "date": "2026-05-18", "kind": "customer email",
+   "sender": "Velo Distribution, key account manager", "recipient": "Acme Bikes sales",
+   "facts": [],
+   "context": [
+    "Velo Distribution, the distributor that sells Acme bikes to bike shops, complains that E-Bike X1 deliveries to bike shops were about two weeks late in April and May 2026.",
+    "Three bike shops cancelled their orders because of the delays.",
+    "Velo Distribution asks Acme for compensation and for a firm delivery plan for June."
+   ],
+   "must_include": ["Velo Distribution", "two weeks", "Three", "compensation"]
+  },
+  {
+   "id": "porto_weekly_may", "date": "2026-05-20", "kind": "plant weekly report",
+   "sender": "Acme plant in Porto", "recipient": "Acme Bikes operations",
+   "facts": [
+    "Shipment SH-1075 (300 FR-AL7 frames from Alu Tech) arrived at the Porto plant on 20 May 2026; its status is delivered.",
+    "The Porto plant keeps buffer stock of FR-AL7 frames."
+   ],
+   "context": ["The first Cargo K3 prototypes were assembled this week."],
+   "must_include": ["SH-1075", "20 May 2026", "delivered", "FR-AL7"]
+  },
+  {
+   "id": "krakow_warehouse", "date": "2026-06-01", "kind": "internal announcement",
+   "sender": "Acme Bikes operations", "recipient": "all staff",
+   "facts": [
+    "Acme Bikes opened a new warehouse in Kraków, Poland, on 1 June 2026; Acme operates it.",
+    "The Kraków warehouse stores BP-500 battery packs."
+   ],
+   "context": ["It supplies spare battery packs to service centres in Central and Eastern Europe."],
+   "must_include": ["Kraków", "1 June 2026", "BP-500"]
+  },
+  {
+   "id": "nordcell_sh1085", "date": "2026-06-03", "kind": "supplier email",
+   "sender": "Nordcell AB logistics, Västerås", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Shipment SH-1085, the first Nordcell shipment, left the Nordcell warehouse in Västerås on 3 June 2026, carrying 10,000 CL-21700 cells to the Acme plant in Porto; its status is delayed."
+   ],
+   "context": ["The delay is caused by a port strike in Gothenburg; Nordcell expects about one week of delay."],
+   "must_include": ["SH-1085", "10,000", "3 June 2026", "delayed", "Gothenburg"]
+  },
+  {
+   "id": "driveco_leadtime", "date": "2026-06-10", "kind": "supplier email",
+   "sender": "DriveCo sales, Shenzhen", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "DriveCo announces new supply agreement terms for the HM-250 hub motor: the lead time increases from 60 to 75 days, effective 1 July 2026."
+   ],
+   "context": ["The reason is a shortage of shipping containers on the Asia-Europe route."],
+   "must_include": ["HM-250", "60", "75", "1 July 2026"]
+  },
+  {
+   "id": "circuitra_leadtime", "date": "2026-06-15", "kind": "supplier email",
+   "sender": "Circuitra sales, Tallinn", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Circuitra announces new supply agreement terms for the BMS-12 board: the lead time is reduced from 14 to 10 days, effective 1 June 2026."
+   ],
+   "context": [
+    "The reason is a second production shift in Tallinn.",
+    "Circuitra apologises again for the 60 BMS-12 boards that failed Acme's inspection in April; replacements were delivered in May."
+   ],
+   "must_include": ["BMS-12", "14", "10 days", "1 June 2026", "60"]
+  },
+  {
+   "id": "ferro_quality", "date": "2026-06-20", "kind": "supplier email",
+   "sender": "Ferro Frames quality manager", "recipient": "Acme Bikes purchasing",
+   "facts": [],
+   "context": [
+    "Ferro Frames has renewed its ISO 9001 quality certification.",
+    "Ferro Frames announces a 4% price increase for FR-AL7 frames from 1 September 2026, because of higher aluminium prices."
+   ],
+   "must_include": ["ISO 9001", "4%", "1 September 2026"]
+  },
+  {
+   "id": "voltcells_sh1080", "date": "2026-06-22", "kind": "supplier email",
+   "sender": "VoltCells logistics", "recipient": "Acme Bikes purchasing",
+   "facts": [
+    "Shipment SH-1080 left the VoltCells warehouse in Poznań on 22 June 2026, carrying 25,000 CL-21700 cells to the Acme plant in Lyon; its status is in transit."
+   ],
+   "context": ["The dangerous-goods declaration is attached this time to avoid another customs hold."],
+   "must_include": ["SH-1080", "25,000", "Poznań", "22 June 2026", "in transit"]
+  },
+  {
+   "id": "q2_review", "date": "2026-06-26", "kind": "quarterly review summary",
+   "sender": "Acme Bikes supply-chain team", "recipient": "Acme Bikes management",
+   "facts": [],
+   "context": [
+    "Main events of the quarter: the two-day stop of the Lyon line in March, the decision to dual-source the 21700 cells (Nordcell since May), and the Velo Distribution complaint about late E-Bike X1 deliveries.",
+    "Open risk: lead times are rising for hub motors (DriveCo) from July.",
+    "Priority for Q3: reduce single-source risk further."
+   ],
+   "must_include": ["Nordcell", "Velo Distribution", "DriveCo"]
+  }
+ ]
+}

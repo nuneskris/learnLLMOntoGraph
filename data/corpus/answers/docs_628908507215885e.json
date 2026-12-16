@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "VoltCells, the original sole source of the 21700 cells, raised its lead time from 21 to 28 days on 1 April 2026 because of raw-material shortages. To cut its reliance on one supplier (the SH-1042 customs hold had also stopped the Lyon line for two days), Acme signed with Nordcell AB as a second source. Nordcell's agreement started on 1 May 2026 with a 35-day lead time. So today the cells come from two suppliers: VoltCells at 28 days and Nordcell at 35 days.",
+  "sources": [
+   "story",
+   "email",
+   "meeting_second_source",
+   "nordcell_agreement"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10643,
+  "output_tokens": 211
+ }
+}

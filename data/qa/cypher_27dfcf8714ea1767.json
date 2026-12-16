@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment)-[:SHIPS_TO]->(f:Facility) WHERE toLower(s.status) = 'in transit' AND (toLower(f.name) CONTAINS 'lyon' OR any(a IN coalesce(f.aliases, []) WHERE toLower(a) CONTAINS 'lyon')) AND f:Plant OPTIONAL MATCH (s)-[:CARRIES]->(i:Item) OPTIONAL MATCH (s)-[:SHIPS_FROM]->(src:Facility) RETURN s.name AS shipment, f.name AS destination, src.name AS origin, i.name AS item, s.quantity AS quantity, s.shipDate AS shipDate, s.sources AS sources ORDER BY shipment",
+  "explanation": "Finds shipments with status 'in transit' whose destination is a plant matching 'Lyon', and returns the item each carries with quantity, origin, ship date and the shipment's sources."
+}

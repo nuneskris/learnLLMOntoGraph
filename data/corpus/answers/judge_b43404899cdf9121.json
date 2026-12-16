@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer matches every lead time in the key, correctly treats the battery pack as having no stated lead time, and identifies the hub motor at 60 days as the longest."
+ },
+ "usage": {
+  "input_tokens": 924,
+  "output_tokens": 68
+ }
+}

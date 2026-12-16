@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "partially_correct",
+  "reason": "The answer correctly identifies Nordcell AB, the single-source situation and the lead-time increase, but it omits the SH-1042 customs hold that stopped the Lyon line and the rejected South Korean candidate."
+ },
+ "usage": {
+  "input_tokens": 819,
+  "output_tokens": 90
+ }
+}

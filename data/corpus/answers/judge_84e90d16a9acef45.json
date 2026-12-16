@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names HM-250 (DriveCo) and BMS-12 (Circuitra) as the single-source parts, and correctly notes that the cells and the FR-AL7 frame have two suppliers each."
+ },
+ "usage": {
+  "input_tokens": 787,
+  "output_tokens": 84
+ }
+}

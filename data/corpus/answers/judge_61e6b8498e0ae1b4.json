@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names both shipments, SH-1042 from Wrocław on 3 March and SH-1051 from Poznań on 18 March, matching the key, and the extra details do not conflict with it."
+ },
+ "usage": {
+  "input_tokens": 726,
+  "output_tokens": 79
+ }
+}

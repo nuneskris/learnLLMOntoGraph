@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (p:Part) WHERE toLower(p.name) CONTAINS '21700' OR any(a IN coalesce(p.aliases, []) WHERE toLower(a) CONTAINS '21700') MATCH (s:Supplier)-[r:SUPPLIES]->(p) OPTIONAL MATCH (s)-[:HAS_AGREEMENT]->(ag:SupplyAgreement)-[:COVERS_PART]->(p) RETURN p.name AS part, s.name AS supplier, ag.name AS agreement, ag.validFrom AS validFrom, ag.leadTimeDays AS leadTimeDays, r.evidence AS supplyEvidence, s.sources AS supplierSources, coalesce(ag.sources, []) + coalesce(r.sources, []) AS sources ORDER BY supplier, validFrom",
+  "explanation": "Finds the 21700 cell part and lists every supplier of it with their agreements (dates, lead times), plus the evidence and source documents (e.g. meeting notes and purchasing memo) that explain why a second source was added and who it is."
+}

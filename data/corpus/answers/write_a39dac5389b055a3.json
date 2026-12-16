@@ -1,0 +1,7 @@
+{
+ "result": "Subject: Rate update from 1 July 2026 and new depot near Lyon\n\nDear Acme Bikes logistics team,\n\nI hope you are well. As your account manager at Rhône Freight, I wanted to give you early notice of two changes that will affect your shipments with us.\n\nFirst, Rhône Freight will apply a 6% increase to its truck rates from 1 July 2026. This adjustment reflects the continued rise in fuel and toll costs, which we have absorbed for as long as possible. Revised rate sheets will follow, and the new rates will apply to all truck bookings from that date.\n\nSecond, some better news: we are opening a new cross-dock depot near Lyon this summer. The site is designed to shorten pick-up times, so your consignments should be collected and on the road faster. I will share operational details and the go-live timing as soon as they are confirmed.\n\nWe value our partnership with Acme Bikes and want to keep your supply chain running smoothly through these changes. If you would like to discuss how the rate increase affects your planned volumes, or how you can best use the new depot, please let me know and I will gladly set up a call.\n\nKind regards,\n\nClaire\nAccount Manager\nRhône Freight",
+ "usage": {
+  "input_tokens": 360,
+  "output_tokens": 497
+ }
+}

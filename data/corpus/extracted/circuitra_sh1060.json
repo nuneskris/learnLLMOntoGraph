@@ -1,0 +1,119 @@
+{
+  "entities": [
+    {
+      "id": "sh_1060",
+      "name": "SH-1060",
+      "type": "Shipment"
+    },
+    {
+      "id": "circuitra_tallinn_warehouse",
+      "name": "Circuitra warehouse in Tallinn",
+      "type": "Warehouse"
+    },
+    {
+      "id": "circuitra",
+      "name": "Circuitra",
+      "type": "Supplier"
+    },
+    {
+      "id": "tallinn",
+      "name": "Tallinn",
+      "type": "City"
+    },
+    {
+      "id": "estonia",
+      "name": "Estonia",
+      "type": "Country"
+    },
+    {
+      "id": "bms_12",
+      "name": "battery management board BMS-12",
+      "type": "Part"
+    },
+    {
+      "id": "acme_lyon_plant",
+      "name": "Acme plant in Lyon",
+      "type": "Plant"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "type": "City"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1060",
+      "predicate": "shipsFrom",
+      "object": "circuitra_tallinn_warehouse",
+      "evidence": "shipment SH-1060 left our Circuitra warehouse in Tallinn, Estonia"
+    },
+    {
+      "subject": "sh_1060",
+      "predicate": "shipsTo",
+      "object": "acme_lyon_plant",
+      "evidence": "The shipment contains 3,000 BMS-12 boards for your plant in Lyon."
+    },
+    {
+      "subject": "sh_1060",
+      "predicate": "carries",
+      "object": "bms_12",
+      "evidence": "The shipment contains 3,000 BMS-12 boards"
+    },
+    {
+      "subject": "circuitra",
+      "predicate": "operates",
+      "object": "circuitra_tallinn_warehouse",
+      "evidence": "our Circuitra warehouse in Tallinn"
+    },
+    {
+      "subject": "circuitra_tallinn_warehouse",
+      "predicate": "locatedIn",
+      "object": "tallinn",
+      "evidence": "our Circuitra warehouse in Tallinn, Estonia"
+    },
+    {
+      "subject": "tallinn",
+      "predicate": "inCountry",
+      "object": "estonia",
+      "evidence": "Tallinn, Estonia"
+    },
+    {
+      "subject": "circuitra_tallinn_warehouse",
+      "predicate": "stores",
+      "object": "bms_12",
+      "evidence": "this is the site where we store your BMS-12 battery management boards"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1060",
+      "property": "quantity",
+      "value": "3000",
+      "evidence": "The shipment contains 3,000 BMS-12 boards"
+    },
+    {
+      "subject": "sh_1060",
+      "property": "shipDate",
+      "value": "2026-04-08",
+      "evidence": "left our Circuitra warehouse in Tallinn, Estonia, today, 8 April 2026"
+    },
+    {
+      "subject": "sh_1060",
+      "property": "status",
+      "value": "in transit",
+      "evidence": "its current status is in transit"
+    },
+    {
+      "subject": "sh_1060",
+      "property": "name",
+      "value": "SH-1060",
+      "evidence": "shipment SH-1060"
+    }
+  ]
+}

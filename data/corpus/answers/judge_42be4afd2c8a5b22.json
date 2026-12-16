@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer matches every fact in the key: Lyon incoming inspection in April, BMS-12 boards from SH-1060, 2% (60 boards) failing the electrical test, return to Circuitra, and replacements in May, with extra context that is consistent with it."
+ },
+ "usage": {
+  "input_tokens": 735,
+  "output_tokens": 101
+ }
+}

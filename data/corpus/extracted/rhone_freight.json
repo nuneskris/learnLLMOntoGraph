@@ -1,0 +1,28 @@
+{
+  "entities": [
+    {
+      "id": "rhone_freight",
+      "name": "Rhône Freight",
+      "type": "Organization"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "rhone_freight_lyon_depot",
+      "name": "Rhône Freight cross-dock depot near Lyon",
+      "type": "Facility"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "rhone_freight",
+      "predicate": "operates",
+      "object": "rhone_freight_lyon_depot",
+      "evidence": "we are opening a new cross-dock depot near Lyon this summer"
+    }
+  ],
+  "attributes": []
+}

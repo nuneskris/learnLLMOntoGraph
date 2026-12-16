@@ -1,0 +1,4 @@
+{
+  "cypher": "CALL { MATCH (n:Entity) WHERE 'velo_complaint' IN n.sources RETURN labels(n) AS kind, n.name AS name, n.status AS status, [k IN keys(n) WHERE k STARTS WITH 'evidence' | n[k]] AS evidence, n.sources AS sources UNION MATCH (a:Entity)-[r]->(b:Entity) WHERE 'velo_complaint' IN r.sources RETURN [type(r)] AS kind, a.name + ' -> ' + b.name AS name, null AS status, [r.evidence] AS evidence, r.sources AS sources } RETURN kind, name, status, evidence, sources",
+  "explanation": "Collects every entity and relationship mentioned in the velo_complaint document (Velo Distribution's customer email), along with their supporting evidence quotes and sources, to show what the complaint was about."
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer states every fact in the key: Lyon incoming inspection in April, shipment SH-1060, 2% (60 boards) failing the electrical test, return to Circuitra and replacements delivered in May, and its extra context does not conflict with the key."
+ },
+ "usage": {
+  "input_tokens": 739,
+  "output_tokens": 98
+ }
+}

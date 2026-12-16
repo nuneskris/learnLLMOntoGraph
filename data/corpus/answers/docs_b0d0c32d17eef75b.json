@@ -1,0 +1,20 @@
+{
+ "result": {
+  "answer": "VoltCells supplies the CL-21700 cells, which go into both battery packs. The products at risk are the E-Bike X1 (BP-500, Lyon), the City C2 (BP-300, Porto) and the new Cargo K3 (BP-500, Porto, on sale from September 2026), plus BP-500 spare packs supplied from the Kraków warehouse. The risk is lower today than before. VoltCells is no longer the only source: Nordcell's agreement took effect on 1 May 2026, with a 35-day lead time versus VoltCells' 28 days. Lyon also keeps buffer cell stock. However, Nordcell's first shipment (SH-1085 to Porto) was delayed by a port strike, so its reliability is not yet proven.",
+  "sources": [
+   "story",
+   "email",
+   "meeting_second_source",
+   "nordcell_agreement",
+   "cargo_k3_launch",
+   "krakow_warehouse",
+   "nordcell_sh1085",
+   "lyon_weekly_apr",
+   "q2_review"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10638,
+  "output_tokens": 601
+ }
+}

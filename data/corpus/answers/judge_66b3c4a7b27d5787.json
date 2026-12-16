@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "partially_correct",
+  "reason": "The answer correctly identifies SH-1080 and its details, but it omits SH-1070 (the 1,200 HM-250 hub motors from DriveCo's Shenzhen plant), which is also in transit."
+ },
+ "usage": {
+  "input_tokens": 769,
+  "output_tokens": 88
+ }
+}

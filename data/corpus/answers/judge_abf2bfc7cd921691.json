@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names both shipments with the right warehouses and dates, matching the key; the extra details and the hedge about Wrocław don't contradict it."
+ },
+ "usage": {
+  "input_tokens": 699,
+  "output_tokens": 63
+ }
+}

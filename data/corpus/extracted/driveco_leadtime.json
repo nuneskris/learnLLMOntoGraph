@@ -1,0 +1,63 @@
+{
+  "entities": [
+    {
+      "id": "driveco",
+      "name": "DriveCo",
+      "type": "Supplier"
+    },
+    {
+      "id": "hm_250",
+      "name": "hub motor HM-250",
+      "type": "Part"
+    },
+    {
+      "id": "ag_driveco_motors",
+      "name": "DriveCo hub motor supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "ag_driveco_motors_2026_07",
+      "name": "DriveCo HM-250 hub motor supply agreement (from 1 July 2026)",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "driveco",
+      "predicate": "hasAgreement",
+      "object": "ag_driveco_motors_2026_07",
+      "evidence": "inform you of new supply agreement terms for the HM-250 hub motor"
+    },
+    {
+      "subject": "ag_driveco_motors_2026_07",
+      "predicate": "coversPart",
+      "object": "hm_250",
+      "evidence": "new supply agreement terms for the HM-250 hub motor"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "ag_driveco_motors_2026_07",
+      "property": "leadTimeDays",
+      "value": "75",
+      "evidence": "the lead time for the HM-250 will increase from 60 days to 75 days"
+    },
+    {
+      "subject": "ag_driveco_motors_2026_07",
+      "property": "validFrom",
+      "value": "2026-07-01",
+      "evidence": "Effective 1 July 2026"
+    },
+    {
+      "subject": "ag_driveco_motors",
+      "property": "leadTimeDays",
+      "value": "60",
+      "evidence": "the lead time for the HM-250 will increase from 60 days to 75 days"
+    }
+  ]
+}

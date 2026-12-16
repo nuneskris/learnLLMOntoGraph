@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "Two shipments left Polish facilities in March 2026: SH-1042, which departed VoltCells' Wrocław warehouse on 3 March 2026 with 20,000 CL-21700 cells for the Lyon plant (held at German customs, then delivered 27 March), and SH-1051, which departed VoltCells' new Poznań warehouse on 18 March 2026 with 15,000 cells for the Porto plant (delivered 2 April).",
+  "sources": [
+   "story",
+   "email",
+   "customs_release",
+   "sh1051_delivered"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10638,
+  "output_tokens": 180
+ }
+}

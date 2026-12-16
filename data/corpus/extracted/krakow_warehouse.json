@@ -1,0 +1,63 @@
+{
+  "entities": [
+    {
+      "id": "acme_krakow_warehouse",
+      "name": "Acme warehouse in Kraków",
+      "type": "Warehouse"
+    },
+    {
+      "id": "krakow",
+      "name": "Kraków",
+      "type": "City"
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "type": "Country"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "bp_500",
+      "name": "battery pack BP-500",
+      "type": "Part"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "acme_bikes",
+      "predicate": "operates",
+      "object": "acme_krakow_warehouse",
+      "evidence": "The site is operated by Acme Bikes directly."
+    },
+    {
+      "subject": "acme_krakow_warehouse",
+      "predicate": "locatedIn",
+      "object": "krakow",
+      "evidence": "Acme Bikes opened its new warehouse in Kraków, Poland"
+    },
+    {
+      "subject": "krakow",
+      "predicate": "inCountry",
+      "object": "poland",
+      "evidence": "its new warehouse in Kraków, Poland"
+    },
+    {
+      "subject": "acme_krakow_warehouse",
+      "predicate": "stores",
+      "object": "bp_500",
+      "evidence": "The Kraków warehouse stores BP-500 battery packs."
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "acme_krakow_warehouse",
+      "property": "name",
+      "value": "Kraków warehouse",
+      "evidence": "The Kraków warehouse stores BP-500 battery packs."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer covers every fact in the key: deliveries about two weeks late in April and May, three shops cancelling, and Velo asking for compensation and a firm June delivery plan."
+ },
+ "usage": {
+  "input_tokens": 685,
+  "output_tokens": 73
+ }
+}

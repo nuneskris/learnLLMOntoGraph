@@ -1,0 +1,7 @@
+{
+ "result": "Subject: Shipment SH-1075 dispatched from our new Valencia warehouse\n\nDear Acme Bikes Purchasing team,\n\nWe are pleased to let you know that Alu Tech has opened a new warehouse in Valencia, Spain. FR-AL7 frames are now stored at this site, so we can deliver your orders directly from stock.\n\nThe first shipment from the new warehouse is already on its way. Shipment SH-1075 left our Valencia warehouse today, 12 May 2026. It is carrying 300 FR-AL7 frames to your plant in Porto, and its current status is in transit.\n\nWe will send you a further update once the shipment is close to arrival. If you need any details for planning the receipt at Porto, please contact us and we will be glad to help.\n\nBecause FR-AL7 frames are held in stock in Valencia, we will be able to respond more quickly to your future requirements. Please feel free to share your upcoming needs with us at any time.\n\nThank you for your continued partnership.\n\nKind regards,\n\nLucía\nLogistics Coordinator\nAlu Tech Logistics, Valencia",
+ "usage": {
+  "input_tokens": 404,
+  "output_tokens": 363
+ }
+}

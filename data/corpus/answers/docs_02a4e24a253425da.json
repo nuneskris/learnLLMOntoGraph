@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "Two shipments are in transit to Lyon according to the latest documents. SH-1080 left VoltCells' Poznań warehouse on 22 June 2026 carrying 25,000 CL-21700 cells, with the dangerous-goods declaration attached. SH-1070 left DriveCo in Shenzhen by sea freight on 28 April 2026 carrying 1,200 HM-250 hub motors; no arrival has been recorded since, so it may already have arrived. Earlier Lyon shipments are no longer in transit: SH-1042 (cells) was delivered on 27 March after a customs hold, and SH-1060 (BMS-12 boards) was delivered on 15 April.",
+  "sources": [
+   "voltcells_sh1080",
+   "driveco_sh1070",
+   "customs_release",
+   "lyon_weekly_apr"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10644,
+  "output_tokens": 454
+ }
+}

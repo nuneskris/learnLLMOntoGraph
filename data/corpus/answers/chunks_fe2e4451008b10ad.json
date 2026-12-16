@@ -1,0 +1,14 @@
+{
+ "result": {
+  "answer": "Two shipments: SH-1051 left VoltCells' Poznań warehouse in Poland on 18 March 2026 with 15,000 cells for Porto. SH-1042 left VoltCells' Wrocław warehouse on 3 March 2026 with 20,000 CL-21700 cells for Lyon, though the documents don't explicitly say Wrocław is in Poland. SH-1042 was later held by German customs and delivered to Lyon on 27 March 2026.",
+  "sources": [
+   "email",
+   "story",
+   "customs_release"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1592,
+  "output_tokens": 416
+ }
+}

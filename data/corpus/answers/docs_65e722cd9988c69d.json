@@ -1,0 +1,17 @@
+{
+ "result": {
+  "answer": "As of today, the E-Bike X1 part lead times are:\n- Hub motor HM-250 (DriveCo): 60 days, rising to 75 days from 1 July 2026 (tomorrow).\n- Frame FR-AL7: 42 days from Ferro Frames (up from 35 since 1 May 2026), or 28 days from Alu Tech.\n- Battery pack BP-500: the documents give no lead time for the pack itself, but its parts are:\n  - CL-21700 cells: 28 days from VoltCells (up from 21 since 1 April 2026), or 35 days from Nordcell (supplying since 1 May 2026).\n  - BMS-12 board (Circuitra): 10 days (down from 14 since 1 June 2026).\nThe hub motor HM-250 has the longest lead time.",
+  "sources": [
+   "story",
+   "email",
+   "ferro_leadtime",
+   "nordcell_agreement",
+   "driveco_leadtime",
+   "circuitra_leadtime"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10645,
+  "output_tokens": 594
+ }
+}

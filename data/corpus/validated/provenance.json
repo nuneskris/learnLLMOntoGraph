@@ -1,0 +1,2090 @@
+[
+ {
+  "entity": "acme_bikes",
+  "property": "manufactures",
+  "value": "e_bike_x1",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Its flagship product, the E-Bike X1 (SKU EB-X1)"
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "Production of the E-Bike X1 is back to normal"
+   }
+  ]
+ },
+ {
+  "entity": "acme_bikes",
+  "property": "manufactures",
+  "value": "city_c2",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "A second, smaller plant in Porto, Portugal builds the City C2 commuter bike"
+   }
+  ]
+ },
+ {
+  "entity": "acme_bikes",
+  "property": "operates",
+  "value": "acme_lyon_plant",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "is assembled at the Acme plant in Lyon, France"
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "From: Acme plant in Lyon"
+   },
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "the Acme plant in Lyon"
+   }
+  ]
+ },
+ {
+  "entity": "acme_bikes",
+  "property": "operates",
+  "value": "acme_porto_plant",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "A second, smaller plant in Porto, Portugal"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "Acme Bikes – Porto Plant"
+   },
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "Acme Bikes' plant in Porto"
+   },
+   {
+    "document": "porto_weekly_may",
+    "evidence": "From: Acme plant in Porto"
+   },
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "bound for your plant in Porto"
+   }
+  ]
+ },
+ {
+  "entity": "acme_bikes",
+  "property": "operates",
+  "value": "acme_macon_warehouse",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Acme's central warehouse in Mâcon, France"
+   }
+  ]
+ },
+ {
+  "entity": "acme_lyon_plant",
+  "property": "locatedIn",
+  "value": "lyon",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "the Acme plant in Lyon, France"
+   },
+   {
+    "document": "customs_release",
+    "evidence": "Acme plant in Lyon"
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "From: Acme plant in Lyon"
+   },
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "the Acme plant in Lyon"
+   }
+  ]
+ },
+ {
+  "entity": "lyon",
+  "property": "inCountry",
+  "value": "france",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Lyon, France"
+   }
+  ]
+ },
+ {
+  "entity": "acme_porto_plant",
+  "property": "locatedIn",
+  "value": "porto",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "plant in Porto, Portugal"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "the Acme plant in Porto"
+   },
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "your plant in Porto"
+   }
+  ]
+ },
+ {
+  "entity": "porto",
+  "property": "inCountry",
+  "value": "portugal",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Porto, Portugal"
+   }
+  ]
+ },
+ {
+  "entity": "acme_macon_warehouse",
+  "property": "locatedIn",
+  "value": "macon",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "central warehouse in Mâcon, France"
+   }
+  ]
+ },
+ {
+  "entity": "macon",
+  "property": "inCountry",
+  "value": "france",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Mâcon, France"
+   }
+  ]
+ },
+ {
+  "entity": "acme_macon_warehouse",
+  "property": "stores",
+  "value": "e_bike_x1",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Finished bikes are stored at Acme's central warehouse in Mâcon"
+   }
+  ]
+ },
+ {
+  "entity": "acme_macon_warehouse",
+  "property": "stores",
+  "value": "city_c2",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Finished bikes are stored at Acme's central warehouse in Mâcon"
+   }
+  ]
+ },
+ {
+  "entity": "e_bike_x1",
+  "property": "hasComponent",
+  "value": "bp_500",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Each E-Bike X1 is built from a battery pack (BP-500)"
+   }
+  ]
+ },
+ {
+  "entity": "e_bike_x1",
+  "property": "hasComponent",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "an aluminium frame (FR-AL7)"
+   }
+  ]
+ },
+ {
+  "entity": "e_bike_x1",
+  "property": "hasComponent",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "and a hub motor (HM-250)"
+   }
+  ]
+ },
+ {
+  "entity": "bp_500",
+  "property": "hasComponent",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "The battery pack itself is assembled from forty Li-ion cells of type 21700 (CL-21700)"
+   }
+  ]
+ },
+ {
+  "entity": "bp_500",
+  "property": "hasComponent",
+  "value": "bms_12",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "and a battery management board (BMS-12)"
+   }
+  ]
+ },
+ {
+  "entity": "city_c2",
+  "property": "hasComponent",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "The City C2 uses the same hub motor and frame"
+   }
+  ]
+ },
+ {
+  "entity": "city_c2",
+  "property": "hasComponent",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "The City C2 uses the same hub motor and frame"
+   }
+  ]
+ },
+ {
+  "entity": "city_c2",
+  "property": "hasComponent",
+  "value": "bp_300",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "but a smaller battery pack (BP-300)"
+   }
+  ]
+ },
+ {
+  "entity": "bp_300",
+  "property": "hasComponent",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "smaller battery pack (BP-300) built from the same 21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "wroclaw",
+  "property": "inCountry",
+  "value": "poland",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Wrocław, Poland"
+   }
+  ]
+ },
+ {
+  "entity": "brescia",
+  "property": "inCountry",
+  "value": "italy",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Brescia, Italy"
+   }
+  ]
+ },
+ {
+  "entity": "valencia",
+  "property": "inCountry",
+  "value": "spain",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Valencia, Spain"
+   },
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "Valencia, Spain"
+   }
+  ]
+ },
+ {
+  "entity": "shenzhen",
+  "property": "inCountry",
+  "value": "china",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Shenzhen, China"
+   },
+   {
+    "document": "driveco_sh1070",
+    "evidence": "Shenzhen, China"
+   }
+  ]
+ },
+ {
+  "entity": "tallinn",
+  "property": "inCountry",
+  "value": "estonia",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Tallinn, Estonia"
+   },
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "Tallinn, Estonia"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells",
+  "property": "hasAgreement",
+  "value": "ag_voltcells_cells",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "under its supply agreement with Acme the lead time is 21 days"
+   },
+   {
+    "document": "email",
+    "evidence": "our supply agreement for 21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "ag_voltcells_cells",
+  "property": "coversPart",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "is the only source of the 21700 cells"
+   },
+   {
+    "document": "email",
+    "evidence": "our supply agreement for 21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "ferro_frames",
+  "property": "hasAgreement",
+  "value": "ag_ferro_frames",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Ferro Frames in Brescia, Italy supplies the aluminium frames with a lead time of 35 days"
+   },
+   {
+    "document": "ferro_leadtime",
+    "evidence": "The current lead time is 35 days."
+   }
+  ]
+ },
+ {
+  "entity": "ag_ferro_frames",
+  "property": "coversPart",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "supplies the aluminium frames with a lead time of 35 days"
+   },
+   {
+    "document": "ferro_leadtime",
+    "evidence": "The current lead time is 35 days."
+   }
+  ]
+ },
+ {
+  "entity": "alu_tech",
+  "property": "hasAgreement",
+  "value": "ag_alutech_frames",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Alu Tech in Valencia, Spain, also supplies FR-AL7 frames with a lead time of 28 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_alutech_frames",
+  "property": "coversPart",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "also supplies FR-AL7 frames"
+   }
+  ]
+ },
+ {
+  "entity": "driveco",
+  "property": "hasAgreement",
+  "value": "ag_driveco_motors",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Hub motors come from DriveCo in Shenzhen, China with a 60-day lead time"
+   }
+  ]
+ },
+ {
+  "entity": "ag_driveco_motors",
+  "property": "coversPart",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Hub motors come from DriveCo"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra",
+  "property": "hasAgreement",
+  "value": "ag_circuitra_bms",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "the BMS boards from Circuitra in Tallinn, Estonia with 14 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_circuitra_bms",
+  "property": "coversPart",
+  "value": "bms_12",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "the BMS boards from Circuitra"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells",
+  "property": "operates",
+  "value": "voltcells_wroclaw_warehouse",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "VoltCells operates its own warehouse in Wrocław"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells_wroclaw_warehouse",
+  "property": "locatedIn",
+  "value": "wroclaw",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "its own warehouse in Wrocław"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells_wroclaw_warehouse",
+  "property": "stores",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "which stores cells ready for shipping"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "shipsFrom",
+  "value": "voltcells_wroclaw_warehouse",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "shipment SH-1042 left the VoltCells warehouse in Wrocław"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "carries",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "carrying 20,000 CL-21700 cells"
+   },
+   {
+    "document": "email",
+    "evidence": "Shipment SH-1042 (20,000 x 21700 cells for your Lyon plant)"
+   },
+   {
+    "document": "customs_release",
+    "evidence": "all 20,000 CL-21700 cells were received"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "shipsTo",
+  "value": "acme_lyon_plant",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "to the Acme plant in Lyon"
+   },
+   {
+    "document": "email",
+    "evidence": "20,000 x 21700 cells for your Lyon plant"
+   },
+   {
+    "document": "customs_release",
+    "evidence": "receipt of shipment SH-1042 here at the Acme plant in Lyon on 27 March 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1043",
+  "property": "carries",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Shipment SH-1043 carried 500 FR-AL7 frames"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1043",
+  "property": "shipsFrom",
+  "value": "ferro_brescia_plant",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "from Ferro Frames' plant in Brescia"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1043",
+  "property": "shipsTo",
+  "value": "acme_lyon_plant",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "from Ferro Frames' plant in Brescia to Lyon"
+   }
+  ]
+ },
+ {
+  "entity": "ferro_frames",
+  "property": "operates",
+  "value": "ferro_brescia_plant",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Ferro Frames' plant in Brescia"
+   },
+   {
+    "document": "ferro_leadtime",
+    "evidence": "our Brescia plant is moving to a new welding line"
+   }
+  ]
+ },
+ {
+  "entity": "ferro_brescia_plant",
+  "property": "locatedIn",
+  "value": "brescia",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Ferro Frames' plant in Brescia"
+   },
+   {
+    "document": "ferro_leadtime",
+    "evidence": "our Brescia plant is moving to a new welding line"
+   }
+  ]
+ },
+ {
+  "entity": "acme_lyon_plant",
+  "property": "stores",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "The Lyon plant also keeps a small buffer stock of cells on site."
+   },
+   {
+    "document": "customs_release",
+    "evidence": "The cells have been booked into stock against this shipment."
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "The Lyon plant continues to keep buffer stock of CL-21700 cells and HM-250 hub motors."
+   }
+  ]
+ },
+ {
+  "entity": "e_bike_x1",
+  "property": "sku",
+  "value": "EB-X1",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "the E-Bike X1 (SKU EB-X1)"
+   }
+  ]
+ },
+ {
+  "entity": "bp_500",
+  "property": "sku",
+  "value": "BP-500",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "a battery pack (BP-500)"
+   }
+  ]
+ },
+ {
+  "entity": "fr_al7",
+  "property": "sku",
+  "value": "FR-AL7",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "an aluminium frame (FR-AL7)"
+   }
+  ]
+ },
+ {
+  "entity": "hm_250",
+  "property": "sku",
+  "value": "HM-250",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "a hub motor (HM-250)"
+   }
+  ]
+ },
+ {
+  "entity": "cl_21700",
+  "property": "sku",
+  "value": "CL-21700",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Li-ion cells of type 21700 (CL-21700)"
+   },
+   {
+    "document": "meeting_second_source",
+    "evidence": "21700 Li-ion cells (CL-21700)"
+   },
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "25,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "bms_12",
+  "property": "sku",
+  "value": "BMS-12",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "a battery management board (BMS-12)"
+   }
+  ]
+ },
+ {
+  "entity": "bp_300",
+  "property": "sku",
+  "value": "BP-300",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "a smaller battery pack (BP-300)"
+   }
+  ]
+ },
+ {
+  "entity": "ag_voltcells_cells",
+  "property": "leadTimeDays",
+  "value": "21",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "the lead time is 21 days"
+   },
+   {
+    "document": "email",
+    "evidence": "increases from 21 to 28 days"
+   },
+   {
+    "document": "meeting_second_source",
+    "evidence": "VoltCells has raised its lead time from 21 to 28 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_ferro_frames",
+  "property": "leadTimeDays",
+  "value": "35",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "with a lead time of 35 days"
+   },
+   {
+    "document": "ferro_leadtime",
+    "evidence": "The current lead time is 35 days."
+   }
+  ]
+ },
+ {
+  "entity": "ag_alutech_frames",
+  "property": "leadTimeDays",
+  "value": "28",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "with a lead time of 28 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_driveco_motors",
+  "property": "leadTimeDays",
+  "value": "60",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "with a 60-day lead time"
+   },
+   {
+    "document": "driveco_leadtime",
+    "evidence": "the lead time for the HM-250 will increase from 60 days to 75 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_circuitra_bms",
+  "property": "leadTimeDays",
+  "value": "14",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "Circuitra in Tallinn, Estonia with 14 days"
+   },
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "the lead time for BMS-12 orders is reduced from 14 days to 10 days"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "shipDate",
+  "value": "2026-03-03",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "left the VoltCells warehouse in Wrocław on 3 March 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "quantity",
+  "value": "20000",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "carrying 20,000 CL-21700 cells"
+   },
+   {
+    "document": "email",
+    "evidence": "20,000 x 21700 cells"
+   },
+   {
+    "document": "customs_release",
+    "evidence": "all 20,000 CL-21700 cells were received"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "status",
+  "value": "in transit",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "is currently in transit"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1043",
+  "property": "quantity",
+  "value": "500",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "carried 500 FR-AL7 frames"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1043",
+  "property": "status",
+  "value": "delivered",
+  "sources": [
+   {
+    "document": "story",
+    "evidence": "was delivered on 10 March 2026"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells",
+  "property": "operates",
+  "value": "voltcells_poznan_warehouse",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "We have opened a second warehouse in Poznań, Poland."
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "your warehouse in Poznań"
+   },
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "our VoltCells warehouse in Poznań"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells_poznan_warehouse",
+  "property": "locatedIn",
+  "value": "poznan",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "a second warehouse in Poznań, Poland"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "your warehouse in Poznań"
+   },
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "our VoltCells warehouse in Poznań"
+   }
+  ]
+ },
+ {
+  "entity": "poznan",
+  "property": "inCountry",
+  "value": "poland",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "Poznań, Poland"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells_poznan_warehouse",
+  "property": "stores",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "It already stores 21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "shipsFrom",
+  "value": "voltcells_poznan_warehouse",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "The first shipment from Poznań, SH-1051"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "dispatched from your warehouse in Poznań"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "shipsTo",
+  "value": "acme_porto_plant",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "with 15,000 cells bound for Porto"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "receipt of shipment SH-1051 at the Acme plant in Porto"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "carries",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "SH-1051, left on 18 March 2026 with 15,000 cells"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "contained 15,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells",
+  "property": "hasAgreement",
+  "value": "ag_voltcells_cells_2026_04",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "the lead time under our supply agreement for 21700 cells increases from 21 to 28 days"
+   },
+   {
+    "document": "meeting_second_source",
+    "evidence": "VoltCells has raised its lead time from 21 to 28 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_voltcells_cells_2026_04",
+  "property": "coversPart",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "our supply agreement for 21700 cells"
+   },
+   {
+    "document": "meeting_second_source",
+    "evidence": "VoltCells is currently our only source for these cells"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "status",
+  "value": "delayed",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "Its status is now \"delayed\""
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "shipDate",
+  "value": "2026-03-18",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "SH-1051, left on 18 March 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "quantity",
+  "value": "15000",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "with 15,000 cells bound for Porto"
+   },
+   {
+    "document": "sh1051_delivered",
+    "evidence": "contained 15,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "ag_voltcells_cells_2026_04",
+  "property": "leadTimeDays",
+  "value": "28",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "increases from 21 to 28 days"
+   },
+   {
+    "document": "meeting_second_source",
+    "evidence": "VoltCells has raised its lead time from 21 to 28 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_voltcells_cells_2026_04",
+  "property": "validFrom",
+  "value": "2026-04-01",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "effective 1 April 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "name",
+  "value": "SH-1051",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "SH-1051"
+   }
+  ]
+ },
+ {
+  "entity": "voltcells_poznan_warehouse",
+  "property": "name",
+  "value": "VoltCells warehouse in Poznań",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "a second warehouse in Poznań, Poland"
+   }
+  ]
+ },
+ {
+  "entity": "poznan",
+  "property": "name",
+  "value": "Poznań",
+  "sources": [
+   {
+    "document": "email",
+    "evidence": "Poznań, Poland"
+   }
+  ]
+ },
+ {
+  "entity": "ferro_frames",
+  "property": "hasAgreement",
+  "value": "ag_ferro_frames_2026_05",
+  "sources": [
+   {
+    "document": "ferro_leadtime",
+    "evidence": "new supply agreement terms for the aluminium frame FR-AL7"
+   }
+  ]
+ },
+ {
+  "entity": "ag_ferro_frames_2026_05",
+  "property": "coversPart",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "ferro_leadtime",
+    "evidence": "new supply agreement terms for the aluminium frame FR-AL7"
+   }
+  ]
+ },
+ {
+  "entity": "ag_ferro_frames_2026_05",
+  "property": "leadTimeDays",
+  "value": "42",
+  "sources": [
+   {
+    "document": "ferro_leadtime",
+    "evidence": "the lead time for FR-AL7 frames will be 42 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_ferro_frames_2026_05",
+  "property": "validFrom",
+  "value": "2026-05-01",
+  "sources": [
+   {
+    "document": "ferro_leadtime",
+    "evidence": "Starting 1 May 2026, the lead time for FR-AL7 frames will be 42 days."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1042",
+  "property": "status",
+  "value": "delivered",
+  "sources": [
+   {
+    "document": "customs_release",
+    "evidence": "Its status has now been updated to delivered in our records."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1051",
+  "property": "status",
+  "value": "delivered",
+  "sources": [
+   {
+    "document": "sh1051_delivered",
+    "evidence": "We have updated the shipment status to delivered in our records."
+   }
+  ]
+ },
+ {
+  "entity": "vasteras",
+  "property": "inCountry",
+  "value": "sweden",
+  "sources": [
+   {
+    "document": "meeting_second_source",
+    "evidence": "based in Västerås, Sweden"
+   },
+   {
+    "document": "nordcell_agreement",
+    "evidence": "a warehouse in Västerås, Sweden"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "shipsFrom",
+  "value": "circuitra_tallinn_warehouse",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "shipment SH-1060 left our Circuitra warehouse in Tallinn, Estonia"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "shipsTo",
+  "value": "acme_lyon_plant",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "The shipment contains 3,000 BMS-12 boards for your plant in Lyon."
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "Shipment SH-1060 arrived at the Lyon plant on 15 April 2026."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "carries",
+  "value": "bms_12",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "The shipment contains 3,000 BMS-12 boards"
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "It carried 3,000 BMS-12 boards from Circuitra"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra",
+  "property": "operates",
+  "value": "circuitra_tallinn_warehouse",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "our Circuitra warehouse in Tallinn"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra_tallinn_warehouse",
+  "property": "locatedIn",
+  "value": "tallinn",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "our Circuitra warehouse in Tallinn, Estonia"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra_tallinn_warehouse",
+  "property": "stores",
+  "value": "bms_12",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "this is the site where we store your BMS-12 battery management boards"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "quantity",
+  "value": "3000",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "The shipment contains 3,000 BMS-12 boards"
+   },
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "It carried 3,000 BMS-12 boards from Circuitra"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "shipDate",
+  "value": "2026-04-08",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "left our Circuitra warehouse in Tallinn, Estonia, today, 8 April 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "status",
+  "value": "in transit",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "its current status is in transit"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "name",
+  "value": "SH-1060",
+  "sources": [
+   {
+    "document": "circuitra_sh1060",
+    "evidence": "shipment SH-1060"
+   }
+  ]
+ },
+ {
+  "entity": "rhone_freight",
+  "property": "operates",
+  "value": "rhone_freight_lyon_depot",
+  "sources": [
+   {
+    "document": "rhone_freight",
+    "evidence": "we are opening a new cross-dock depot near Lyon this summer"
+   }
+  ]
+ },
+ {
+  "entity": "nordcell",
+  "property": "hasAgreement",
+  "value": "ag_nordcell_cells",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "Acme Bikes has signed a supply agreement with Nordcell AB for CL-21700 cells"
+   },
+   {
+    "document": "q2_review",
+    "evidence": "Since May, Nordcell has been supplying cells alongside our existing source"
+   }
+  ]
+ },
+ {
+  "entity": "ag_nordcell_cells",
+  "property": "coversPart",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "a supply agreement with Nordcell AB for CL-21700 cells"
+   },
+   {
+    "document": "q2_review",
+    "evidence": "We decided to dual-source the 21700 cells. Since May, Nordcell has been supplying cells"
+   }
+  ]
+ },
+ {
+  "entity": "nordcell",
+  "property": "operates",
+  "value": "nordcell_vasteras_warehouse",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "Nordcell operates a warehouse in Västerås, Sweden"
+   },
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "the Nordcell warehouse in Västerås"
+   }
+  ]
+ },
+ {
+  "entity": "nordcell_vasteras_warehouse",
+  "property": "locatedIn",
+  "value": "vasteras",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "Nordcell operates a warehouse in Västerås, Sweden"
+   },
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "the Nordcell warehouse in Västerås"
+   }
+  ]
+ },
+ {
+  "entity": "nordcell_vasteras_warehouse",
+  "property": "stores",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "where it stores 21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "ag_nordcell_cells",
+  "property": "validFrom",
+  "value": "2026-05-01",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "The agreement is valid from 1 May 2026"
+   }
+  ]
+ },
+ {
+  "entity": "ag_nordcell_cells",
+  "property": "leadTimeDays",
+  "value": "35",
+  "sources": [
+   {
+    "document": "nordcell_agreement",
+    "evidence": "the agreed lead time is 35 days"
+   }
+  ]
+ },
+ {
+  "entity": "acme_lyon_plant",
+  "property": "stores",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "The Lyon plant continues to keep buffer stock of CL-21700 cells and HM-250 hub motors."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1060",
+  "property": "status",
+  "value": "delivered",
+  "sources": [
+   {
+    "document": "lyon_weekly_apr",
+    "evidence": "its status is now delivered"
+   }
+  ]
+ },
+ {
+  "entity": "acme_bikes",
+  "property": "manufactures",
+  "value": "cargo_k3",
+  "sources": [
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "The Cargo K3 is manufactured at Acme Bikes' plant in Porto."
+   }
+  ]
+ },
+ {
+  "entity": "cargo_k3",
+  "property": "hasComponent",
+  "value": "bp_500",
+  "sources": [
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "The battery pack BP-500 powers the bike for the working day."
+   }
+  ]
+ },
+ {
+  "entity": "cargo_k3",
+  "property": "hasComponent",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "The aluminium frame FR-AL7 provides a sturdy, lightweight foundation"
+   }
+  ]
+ },
+ {
+  "entity": "cargo_k3",
+  "property": "hasComponent",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "The hub motor HM-250 delivers dependable assistance on every route."
+   }
+  ]
+ },
+ {
+  "entity": "cargo_k3",
+  "property": "sku",
+  "value": "CG-K3",
+  "sources": [
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "the Cargo K3 (SKU CG-K3)"
+   }
+  ]
+ },
+ {
+  "entity": "cargo_k3",
+  "property": "name",
+  "value": "Cargo K3",
+  "sources": [
+   {
+    "document": "cargo_k3_launch",
+    "evidence": "Acme Bikes today announced the Cargo K3"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "shipsFrom",
+  "value": "driveco_shenzhen_plant",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "shipment SH-1070 left the DriveCo plant in Shenzhen, China"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "shipsTo",
+  "value": "acme_lyon_plant",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "is bound for the Acme plant in Lyon"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "carries",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "The consignment contains 1,200 HM-250 hub motors"
+   }
+  ]
+ },
+ {
+  "entity": "driveco",
+  "property": "operates",
+  "value": "driveco_shenzhen_plant",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "the DriveCo plant in Shenzhen, China"
+   }
+  ]
+ },
+ {
+  "entity": "driveco_shenzhen_plant",
+  "property": "locatedIn",
+  "value": "shenzhen",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "the DriveCo plant in Shenzhen, China"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "quantity",
+  "value": "1200",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "contains 1,200 HM-250 hub motors"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "shipDate",
+  "value": "2026-04-28",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "today, 28 April 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "status",
+  "value": "in transit",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "The current status of the shipment is in transit."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1070",
+  "property": "name",
+  "value": "SH-1070",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "shipment SH-1070"
+   }
+  ]
+ },
+ {
+  "entity": "driveco_shenzhen_plant",
+  "property": "name",
+  "value": "DriveCo plant in Shenzhen",
+  "sources": [
+   {
+    "document": "driveco_sh1070",
+    "evidence": "the DriveCo plant in Shenzhen"
+   }
+  ]
+ },
+ {
+  "entity": "alu_tech",
+  "property": "operates",
+  "value": "alu_tech_valencia_warehouse",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "Alu Tech has opened a new warehouse in Valencia, Spain"
+   }
+  ]
+ },
+ {
+  "entity": "alu_tech_valencia_warehouse",
+  "property": "locatedIn",
+  "value": "valencia",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "a new warehouse in Valencia, Spain"
+   }
+  ]
+ },
+ {
+  "entity": "alu_tech_valencia_warehouse",
+  "property": "stores",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "FR-AL7 frames are now stored at this site"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "shipsFrom",
+  "value": "alu_tech_valencia_warehouse",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "Shipment SH-1075 left our Valencia warehouse today"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "carries",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "It is carrying 300 FR-AL7 frames"
+   },
+   {
+    "document": "porto_weekly_may",
+    "evidence": "It contained 300 FR-AL7 frames from Alu Tech"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "shipsTo",
+  "value": "acme_porto_plant",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "to your plant in Porto"
+   },
+   {
+    "document": "porto_weekly_may",
+    "evidence": "Shipment SH-1075 arrived at the plant today, 20 May 2026."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "shipDate",
+  "value": "2026-05-12",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "left our Valencia warehouse today, 12 May 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "quantity",
+  "value": "300",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "It is carrying 300 FR-AL7 frames"
+   },
+   {
+    "document": "porto_weekly_may",
+    "evidence": "It contained 300 FR-AL7 frames from Alu Tech"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "status",
+  "value": "in transit",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "its current status is in transit"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "name",
+  "value": "SH-1075",
+  "sources": [
+   {
+    "document": "alu_tech_sh1075",
+    "evidence": "Shipment SH-1075"
+   }
+  ]
+ },
+ {
+  "entity": "acme_porto_plant",
+  "property": "stores",
+  "value": "fr_al7",
+  "sources": [
+   {
+    "document": "porto_weekly_may",
+    "evidence": "We continue to keep buffer stock of FR-AL7 frames on site."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1075",
+  "property": "status",
+  "value": "delivered",
+  "sources": [
+   {
+    "document": "porto_weekly_may",
+    "evidence": "its status is now delivered"
+   }
+  ]
+ },
+ {
+  "entity": "acme_bikes",
+  "property": "operates",
+  "value": "acme_krakow_warehouse",
+  "sources": [
+   {
+    "document": "krakow_warehouse",
+    "evidence": "The site is operated by Acme Bikes directly."
+   }
+  ]
+ },
+ {
+  "entity": "acme_krakow_warehouse",
+  "property": "locatedIn",
+  "value": "krakow",
+  "sources": [
+   {
+    "document": "krakow_warehouse",
+    "evidence": "Acme Bikes opened its new warehouse in Kraków, Poland"
+   }
+  ]
+ },
+ {
+  "entity": "krakow",
+  "property": "inCountry",
+  "value": "poland",
+  "sources": [
+   {
+    "document": "krakow_warehouse",
+    "evidence": "its new warehouse in Kraków, Poland"
+   }
+  ]
+ },
+ {
+  "entity": "acme_krakow_warehouse",
+  "property": "stores",
+  "value": "bp_500",
+  "sources": [
+   {
+    "document": "krakow_warehouse",
+    "evidence": "The Kraków warehouse stores BP-500 battery packs."
+   }
+  ]
+ },
+ {
+  "entity": "acme_krakow_warehouse",
+  "property": "name",
+  "value": "Kraków warehouse",
+  "sources": [
+   {
+    "document": "krakow_warehouse",
+    "evidence": "The Kraków warehouse stores BP-500 battery packs."
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "shipsFrom",
+  "value": "nordcell_vasteras_warehouse",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "SH-1085 left the Nordcell warehouse in Västerås today"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "shipsTo",
+  "value": "acme_porto_plant",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "bound for your plant in Porto"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "carries",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "It is carrying 10,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "name",
+  "value": "SH-1085",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "Shipment SH-1085 – delay notice"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "quantity",
+  "value": "10000",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "It is carrying 10,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "shipDate",
+  "value": "2026-06-03",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "left the Nordcell warehouse in Västerås today, 3 June 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1085",
+  "property": "status",
+  "value": "delayed",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "its status is now delayed"
+   }
+  ]
+ },
+ {
+  "entity": "gothenburg",
+  "property": "name",
+  "value": "Gothenburg",
+  "sources": [
+   {
+    "document": "nordcell_sh1085",
+    "evidence": "a port strike in Gothenburg"
+   }
+  ]
+ },
+ {
+  "entity": "driveco",
+  "property": "hasAgreement",
+  "value": "ag_driveco_motors_2026_07",
+  "sources": [
+   {
+    "document": "driveco_leadtime",
+    "evidence": "inform you of new supply agreement terms for the HM-250 hub motor"
+   },
+   {
+    "document": "q2_review",
+    "evidence": "Lead times for hub motors from DriveCo are rising from July."
+   }
+  ]
+ },
+ {
+  "entity": "ag_driveco_motors_2026_07",
+  "property": "coversPart",
+  "value": "hm_250",
+  "sources": [
+   {
+    "document": "driveco_leadtime",
+    "evidence": "new supply agreement terms for the HM-250 hub motor"
+   },
+   {
+    "document": "q2_review",
+    "evidence": "Lead times for hub motors from DriveCo are rising from July."
+   }
+  ]
+ },
+ {
+  "entity": "ag_driveco_motors_2026_07",
+  "property": "leadTimeDays",
+  "value": "75",
+  "sources": [
+   {
+    "document": "driveco_leadtime",
+    "evidence": "the lead time for the HM-250 will increase from 60 days to 75 days"
+   }
+  ]
+ },
+ {
+  "entity": "ag_driveco_motors_2026_07",
+  "property": "validFrom",
+  "value": "2026-07-01",
+  "sources": [
+   {
+    "document": "driveco_leadtime",
+    "evidence": "Effective 1 July 2026"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra",
+  "property": "hasAgreement",
+  "value": "ag_circuitra_bms_2026_06",
+  "sources": [
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "an update to our supply agreement terms for the BMS-12 board"
+   }
+  ]
+ },
+ {
+  "entity": "ag_circuitra_bms_2026_06",
+  "property": "coversPart",
+  "value": "bms_12",
+  "sources": [
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "supply agreement terms for the BMS-12 board"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra",
+  "property": "operates",
+  "value": "circuitra_tallinn_plant",
+  "sources": [
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "the second production shift we have added at our Tallinn facility"
+   }
+  ]
+ },
+ {
+  "entity": "circuitra_tallinn_plant",
+  "property": "locatedIn",
+  "value": "tallinn",
+  "sources": [
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "our Tallinn facility"
+   }
+  ]
+ },
+ {
+  "entity": "ag_circuitra_bms_2026_06",
+  "property": "validFrom",
+  "value": "2026-06-01",
+  "sources": [
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "Effective 1 June 2026"
+   }
+  ]
+ },
+ {
+  "entity": "ag_circuitra_bms_2026_06",
+  "property": "leadTimeDays",
+  "value": "10",
+  "sources": [
+   {
+    "document": "circuitra_leadtime",
+    "evidence": "the lead time for BMS-12 orders is reduced from 14 days to 10 days"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "shipsFrom",
+  "value": "voltcells_poznan_warehouse",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "shipment SH-1080 left our VoltCells warehouse in Poznań today"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "shipsTo",
+  "value": "acme_lyon_plant",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "bound for the Acme plant in Lyon"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "carries",
+  "value": "cl_21700",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "It carries 25,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "name",
+  "value": "SH-1080",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "Shipment SH-1080 dispatched"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "quantity",
+  "value": "25000",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "It carries 25,000 CL-21700 cells"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "shipDate",
+  "value": "2026-06-22",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "left our VoltCells warehouse in Poznań today, 22 June 2026"
+   }
+  ]
+ },
+ {
+  "entity": "sh_1080",
+  "property": "status",
+  "value": "in transit",
+  "sources": [
+   {
+    "document": "voltcells_sh1080",
+    "evidence": "its current status is in transit"
+   }
+  ]
+ }
+]

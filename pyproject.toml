@@ -14,6 +14,7 @@ dependencies = [
     "ipykernel>=6.29",
     "nbconvert>=7.16",
     "pyshacl>=0.26",
+    "fastembed>=0.5",
 ]
 
 [build-system]

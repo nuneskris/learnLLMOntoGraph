@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "VoltCells' lead time for 21700 cells went from 21 days to 28 days, effective 1 April 2026. VoltCells said this was due to raw-material shortages. Separately, since 1 May 2026 the cells are also dual-sourced from a new supplier, Nordcell AB, whose agreed lead time is 35 days.",
+  "sources": [
+   "email",
+   "story",
+   "meeting_second_source",
+   "nordcell_agreement"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1626,
+  "output_tokens": 150
+ }
+}

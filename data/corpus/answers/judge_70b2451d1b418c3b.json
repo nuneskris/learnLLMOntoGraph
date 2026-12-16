@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer gives the key's reason for the hold (incomplete dangerous-goods declaration at German customs), the 25 March release and the 27 March 2026 arrival in Lyon, with extra details that do not conflict with the key."
+ },
+ "usage": {
+  "input_tokens": 680,
+  "output_tokens": 90
+ }
+}

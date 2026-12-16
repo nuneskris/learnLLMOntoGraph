@@ -1,0 +1,7 @@
+{
+ "result": "Subject: Supply-Chain Quarterly Review Summary (26 June 2026)\n\nDear management team,\n\nPlease find below the supply-chain team's summary of the quarter.\n\nMain events\n- Lyon line stop: In March, the Lyon line was stopped for two days. We are reviewing the lessons from this interruption with the relevant teams.\n- Dual sourcing of 21700 cells: We decided to dual-source the 21700 cells. Since May, Nordcell has been supplying cells alongside our existing source, reducing our dependence on a single supplier for this critical component.\n- Customer complaint: Velo Distribution raised a complaint about late deliveries of the E-Bike X1. We are working with them to restore reliable delivery performance.\n\nOpen risk\nLead times for hub motors from DriveCo are rising from July. We are monitoring the situation closely and will report any impact on production planning.\n\nPriority for Q3\nOur main priority for the coming quarter is to reduce single-source risk further, building on the approach taken with the 21700 cells.\n\nWe are happy to discuss any of these points in more detail.\n\nBest regards,\nClaire\nSupply-Chain Team, Acme Bikes",
+ "usage": {
+  "input_tokens": 399,
+  "output_tokens": 588
+ }
+}

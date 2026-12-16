@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "As of today, only SH-1080 is in transit to Lyon. It carries 25,000 CL-21700 cells from VoltCells and left their Poznań warehouse on 22 June 2026. SH-1042 (20,000 CL-21700 cells) is still listed as in transit in the undated company overview, but it was delivered to Lyon on 27 March 2026 after German customs released it on 25 March. Other recent shipments, SH-1043 (frames) and SH-1060 (BMS-12 boards), were also delivered.",
+  "sources": [
+   "voltcells_sh1080",
+   "customs_release",
+   "story",
+   "lyon_weekly_apr"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1558,
+  "output_tokens": 215
+ }
+}

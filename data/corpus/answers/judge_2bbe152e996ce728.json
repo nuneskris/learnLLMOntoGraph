@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "incorrect",
+  "reason": "The answer names no suppliers and says the documents don't state them, while the key lists six specific suppliers."
+ },
+ "usage": {
+  "input_tokens": 721,
+  "output_tokens": 51
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "result": {
+  "answer": "As of today, two purchased parts have only one supplier: the HM-250 hub motor, sourced only from DriveCo in Shenzhen, and the BMS-12 battery management board, sourced only from Circuitra in Tallinn. The HM-250 is the bigger risk. It is used in the X1, C2 and the upcoming Cargo K3, DriveCo's certification has expired, and its lead time rises from 60 to 75 days on 1 July 2026. The CL-21700 cells used to be sourced only from VoltCells, but Nordcell became a second supplier from 1 May 2026. FR-AL7 frames have two suppliers, Ferro Frames and Alu Tech.",
+  "sources": [
+   "story",
+   "nordcell_agreement",
+   "q2_review",
+   "driveco_leadtime",
+   "circuitra_leadtime",
+   "cargo_k3_launch"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10637,
+  "output_tokens": 513
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names all three warehouses with the correct cities (Wrocław, Poznań and Västerås), matching the key, and adds consistent extra context."
+ },
+ "usage": {
+  "input_tokens": 772,
+  "output_tokens": 65
+ }
+}

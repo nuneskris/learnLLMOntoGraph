@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Supplier)-[sup:SUPPLIES]->(p:Part) WHERE toLower(s.name) CONTAINS 'voltcells' OR any(a IN coalesce(s.aliases, []) WHERE toLower(a) CONTAINS 'voltcells') MATCH (prod:Product)-[:HAS_COMPONENT*1..]->(p) OPTIONAL MATCH (alt:Supplier)-[:SUPPLIES]->(p) WHERE alt <> s WITH prod, p, sup, collect(DISTINCT alt.name) AS alternativeSuppliers RETURN prod.name AS product, collect(DISTINCT p.name) AS voltcellsParts, collect(DISTINCT alternativeSuppliers) AS otherSuppliersOfThoseParts, apoc.coll.toSet(apoc.coll.flatten(collect(sup.sources))) AS sources ORDER BY product",
+  "explanation": "Finds the parts VoltCells supplies, walks the bill of materials transitively up to every product containing them, and lists the affected products with the VoltCells parts involved, any alternative suppliers for those parts, and the supporting sources."
+}

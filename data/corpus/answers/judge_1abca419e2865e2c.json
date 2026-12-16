@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer correctly names the hub motor (DriveCo) and the BMS board (Circuitra) as the single-sourced parts, and it correctly treats the cells and frames as dual-sourced."
+ },
+ "usage": {
+  "input_tokens": 754,
+  "output_tokens": 80
+ }
+}

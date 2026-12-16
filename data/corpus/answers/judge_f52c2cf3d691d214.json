@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "partially_correct",
+  "reason": "The answer names Nordcell AB in Västerås and mentions the single-source dependence on VoltCells, but it misses the two-day Lyon line stoppage caused by the customs hold, the lead-time increase from 21 to 28 days, and the rejected South Korean candidate."
+ },
+ "usage": {
+  "input_tokens": 814,
+  "output_tokens": 110
+ }
+}

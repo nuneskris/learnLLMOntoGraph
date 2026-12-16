@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names all six suppliers with the correct parts, including Nordcell since May 2026."
+ },
+ "usage": {
+  "input_tokens": 835,
+  "output_tokens": 46
+ }
+}

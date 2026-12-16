@@ -1,0 +1,13 @@
+{
+ "result": {
+  "answer": "The excerpts only give a lead time for one E-Bike X1 part: the FR-AL7 aluminium frame from Ferro Frames. It has been 42 days since 1 May 2026, up from 35 days, because the Brescia plant is moving to a new welding line. No lead times are given for the BP-500 battery pack, the HM-250 hub motor, the CL-21700 cells or the BMS-12 board, so I can't say which part has the longest lead time.",
+  "sources": [
+   "story",
+   "ferro_leadtime"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1484,
+  "output_tokens": 176
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer covers every fact in the key: E-Bike X1 deliveries about two weeks late in April and May 2026, three bike shops cancelling, and Velo's requests for compensation and a firm June delivery plan."
+ },
+ "usage": {
+  "input_tokens": 732,
+  "output_tokens": 87
+ }
+}

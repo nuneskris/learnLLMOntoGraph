@@ -40,11 +40,14 @@ def _safe(name: str) -> str:
 # --------------------------------------------------------------------------------------
 # 1. Connection
 # --------------------------------------------------------------------------------------
-def connect():
+CORPUS_URI_DEFAULT = "bolt://localhost:7688"   # second Neo4j for the GraphRAG experiment (docker-compose: neo4j-corpus)
+
+
+def connect(uri: str | None = None):
     from dotenv import load_dotenv
     load_dotenv(PROJECT_ROOT / ".env")
     driver = GraphDatabase.driver(
-        os.environ.get("NEO4J_URI", "bolt://localhost:7687"),
+        uri or os.environ.get("NEO4J_URI", "bolt://localhost:7687"),
         auth=(os.environ.get("NEO4J_USER", "neo4j"), os.environ.get("NEO4J_PASSWORD", "ontograph123")),
         notifications_min_severity="OFF")  # hide server deprecation notices in notebook output
     driver.verify_connectivity()
@@ -164,8 +167,26 @@ def write_relationships(driver, rels: list[dict]) -> dict[str, int]:
     return {t: len(r) for t, r in sorted(by_type.items())}
 
 
-def derived_cypher(name: str, chain: list[str]) -> str:
-    """Property chain p = q1 o q2 o ... -> one Cypher statement that materializes p (decision l)."""
+def derived_cypher(name: str, chain: list[str], with_sources: bool = False) -> str:
+    """Property chain p = q1 o q2 o ... -> one Cypher statement that materializes p (decision l).
+    with_sources=True also copies the sources and evidence of the relationships it is derived from
+    (decision t, the GraphRAG experiment), so answers based on derived facts can cite documents."""
+    if with_sources:
+        rs = [f"r{i}" for i in range(1, len(chain) + 1)]
+        ends = [f"n{i}" for i in range(1, len(chain))] + ["y"]
+        path = "(x)" + "".join(f"-[{r}:{_safe(rel_type(q))}]->({e})" for r, q, e in zip(rs, chain, ends))
+        via = "n1" if len(chain) > 1 else "x"
+        flat = "reduce(acc = [], l IN {0} | acc + coalesce(l, []))"                     # list of lists -> list
+        unique = "[i IN range(0, size({0}) - 1) WHERE NOT {0}[i] IN {0}[0..i] | {0}[i]]"  # drop repeats, keep order
+        return (f"MATCH {path}\n"
+                f"WITH x, y, collect(DISTINCT {via}.id) AS via,\n"
+                f"     {flat.format(' + '.join(f'collect({r}.sources)' for r in rs))} AS s,\n"
+                f"     {flat.format(' + '.join(f'collect({r}.evidence)' for r in rs))} AS e\n"
+                f"MERGE (x)-[r:{_safe(rel_type(name))}]->(y)\n"
+                f"SET r.derived = true, r.via = via, r.rule = '{' o '.join(chain)}',\n"
+                f"    r.sources = {unique.format('s')},\n"
+                f"    r.evidence = {unique.format('e')}\n"
+                f"RETURN count(r) AS created")
     hops = "".join(f"-[:{_safe(rel_type(q))}]->(n{i})" for i, q in enumerate(chain[:-1], 1))
     last = f"-[:{_safe(rel_type(chain[-1]))}]->(y)"
     via = "n1" if len(chain) > 1 else "x"
@@ -176,8 +197,8 @@ def derived_cypher(name: str, chain: list[str]) -> str:
             f"RETURN count(r) AS created")
 
 
-def write_derived(driver, onto: MyOntology) -> dict[str, int]:
+def write_derived(driver, onto: MyOntology, with_sources: bool = False) -> dict[str, int]:
     out = {}
     for name, chain in mapping(onto)["derived"].items():
-        out[rel_type(name)] = run(driver, derived_cypher(name, chain))[0]["created"]
+        out[rel_type(name)] = run(driver, derived_cypher(name, chain, with_sources))[0]["created"]
     return out

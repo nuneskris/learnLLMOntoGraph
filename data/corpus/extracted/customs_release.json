@@ -1,0 +1,74 @@
+{
+  "entities": [
+    {
+      "id": "sh_1042",
+      "name": "SH-1042",
+      "type": "Shipment"
+    },
+    {
+      "id": "acme_lyon_plant",
+      "name": "Acme plant in Lyon",
+      "type": "Plant"
+    },
+    {
+      "id": "cl_21700",
+      "name": "Li-ion cell 21700",
+      "type": "Part"
+    },
+    {
+      "id": "voltcells",
+      "name": "VoltCells Ltd",
+      "type": "Supplier"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "type": "City"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1042",
+      "predicate": "shipsTo",
+      "object": "acme_lyon_plant",
+      "evidence": "receipt of shipment SH-1042 here at the Acme plant in Lyon on 27 March 2026"
+    },
+    {
+      "subject": "sh_1042",
+      "predicate": "carries",
+      "object": "cl_21700",
+      "evidence": "all 20,000 CL-21700 cells were received"
+    },
+    {
+      "subject": "acme_lyon_plant",
+      "predicate": "stores",
+      "object": "cl_21700",
+      "evidence": "The cells have been booked into stock against this shipment."
+    },
+    {
+      "subject": "acme_lyon_plant",
+      "predicate": "locatedIn",
+      "object": "lyon",
+      "evidence": "Acme plant in Lyon"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1042",
+      "property": "status",
+      "value": "delivered",
+      "evidence": "Its status has now been updated to delivered in our records."
+    },
+    {
+      "subject": "sh_1042",
+      "property": "quantity",
+      "value": "20000",
+      "evidence": "all 20,000 CL-21700 cells were received"
+    }
+  ]
+}

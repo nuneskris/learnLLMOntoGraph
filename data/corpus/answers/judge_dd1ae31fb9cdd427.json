@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "partially_correct",
+  "reason": "The answer gets the lead time change and the Nordcell second source right, but it says no reason was given, which misses the raw-material shortage cause stated in the key."
+ },
+ "usage": {
+  "input_tokens": 720,
+  "output_tokens": 69
+ }
+}

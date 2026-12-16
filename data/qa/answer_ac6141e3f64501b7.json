@@ -1,0 +1,8 @@
+{
+  "answer": "Three warehouses store Li-ion cell 21700: the Nordcell warehouse in Västerås (source: nordcell_agreement), the VoltCells warehouse in Poznań (source: email), and the VoltCells warehouse in Wrocław (source: story).",
+  "sources": [
+    "nordcell_agreement",
+    "email",
+    "story"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "answer": "The results suggest Acme added a second source because VoltCells Sp. z o.o. was its only supplier of the 21700 cells and raised its lead time from 21 to 28 days (agreement effective 1 April 2026) (email, meeting_second_source, story). Nordcell AB was chosen as the second supplier, under the Nordcell CL-21700 cell supply agreement valid from 1 May 2026 with a 35-day lead time. Nordcell has been supplying cells alongside VoltCells since May (nordcell_agreement, q2_review). The results don't state the decision rationale explicitly; the reason is inferred from the single-source and lead-time evidence.",
+  "sources": [
+    "email",
+    "meeting_second_source",
+    "story",
+    "nordcell_agreement",
+    "q2_review"
+  ]
+}

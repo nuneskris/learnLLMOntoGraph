@@ -1,0 +1,7 @@
+{
+  "answer": "Two shipments are in transit to the Acme plant in Lyon. SH-1070 carries 1,200 hub motors HM-250 from the DriveCo plant in Shenzhen and shipped on 2026-04-28 (source: driveco_sh1070). SH-1080 carries 25,000 Li-ion cells 21700 from the VoltCells warehouse in Poznań and shipped on 2026-06-22 (source: voltcells_sh1080).",
+  "sources": [
+    "driveco_sh1070",
+    "voltcells_sh1080"
+  ]
+}

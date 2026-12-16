@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names the same three warehouses as the key, each in the correct city: VoltCells in Wrocław, VoltCells in Poznań, and Nordcell in Västerås."
+ },
+ "usage": {
+  "input_tokens": 670,
+  "output_tokens": 74
+ }
+}

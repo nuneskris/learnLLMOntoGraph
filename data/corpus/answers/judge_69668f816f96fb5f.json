@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names both in-transit shipments with the correct contents, quantities, origins and ship dates; omitting the delivered shipments is acceptable."
+ },
+ "usage": {
+  "input_tokens": 748,
+  "output_tokens": 64
+ }
+}

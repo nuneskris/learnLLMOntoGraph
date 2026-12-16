@@ -1,0 +1,13 @@
+{
+  "answer": "Acme Bikes operates four facilities: in France, the Acme plant in Lyon (sources: lyon_weekly_apr, story, voltcells_sh1080) and the Acme central warehouse in Mâcon (story); in Poland, the Acme warehouse in Kraków (krakow_warehouse); and in Portugal, the Acme plant in Porto (cargo_k3_launch, nordcell_sh1085, porto_weekly_may, sh1051_delivered, story).",
+  "sources": [
+    "story",
+    "lyon_weekly_apr",
+    "voltcells_sh1080",
+    "krakow_warehouse",
+    "cargo_k3_launch",
+    "nordcell_sh1085",
+    "porto_weekly_may",
+    "sh1051_delivered"
+  ]
+}

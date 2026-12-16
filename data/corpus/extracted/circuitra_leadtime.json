@@ -1,0 +1,85 @@
+{
+  "entities": [
+    {
+      "id": "circuitra",
+      "name": "Circuitra",
+      "type": "Supplier"
+    },
+    {
+      "id": "bms_12",
+      "name": "battery management board BMS-12",
+      "type": "Part"
+    },
+    {
+      "id": "ag_circuitra_bms",
+      "name": "Circuitra BMS supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "ag_circuitra_bms_2026_06",
+      "name": "Circuitra BMS-12 supply agreement (from 1 June 2026)",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "tallinn",
+      "name": "Tallinn",
+      "type": "City"
+    },
+    {
+      "id": "circuitra_tallinn_plant",
+      "name": "Circuitra production facility in Tallinn",
+      "type": "Plant"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "circuitra",
+      "predicate": "hasAgreement",
+      "object": "ag_circuitra_bms_2026_06",
+      "evidence": "an update to our supply agreement terms for the BMS-12 board"
+    },
+    {
+      "subject": "ag_circuitra_bms_2026_06",
+      "predicate": "coversPart",
+      "object": "bms_12",
+      "evidence": "supply agreement terms for the BMS-12 board"
+    },
+    {
+      "subject": "circuitra",
+      "predicate": "operates",
+      "object": "circuitra_tallinn_plant",
+      "evidence": "the second production shift we have added at our Tallinn facility"
+    },
+    {
+      "subject": "circuitra_tallinn_plant",
+      "predicate": "locatedIn",
+      "object": "tallinn",
+      "evidence": "our Tallinn facility"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "ag_circuitra_bms_2026_06",
+      "property": "validFrom",
+      "value": "2026-06-01",
+      "evidence": "Effective 1 June 2026"
+    },
+    {
+      "subject": "ag_circuitra_bms_2026_06",
+      "property": "leadTimeDays",
+      "value": "10",
+      "evidence": "the lead time for BMS-12 orders is reduced from 14 days to 10 days"
+    },
+    {
+      "subject": "ag_circuitra_bms",
+      "property": "leadTimeDays",
+      "value": "14",
+      "evidence": "the lead time for BMS-12 orders is reduced from 14 days to 10 days"
+    }
+  ]
+}

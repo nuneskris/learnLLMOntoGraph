@@ -1,0 +1,97 @@
+{
+  "entities": [
+    {
+      "id": "ferro_frames",
+      "name": "Ferro Frames",
+      "type": "Supplier"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "fr_al7",
+      "name": "aluminium frame FR-AL7",
+      "type": "Part"
+    },
+    {
+      "id": "ag_ferro_frames",
+      "name": "Ferro Frames FR-AL7 supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "ag_ferro_frames_2026_05",
+      "name": "Ferro Frames FR-AL7 supply agreement (from 1 May 2026)",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "ferro_brescia_plant",
+      "name": "Ferro Frames' plant in Brescia",
+      "type": "Plant"
+    },
+    {
+      "id": "brescia",
+      "name": "Brescia",
+      "type": "City"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "ferro_frames",
+      "predicate": "hasAgreement",
+      "object": "ag_ferro_frames_2026_05",
+      "evidence": "new supply agreement terms for the aluminium frame FR-AL7"
+    },
+    {
+      "subject": "ag_ferro_frames_2026_05",
+      "predicate": "coversPart",
+      "object": "fr_al7",
+      "evidence": "new supply agreement terms for the aluminium frame FR-AL7"
+    },
+    {
+      "subject": "ferro_frames",
+      "predicate": "hasAgreement",
+      "object": "ag_ferro_frames",
+      "evidence": "The current lead time is 35 days."
+    },
+    {
+      "subject": "ag_ferro_frames",
+      "predicate": "coversPart",
+      "object": "fr_al7",
+      "evidence": "The current lead time is 35 days."
+    },
+    {
+      "subject": "ferro_frames",
+      "predicate": "operates",
+      "object": "ferro_brescia_plant",
+      "evidence": "our Brescia plant is moving to a new welding line"
+    },
+    {
+      "subject": "ferro_brescia_plant",
+      "predicate": "locatedIn",
+      "object": "brescia",
+      "evidence": "our Brescia plant is moving to a new welding line"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "ag_ferro_frames_2026_05",
+      "property": "leadTimeDays",
+      "value": "42",
+      "evidence": "the lead time for FR-AL7 frames will be 42 days"
+    },
+    {
+      "subject": "ag_ferro_frames_2026_05",
+      "property": "validFrom",
+      "value": "2026-05-01",
+      "evidence": "Starting 1 May 2026, the lead time for FR-AL7 frames will be 42 days."
+    },
+    {
+      "subject": "ag_ferro_frames",
+      "property": "leadTimeDays",
+      "value": "35",
+      "evidence": "The current lead time is 35 days."
+    }
+  ]
+}

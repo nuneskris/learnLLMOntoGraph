@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names all three products and mentions Nordcell as a second source that mitigates the risk, which matches the key's facts."
+ },
+ "usage": {
+  "input_tokens": 661,
+  "output_tokens": 55
+ }
+}

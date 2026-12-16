@@ -1,0 +1,119 @@
+{
+  "entities": [
+    {
+      "id": "sh_1070",
+      "name": "SH-1070",
+      "type": "Shipment"
+    },
+    {
+      "id": "driveco_shenzhen_plant",
+      "name": "DriveCo plant in Shenzhen",
+      "type": "Plant"
+    },
+    {
+      "id": "driveco",
+      "name": "DriveCo",
+      "type": "Supplier"
+    },
+    {
+      "id": "shenzhen",
+      "name": "Shenzhen",
+      "type": "City"
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "type": "Country"
+    },
+    {
+      "id": "hm_250",
+      "name": "hub motor HM-250",
+      "type": "Part"
+    },
+    {
+      "id": "acme_lyon_plant",
+      "name": "Acme plant in Lyon",
+      "type": "Plant"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon",
+      "type": "City"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1070",
+      "predicate": "shipsFrom",
+      "object": "driveco_shenzhen_plant",
+      "evidence": "shipment SH-1070 left the DriveCo plant in Shenzhen, China"
+    },
+    {
+      "subject": "sh_1070",
+      "predicate": "shipsTo",
+      "object": "acme_lyon_plant",
+      "evidence": "is bound for the Acme plant in Lyon"
+    },
+    {
+      "subject": "sh_1070",
+      "predicate": "carries",
+      "object": "hm_250",
+      "evidence": "The consignment contains 1,200 HM-250 hub motors"
+    },
+    {
+      "subject": "driveco",
+      "predicate": "operates",
+      "object": "driveco_shenzhen_plant",
+      "evidence": "the DriveCo plant in Shenzhen, China"
+    },
+    {
+      "subject": "driveco_shenzhen_plant",
+      "predicate": "locatedIn",
+      "object": "shenzhen",
+      "evidence": "the DriveCo plant in Shenzhen, China"
+    },
+    {
+      "subject": "shenzhen",
+      "predicate": "inCountry",
+      "object": "china",
+      "evidence": "Shenzhen, China"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1070",
+      "property": "quantity",
+      "value": "1200",
+      "evidence": "contains 1,200 HM-250 hub motors"
+    },
+    {
+      "subject": "sh_1070",
+      "property": "shipDate",
+      "value": "2026-04-28",
+      "evidence": "today, 28 April 2026"
+    },
+    {
+      "subject": "sh_1070",
+      "property": "status",
+      "value": "in transit",
+      "evidence": "The current status of the shipment is in transit."
+    },
+    {
+      "subject": "sh_1070",
+      "property": "name",
+      "value": "SH-1070",
+      "evidence": "shipment SH-1070"
+    },
+    {
+      "subject": "driveco_shenzhen_plant",
+      "property": "name",
+      "value": "DriveCo plant in Shenzhen",
+      "evidence": "the DriveCo plant in Shenzhen"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (w:Warehouse)-[r:STORES]->(i:Item) WHERE toLower(i.name) CONTAINS 'li-ion cell' OR any(a IN coalesce(i.aliases, []) WHERE toLower(a) CONTAINS 'li-ion cell') OPTIONAL MATCH (w)-[:LOCATED_IN]->(c:City) RETURN w.name AS warehouse, c.name AS city, i.name AS item, r.sources AS sources ORDER BY warehouse",
+  "explanation": "Finds warehouses with a STORES relationship to the Li-ion cell item (matched by name or alias) and returns each warehouse's city plus the sources of the STORES relationship."
+}

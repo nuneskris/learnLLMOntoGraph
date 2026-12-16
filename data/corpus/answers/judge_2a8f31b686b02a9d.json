@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer lists all four facilities with the correct countries; the only thing it leaves out is the Kraków opening date, which is a minor extra detail."
+ },
+ "usage": {
+  "input_tokens": 710,
+  "output_tokens": 63
+ }
+}

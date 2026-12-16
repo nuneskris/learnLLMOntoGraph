@@ -1,0 +1,14 @@
+{
+ "result": {
+  "answer": "The excerpts don't name specific finished products or bike models. They show that VoltCells is Acme's only source for its 21700 battery cells (CL-21700), so anything built with those cells is exposed. That covers output at the Lyon plant, supplied from Wrocław, and the Porto plant, supplied from the Poznań warehouse since March 2026. The SH-1042 customs hold already stopped the Lyon line for two days, and Lyon has only a small buffer of cells on site.",
+  "sources": [
+   "meeting_second_source",
+   "story",
+   "email"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1513,
+  "output_tokens": 336
+ }
+}

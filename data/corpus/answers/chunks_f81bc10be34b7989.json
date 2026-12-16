@@ -1,0 +1,13 @@
+{
+ "result": {
+  "answer": "Nordcell AB, a cell maker in Västerås, Sweden, was chosen at the 3 April 2026 purchasing meeting. The meeting notes don't give a reason for the decision. The later Nordcell agreement (14 April 2026) says the benefits are less dependence on a single source (VoltCells) and more flexibility in planning battery production. The agreement starts 1 May 2026 with a 35-day lead time, so CL-21700 cells are now dual-sourced from VoltCells and Nordcell. A customs hold on a CL-21700 shipment in March 2026 is mentioned elsewhere, but no document links it to the decision.",
+  "sources": [
+   "meeting_second_source",
+   "nordcell_agreement"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1473,
+  "output_tokens": 357
+ }
+}

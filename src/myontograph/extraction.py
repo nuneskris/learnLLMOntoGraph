@@ -145,14 +145,14 @@ def read_document(name: str) -> str:
 
 
 def extract(text: str, onto: MyOntology, run_id: str, known_entities: list[dict] | None = None,
-            force: bool = False) -> BaseModel:
-    """Ask Claude to extract facts. Cached in data/extracted/<run_id>.json."""
+            force: bool = False, cache_dir: Path | None = None) -> BaseModel:
+    """Ask Claude to extract facts. Cached in data/extracted/<run_id>.json (or in cache_dir)."""
     schema = build_schema(onto)
-    cache = EXTRACT_DIR / f"{run_id}.json"
+    cache = (cache_dir or EXTRACT_DIR) / f"{run_id}.json"
     if cache.exists() and not force:
         return schema.model_validate_json(cache.read_text(encoding="utf-8"))
     result = llm.parse(build_prompt(text, onto, known_entities), schema, system=SYSTEM, effort="high")
-    EXTRACT_DIR.mkdir(parents=True, exist_ok=True)
+    cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(result.model_dump_json(indent=2), encoding="utf-8")
     return result
 

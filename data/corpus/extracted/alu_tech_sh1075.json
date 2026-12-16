@@ -1,0 +1,114 @@
+{
+  "entities": [
+    {
+      "id": "alu_tech",
+      "name": "Alu Tech",
+      "type": "Supplier"
+    },
+    {
+      "id": "alu_tech_valencia_warehouse",
+      "name": "Alu Tech warehouse in Valencia",
+      "type": "Warehouse"
+    },
+    {
+      "id": "valencia",
+      "name": "Valencia",
+      "type": "City"
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "type": "Country"
+    },
+    {
+      "id": "fr_al7",
+      "name": "aluminium frame FR-AL7",
+      "type": "Part"
+    },
+    {
+      "id": "sh_1075",
+      "name": "SH-1075",
+      "type": "Shipment"
+    },
+    {
+      "id": "acme_porto_plant",
+      "name": "Acme plant in Porto",
+      "type": "Plant"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "alu_tech",
+      "predicate": "operates",
+      "object": "alu_tech_valencia_warehouse",
+      "evidence": "Alu Tech has opened a new warehouse in Valencia, Spain"
+    },
+    {
+      "subject": "alu_tech_valencia_warehouse",
+      "predicate": "locatedIn",
+      "object": "valencia",
+      "evidence": "a new warehouse in Valencia, Spain"
+    },
+    {
+      "subject": "valencia",
+      "predicate": "inCountry",
+      "object": "spain",
+      "evidence": "Valencia, Spain"
+    },
+    {
+      "subject": "alu_tech_valencia_warehouse",
+      "predicate": "stores",
+      "object": "fr_al7",
+      "evidence": "FR-AL7 frames are now stored at this site"
+    },
+    {
+      "subject": "sh_1075",
+      "predicate": "shipsFrom",
+      "object": "alu_tech_valencia_warehouse",
+      "evidence": "Shipment SH-1075 left our Valencia warehouse today"
+    },
+    {
+      "subject": "sh_1075",
+      "predicate": "carries",
+      "object": "fr_al7",
+      "evidence": "It is carrying 300 FR-AL7 frames"
+    },
+    {
+      "subject": "sh_1075",
+      "predicate": "shipsTo",
+      "object": "acme_porto_plant",
+      "evidence": "to your plant in Porto"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1075",
+      "property": "shipDate",
+      "value": "2026-05-12",
+      "evidence": "left our Valencia warehouse today, 12 May 2026"
+    },
+    {
+      "subject": "sh_1075",
+      "property": "quantity",
+      "value": "300",
+      "evidence": "It is carrying 300 FR-AL7 frames"
+    },
+    {
+      "subject": "sh_1075",
+      "property": "status",
+      "value": "in transit",
+      "evidence": "its current status is in transit"
+    },
+    {
+      "subject": "sh_1075",
+      "property": "name",
+      "value": "SH-1075",
+      "evidence": "Shipment SH-1075"
+    }
+  ]
+}

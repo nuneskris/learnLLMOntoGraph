@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer correctly identifies HM-250 (DriveCo) and BMS-12 (Circuitra) as the single-sourced parts, which matches the key."
+ },
+ "usage": {
+  "input_tokens": 650,
+  "output_tokens": 68
+ }
+}

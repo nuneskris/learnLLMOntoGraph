@@ -1,0 +1,9 @@
+{
+  "answer": "Two parts are single-sourced: the battery management board BMS-12, supplied only by Circuitra (sources: circuitra_leadtime, story), and the hub motor HM-250, supplied only by DriveCo (sources: driveco_leadtime, q2_review, story).",
+  "sources": [
+    "circuitra_leadtime",
+    "driveco_leadtime",
+    "q2_review",
+    "story"
+  ]
+}

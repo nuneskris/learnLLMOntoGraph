@@ -1,0 +1,81 @@
+{
+  "entities": [
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "acme_lyon_plant",
+      "name": "Acme plant in Lyon",
+      "type": "Plant"
+    },
+    {
+      "id": "nordcell",
+      "name": "Nordcell AB",
+      "type": "Supplier"
+    },
+    {
+      "id": "cl_21700",
+      "name": "Li-ion cell 21700",
+      "type": "Part"
+    },
+    {
+      "id": "ag_nordcell_cells",
+      "name": "Nordcell CL-21700 cell supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "velo_distribution",
+      "name": "Velo Distribution",
+      "type": "Organization"
+    },
+    {
+      "id": "e_bike_x1",
+      "name": "E-Bike X1",
+      "type": "Product"
+    },
+    {
+      "id": "driveco",
+      "name": "DriveCo",
+      "type": "Supplier"
+    },
+    {
+      "id": "hm_250",
+      "name": "hub motor HM-250",
+      "type": "Part"
+    },
+    {
+      "id": "ag_driveco_motors_2026_07",
+      "name": "DriveCo HM-250 hub motor supply agreement (from 1 July 2026)",
+      "type": "SupplyAgreement"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "nordcell",
+      "predicate": "hasAgreement",
+      "object": "ag_nordcell_cells",
+      "evidence": "Since May, Nordcell has been supplying cells alongside our existing source"
+    },
+    {
+      "subject": "ag_nordcell_cells",
+      "predicate": "coversPart",
+      "object": "cl_21700",
+      "evidence": "We decided to dual-source the 21700 cells. Since May, Nordcell has been supplying cells"
+    },
+    {
+      "subject": "driveco",
+      "predicate": "hasAgreement",
+      "object": "ag_driveco_motors_2026_07",
+      "evidence": "Lead times for hub motors from DriveCo are rising from July."
+    },
+    {
+      "subject": "ag_driveco_motors_2026_07",
+      "predicate": "coversPart",
+      "object": "hm_250",
+      "evidence": "Lead times for hub motors from DriveCo are rising from July."
+    }
+  ],
+  "attributes": []
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer gives the key's cause (German customs hold over an incomplete dangerous-goods declaration), the 25 March release and the 27 March 2026 arrival, plus extra context that doesn't contradict the key."
+ },
+ "usage": {
+  "input_tokens": 703,
+  "output_tokens": 86
+ }
+}

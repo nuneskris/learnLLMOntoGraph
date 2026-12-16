@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "partially_correct",
+  "reason": "The answer gives the correct 27 March 2026 arrival date at Lyon, but it misses the delay cause (German customs held the shipment over an incomplete dangerous-goods declaration) and the 25 March release date."
+ },
+ "usage": {
+  "input_tokens": 700,
+  "output_tokens": 90
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer matches every fact in the key: the change from 21 to 28 days effective 1 April 2026, the raw-material shortage as the cause, and Nordcell as a second source with a 35-day lead time since 1 May 2026."
+ },
+ "usage": {
+  "input_tokens": 658,
+  "output_tokens": 91
+ }
+}

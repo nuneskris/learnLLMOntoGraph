@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Supplier)-[sup:SUPPLIES]->(p:Part) WHERE toLower(s.name) CONTAINS 'voltcells' OR any(a IN coalesce(s.aliases, []) WHERE toLower(a) CONTAINS 'voltcells') MATCH (prod:Product)-[:HAS_COMPONENT*1..]->(p) WITH DISTINCT s, sup, p, prod OPTIONAL MATCH (alt:Supplier)-[:SUPPLIES]->(p) WHERE alt <> s WITH prod, p, sup, collect(DISTINCT alt.name) AS alts RETURN prod.name AS product, p.name AS voltcellsPart, alts AS otherSuppliers, size(alts) = 0 AS singleSourced, sup.sources AS sources ORDER BY product, voltcellsPart",
+  "explanation": "Finds the parts VoltCells supplies, walks the bill of materials upward to every product containing them directly or indirectly, and lists the other suppliers of each part. It flags parts with no alternative supplier as single-sourced, which marks the most exposed products, and returns the supply relationship's sources without using APOC."
+}

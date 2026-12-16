@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names all three products (E-Bike X1, City C2, Cargo K3) as being at risk through the battery packs, and it notes Nordcell as a second source that reduces the risk, which matches the key."
+ },
+ "usage": {
+  "input_tokens": 803,
+  "output_tokens": 83
+ }
+}

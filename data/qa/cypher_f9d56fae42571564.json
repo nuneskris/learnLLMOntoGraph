@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (p:Part) WHERE toLower(p.name) CONTAINS '21700' OR any(a IN coalesce(p.aliases, []) WHERE toLower(a) CONTAINS '21700') MATCH (s:Supplier)-[:HAS_AGREEMENT]->(sa:SupplyAgreement)-[:COVERS_PART]->(p) RETURN p.name AS part, s.name AS supplier, sa.name AS agreement, sa.validFrom AS validFrom, sa.leadTimeDays AS leadTimeDays, sa.evidence_leadTimeDays AS leadTimeEvidence, sa.evidence_validFrom AS validFromEvidence, sa.sources AS sources ORDER BY supplier, coalesce(sa.validFrom, date('1900-01-01'))",
+  "explanation": "Finds every supply agreement (current and historical) covering the 21700 cell part, ordered per supplier by validFrom, showing lead times with the supporting evidence quotes and source documents that explain why the terms changed."
+}

@@ -1,0 +1,21 @@
+{
+  "entities": [
+    {
+      "id": "velo_distribution",
+      "name": "Velo Distribution",
+      "type": "Organization"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "e_bike_x1",
+      "name": "E-Bike X1",
+      "type": "Product"
+    }
+  ],
+  "relations": [],
+  "attributes": []
+}

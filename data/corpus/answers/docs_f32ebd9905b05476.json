@@ -1,0 +1,14 @@
+{
+ "result": {
+  "answer": "The only part quality problem reported in that period was with BMS-12 boards from Circuitra: at incoming inspection of shipment SH-1060 at the Lyon plant (delivered 15 April 2026), 60 of 3,000 boards (2%) failed the electrical test and were sent back to Circuitra. Circuitra later apologised, and the replacement boards were delivered in May. Other updates in that period were not part defects: Ferro Frames renewed its ISO 9001 certification, and the Porto plant found SH-1051's packaging in good condition.",
+  "sources": [
+   "lyon_weekly_apr",
+   "circuitra_leadtime",
+   "circuitra_sh1060"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10638,
+  "output_tokens": 226
+ }
+}

@@ -34,6 +34,7 @@ supply_chain.ttl (OWL) ──► mapping layer (Python) ──► extraction sch
 | Validation | SHACL shapes generated from OWL; validate before any inference; human decisions stored in `data/validated/decisions.json` |
 | Neo4j mapping | `SupplyAgreement` is a node (k); `SUPPLIES` materialized from the property chain, indirect components via path queries (l); provenance as `sources`/`evidence` properties (m); only validated data is loaded (n) |
 | Question answering | Schema context generated from the ontology (+ example values) (o); read-only with two locks: keyword check + read transaction (p); evaluated on the 8 competency questions against reference queries (q); answers cite sources (r); one retry on error (s) |
+| GraphRAG vs. plain RAG | Derived relationships inherit sources (t); compared with all-documents-in-the-prompt and vector RAG (u); a 22-document corpus generated from a hand-written scenario (v); 8 structured + 5 narrative/hybrid questions, graded against a hand-written answer key (w); corpus graph in a second Neo4j (x); conflicts settled by a logged *newest document wins* policy (y) |
 
 ## Roadmap
 | # | Experiment | Status |
@@ -44,7 +45,7 @@ supply_chain.ttl (OWL) ──► mapping layer (Python) ──► extraction sch
 | 4 | **Validation**: SHACL generated from OWL, provenance, conflict resolution (`notebooks/04_validation.ipynb`) | ✅ |
 | 5 | **Neo4j**: OWL → Neo4j mapping + loading (`notebooks/05_load_into_neo4j.ipynb`) | ✅ |
 | 6 | **Question answering**: text-to-Cypher with the ontology as schema context, safety, evaluation (`notebooks/06_ask_in_plain_english.ipynb`) | ✅ |
-| 7 | **GraphRAG**: GraphRAG vs plain RAG | next |
+| 7 | **GraphRAG**: GraphRAG vs. all documents in the prompt vs. vector RAG, on a 22-document corpus (`notebooks/07_graphrag_vs_rag.ipynb`) | ✅ |
 
 Each experiment ends with **🧭 Decisions taken**: what was decided, why, and which later experiment builds on it.
 
@@ -52,7 +53,9 @@ Each experiment ends with **🧭 Decisions taken**: what was decided, why, and w
 ```powershell
 uv sync                         # creates .venv and installs dependencies
 copy .env.example .env          # then add your ANTHROPIC_API_KEY (needed from the drafting experiment on)
-docker compose up -d            # Neo4j (needed from the Neo4j experiment on) -> http://localhost:7474
+docker compose up -d            # two Neo4j databases (needed from the Neo4j experiment on):
+                                #   small graph  -> http://localhost:7474 (bolt 7687)
+                                #   corpus graph -> http://localhost:7475 (bolt 7688, GraphRAG experiment)
 uv run jupyter lab              # open notebooks/
 ```
 
@@ -65,7 +68,9 @@ data/extracted/      Extraction experiment: extracted facts as JSON + Turtle (ca
 data/validation/     Validation experiment: test file of deliberately bad facts
 data/validated/      Validation experiment: the validated graph, provenance, decisions, Claude proposals
 data/qa/             Question-answering experiment: cached Claude calls (Cypher, answers, judgements)
-src/ontograph/       reusable code: ontology.py, llm.py, drafting.py, extraction.py, validation.py, graphdb.py, qa.py
+data/corpus/         GraphRAG experiment: scenario + answer key (hand-written), generated documents, extractions,
+                     validated corpus graph, embeddings, cached Claude answers
+src/myontograph/     reusable code: ontology.py, llm.py, drafting.py, extraction.py, validation.py, graphdb.py, qa.py, graphrag.py
 notebooks/           one notebook per experiment
-docker-compose.yml   Neo4j
+docker-compose.yml   Neo4j (two databases)
 ```

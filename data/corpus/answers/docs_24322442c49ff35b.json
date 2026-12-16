@@ -1,0 +1,16 @@
+{
+ "result": {
+  "answer": "At a purchasing meeting on 3 April 2026, Acme decided to qualify a second source because VoltCells was its only supplier of CL-21700 cells, which left it exposed to any disruption. The customs hold on shipment SH-1042 had stopped the Lyon assembly line for two days, and VoltCells had raised its lead time from 21 to 28 days, citing raw-material shortages. Acme chose Nordcell AB of Västerås, Sweden; a South Korean cell maker was rejected because of its 90-day lead time. The Nordcell agreement was signed on 14 April 2026, runs from 1 May 2026 with a 35-day lead time, and the cells are now dual-sourced.",
+  "sources": [
+   "meeting_second_source",
+   "nordcell_agreement",
+   "customs_release",
+   "email",
+   "q2_review"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10650,
+  "output_tokens": 275
+ }
+}

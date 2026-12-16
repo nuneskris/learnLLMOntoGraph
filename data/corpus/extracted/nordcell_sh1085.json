@@ -1,0 +1,125 @@
+{
+  "entities": [
+    {
+      "id": "sh_1085",
+      "name": "SH-1085",
+      "type": "Shipment"
+    },
+    {
+      "id": "nordcell",
+      "name": "Nordcell AB",
+      "type": "Supplier"
+    },
+    {
+      "id": "nordcell_vasteras_warehouse",
+      "name": "Nordcell warehouse in Västerås",
+      "type": "Warehouse"
+    },
+    {
+      "id": "vasteras",
+      "name": "Västerås",
+      "type": "City"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "acme_porto_plant",
+      "name": "Acme plant in Porto",
+      "type": "Plant"
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "type": "City"
+    },
+    {
+      "id": "cl_21700",
+      "name": "Li-ion cell 21700",
+      "type": "Part"
+    },
+    {
+      "id": "gothenburg",
+      "name": "Gothenburg",
+      "type": "City"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1085",
+      "predicate": "shipsFrom",
+      "object": "nordcell_vasteras_warehouse",
+      "evidence": "SH-1085 left the Nordcell warehouse in Västerås today"
+    },
+    {
+      "subject": "sh_1085",
+      "predicate": "shipsTo",
+      "object": "acme_porto_plant",
+      "evidence": "bound for your plant in Porto"
+    },
+    {
+      "subject": "sh_1085",
+      "predicate": "carries",
+      "object": "cl_21700",
+      "evidence": "It is carrying 10,000 CL-21700 cells"
+    },
+    {
+      "subject": "nordcell",
+      "predicate": "operates",
+      "object": "nordcell_vasteras_warehouse",
+      "evidence": "the Nordcell warehouse in Västerås"
+    },
+    {
+      "subject": "nordcell_vasteras_warehouse",
+      "predicate": "locatedIn",
+      "object": "vasteras",
+      "evidence": "the Nordcell warehouse in Västerås"
+    },
+    {
+      "subject": "acme_bikes",
+      "predicate": "operates",
+      "object": "acme_porto_plant",
+      "evidence": "bound for your plant in Porto"
+    },
+    {
+      "subject": "acme_porto_plant",
+      "predicate": "locatedIn",
+      "object": "porto",
+      "evidence": "your plant in Porto"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1085",
+      "property": "name",
+      "value": "SH-1085",
+      "evidence": "Shipment SH-1085 – delay notice"
+    },
+    {
+      "subject": "sh_1085",
+      "property": "quantity",
+      "value": "10000",
+      "evidence": "It is carrying 10,000 CL-21700 cells"
+    },
+    {
+      "subject": "sh_1085",
+      "property": "shipDate",
+      "value": "2026-06-03",
+      "evidence": "left the Nordcell warehouse in Västerås today, 3 June 2026"
+    },
+    {
+      "subject": "sh_1085",
+      "property": "status",
+      "value": "delayed",
+      "evidence": "its status is now delayed"
+    },
+    {
+      "subject": "gothenburg",
+      "property": "name",
+      "value": "Gothenburg",
+      "evidence": "a port strike in Gothenburg"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "incorrect",
+  "reason": "The answer says no quality issues were found, but the key reports that 2% of the BMS-12 boards from SH-1060 failed inspection at Lyon in April and were replaced by Circuitra in May."
+ },
+ "usage": {
+  "input_tokens": 612,
+  "output_tokens": 83
+ }
+}

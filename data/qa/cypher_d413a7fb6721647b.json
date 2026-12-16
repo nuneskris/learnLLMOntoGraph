@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Shipment) WHERE toLower(s.name) CONTAINS 'sh-1042' OR any(a IN coalesce(s.aliases, []) WHERE toLower(a) CONTAINS 'sh-1042') OPTIONAL MATCH (s)-[t:SHIPS_TO]->(dest:Facility) OPTIONAL MATCH (s)-[:SHIPS_FROM]->(orig:Facility) OPTIONAL MATCH (s)-[:CARRIES]->(i:Item) RETURN s.name AS shipment, s.status AS status, s.evidence_status AS statusEvidence, s.shipDate AS shipDate, s.evidence_shipDate AS shipDateEvidence, orig.name AS origin, dest.name AS destination, t.evidence AS destinationEvidence, i.name AS item, s.quantity AS quantity, s.sources AS sources, t.sources AS destinationSources",
+  "explanation": "Finds shipment SH-1042 and returns its status, dates, route, item and the supporting evidence quotes and source documents. The schema has no property for a delay reason or an arrival date, so both answers have to be read from the returned evidence quotes and source documents."
+}

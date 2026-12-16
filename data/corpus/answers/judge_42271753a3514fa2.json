@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer matches every lead time in the key and correctly names the 60-day hub motor as the longest; it omits the BP-500 note and the future 75-day change, but those are minor context."
+ },
+ "usage": {
+  "input_tokens": 919,
+  "output_tokens": 74
+ }
+}

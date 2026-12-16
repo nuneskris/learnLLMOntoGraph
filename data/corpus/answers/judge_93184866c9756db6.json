@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names all four facilities with the right countries and the Kraków opening date, and its extra context does not contradict the key."
+ },
+ "usage": {
+  "input_tokens": 722,
+  "output_tokens": 54
+ }
+}

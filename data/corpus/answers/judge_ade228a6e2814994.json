@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer covers every fact in the key: VoltCells' lead time rose from 21 to 28 days on 1 April 2026 because of raw-material shortages, and Nordcell became a second source on 1 May 2026 with a 35-day lead time."
+ },
+ "usage": {
+  "input_tokens": 724,
+  "output_tokens": 97
+ }
+}

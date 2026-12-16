@@ -1,0 +1,17 @@
+{
+ "result": {
+  "answer": "Three warehouses store CL-21700 Li-ion cells: VoltCells' warehouse in Wrocław, Poland; VoltCells' second warehouse in Poznań, Poland (opened March 2026, now also shipping to Lyon, e.g. SH-1080); and Nordcell AB's warehouse in Västerås, Sweden (Nordcell has been a second source since May 2026). The Lyon plant also keeps a buffer stock of cells, but it is a plant, not a warehouse. Acme's Kraków warehouse (opened 1 June 2026) stores BP-500 battery packs rather than loose cells.",
+  "sources": [
+   "story",
+   "email",
+   "nordcell_agreement",
+   "voltcells_sh1080",
+   "lyon_weekly_apr",
+   "krakow_warehouse"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10641,
+  "output_tokens": 396
+ }
+}

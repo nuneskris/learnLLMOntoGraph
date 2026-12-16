@@ -1,0 +1,80 @@
+{
+  "entities": [
+    {
+      "id": "cargo_k3",
+      "name": "Cargo K3",
+      "type": "Product"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "acme_porto_plant",
+      "name": "Acme plant in Porto",
+      "type": "Plant"
+    },
+    {
+      "id": "bp_500",
+      "name": "battery pack BP-500",
+      "type": "Part"
+    },
+    {
+      "id": "fr_al7",
+      "name": "aluminium frame FR-AL7",
+      "type": "Part"
+    },
+    {
+      "id": "hm_250",
+      "name": "hub motor HM-250",
+      "type": "Part"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "acme_bikes",
+      "predicate": "manufactures",
+      "object": "cargo_k3",
+      "evidence": "The Cargo K3 is manufactured at Acme Bikes' plant in Porto."
+    },
+    {
+      "subject": "cargo_k3",
+      "predicate": "hasComponent",
+      "object": "bp_500",
+      "evidence": "The battery pack BP-500 powers the bike for the working day."
+    },
+    {
+      "subject": "cargo_k3",
+      "predicate": "hasComponent",
+      "object": "fr_al7",
+      "evidence": "The aluminium frame FR-AL7 provides a sturdy, lightweight foundation"
+    },
+    {
+      "subject": "cargo_k3",
+      "predicate": "hasComponent",
+      "object": "hm_250",
+      "evidence": "The hub motor HM-250 delivers dependable assistance on every route."
+    },
+    {
+      "subject": "acme_bikes",
+      "predicate": "operates",
+      "object": "acme_porto_plant",
+      "evidence": "Acme Bikes' plant in Porto"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "cargo_k3",
+      "property": "sku",
+      "value": "CG-K3",
+      "evidence": "the Cargo K3 (SKU CG-K3)"
+    },
+    {
+      "subject": "cargo_k3",
+      "property": "name",
+      "value": "Cargo K3",
+      "evidence": "Acme Bikes today announced the Cargo K3"
+    }
+  ]
+}

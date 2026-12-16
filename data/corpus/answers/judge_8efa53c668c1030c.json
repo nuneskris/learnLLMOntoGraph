@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer covers every fact in the key: the sole source, the SH-1042 customs hold that stopped the line, the lead time rising from 21 to 28 days, the choice of Nordcell AB in Västerås, and the rejected Korean supplier with a 90-day lead time."
+ },
+ "usage": {
+  "input_tokens": 833,
+  "output_tokens": 106
+ }
+}

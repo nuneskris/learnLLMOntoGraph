@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "correct",
+  "reason": "The answer names all six suppliers and matches each to the correct part; the only key detail it leaves out is Nordcell's May 2026 start date, which is minor."
+ },
+ "usage": {
+  "input_tokens": 809,
+  "output_tokens": 67
+ }
+}

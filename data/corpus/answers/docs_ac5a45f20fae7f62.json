@@ -1,0 +1,15 @@
+{
+ "result": {
+  "answer": "SH-1042 (20,000 CL-21700 cells from VoltCells' Wrocław warehouse) was held by German customs at the border because the dangerous-goods declaration for the lithium cells was incomplete. VoltCells sent the missing paperwork on 24 March, customs released it on 25 March 2026, and it was delivered to the Lyon plant on 27 March 2026 with all cells received. The hold stopped the Lyon assembly line for two days.",
+  "sources": [
+   "story",
+   "email",
+   "customs_release",
+   "meeting_second_source"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10649,
+  "output_tokens": 183
+ }
+}

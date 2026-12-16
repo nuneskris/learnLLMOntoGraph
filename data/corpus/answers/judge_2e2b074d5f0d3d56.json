@@ -1,0 +1,10 @@
+{
+ "result": {
+  "verdict": "incorrect",
+  "reason": "The answer says no information is available, but the key states that Velo complained about E-Bike X1 deliveries running about two weeks late in April–May 2026, which led three shops to cancel."
+ },
+ "usage": {
+  "input_tokens": 596,
+  "output_tokens": 76
+ }
+}

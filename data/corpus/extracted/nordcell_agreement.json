@@ -1,0 +1,96 @@
+{
+  "entities": [
+    {
+      "id": "nordcell",
+      "name": "Nordcell AB",
+      "type": "Supplier"
+    },
+    {
+      "id": "ag_nordcell_cells",
+      "name": "Nordcell CL-21700 cell supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "cl_21700",
+      "name": "CL-21700 cells",
+      "type": "Part"
+    },
+    {
+      "id": "nordcell_vasteras_warehouse",
+      "name": "Nordcell warehouse in Västerås",
+      "type": "Warehouse"
+    },
+    {
+      "id": "vasteras",
+      "name": "Västerås",
+      "type": "City"
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "type": "Country"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "voltcells",
+      "name": "VoltCells",
+      "type": "Supplier"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "nordcell",
+      "predicate": "hasAgreement",
+      "object": "ag_nordcell_cells",
+      "evidence": "Acme Bikes has signed a supply agreement with Nordcell AB for CL-21700 cells"
+    },
+    {
+      "subject": "ag_nordcell_cells",
+      "predicate": "coversPart",
+      "object": "cl_21700",
+      "evidence": "a supply agreement with Nordcell AB for CL-21700 cells"
+    },
+    {
+      "subject": "nordcell",
+      "predicate": "operates",
+      "object": "nordcell_vasteras_warehouse",
+      "evidence": "Nordcell operates a warehouse in Västerås, Sweden"
+    },
+    {
+      "subject": "nordcell_vasteras_warehouse",
+      "predicate": "locatedIn",
+      "object": "vasteras",
+      "evidence": "Nordcell operates a warehouse in Västerås, Sweden"
+    },
+    {
+      "subject": "vasteras",
+      "predicate": "inCountry",
+      "object": "sweden",
+      "evidence": "a warehouse in Västerås, Sweden"
+    },
+    {
+      "subject": "nordcell_vasteras_warehouse",
+      "predicate": "stores",
+      "object": "cl_21700",
+      "evidence": "where it stores 21700 cells"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "ag_nordcell_cells",
+      "property": "validFrom",
+      "value": "2026-05-01",
+      "evidence": "The agreement is valid from 1 May 2026"
+    },
+    {
+      "subject": "ag_nordcell_cells",
+      "property": "leadTimeDays",
+      "value": "35",
+      "evidence": "the agreed lead time is 35 days"
+    }
+  ]
+}

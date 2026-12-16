@@ -1,0 +1,21 @@
+{
+  "entities": [
+    {
+      "id": "ferro_frames",
+      "name": "Ferro Frames",
+      "type": "Supplier"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    },
+    {
+      "id": "fr_al7",
+      "name": "FR-AL7 frames",
+      "type": "Part"
+    }
+  ],
+  "relations": [],
+  "attributes": []
+}

@@ -1,0 +1,14 @@
+{
+ "result": {
+  "answer": "Acme Bikes runs four facilities: an assembly plant in Lyon, France (builds the E-Bike X1); a smaller plant in Porto, Portugal (builds the City C2 and, since its April 2026 launch, the Cargo K3); a central warehouse in Mâcon, France; and a new warehouse in Kraków, Poland, which opened on 1 June 2026 and is operated by Acme directly. Velo Distribution and DriveCo's plant in Shenzhen are partners, not Acme facilities.",
+  "sources": [
+   "story",
+   "krakow_warehouse",
+   "cargo_k3_launch"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1434,
+  "output_tokens": 212
+ }
+}

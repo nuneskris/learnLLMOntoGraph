@@ -1,0 +1,74 @@
+{
+  "entities": [
+    {
+      "id": "sh_1075",
+      "name": "SH-1075",
+      "type": "Shipment"
+    },
+    {
+      "id": "acme_porto_plant",
+      "name": "Acme plant in Porto",
+      "type": "Plant"
+    },
+    {
+      "id": "fr_al7",
+      "name": "aluminium frame FR-AL7",
+      "type": "Part"
+    },
+    {
+      "id": "alu_tech",
+      "name": "Alu Tech",
+      "type": "Supplier"
+    },
+    {
+      "id": "cargo_k3",
+      "name": "Cargo K3",
+      "type": "Product"
+    },
+    {
+      "id": "acme_bikes",
+      "name": "Acme Bikes",
+      "type": "Manufacturer"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "sh_1075",
+      "predicate": "shipsTo",
+      "object": "acme_porto_plant",
+      "evidence": "Shipment SH-1075 arrived at the plant today, 20 May 2026."
+    },
+    {
+      "subject": "sh_1075",
+      "predicate": "carries",
+      "object": "fr_al7",
+      "evidence": "It contained 300 FR-AL7 frames from Alu Tech"
+    },
+    {
+      "subject": "acme_porto_plant",
+      "predicate": "stores",
+      "object": "fr_al7",
+      "evidence": "We continue to keep buffer stock of FR-AL7 frames on site."
+    },
+    {
+      "subject": "acme_bikes",
+      "predicate": "operates",
+      "object": "acme_porto_plant",
+      "evidence": "From: Acme plant in Porto"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "sh_1075",
+      "property": "quantity",
+      "value": "300",
+      "evidence": "It contained 300 FR-AL7 frames from Alu Tech"
+    },
+    {
+      "subject": "sh_1075",
+      "property": "status",
+      "value": "delivered",
+      "evidence": "its status is now delivered"
+    }
+  ]
+}

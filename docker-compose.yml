@@ -1,5 +1,8 @@
-# Neo4j for the Neo4j and question-answering experiments.  Start:  docker compose up -d
-# Browser UI: http://localhost:7474   (user: neo4j / password from .env)
+# neo4j:         the small graph (2 documents) for the Neo4j and question-answering experiments
+#                Browser UI: http://localhost:7474   bolt://localhost:7687
+# neo4j-corpus:  the corpus graph (22 documents) for the GraphRAG experiment, kept separate so the
+#                earlier experiments stay reproducible.  Browser UI: http://localhost:7475   bolt://localhost:7688
+# Start both:  docker compose up -d        (user: neo4j / password from .env)
 services:
   neo4j:
     image: neo4j:5-community
@@ -13,5 +16,17 @@ services:
     volumes:
       - neo4j_data:/data
 
+  neo4j-corpus:
+    image: neo4j:5-community
+    container_name: ontograph-neo4j-corpus
+    ports:
+      - "7475:7474"   # browser
+      - "7688:7687"   # bolt (Python driver)
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-ontograph123}
+    volumes:
+      - neo4j_corpus_data:/data
+
 volumes:
   neo4j_data:
+  neo4j_corpus_data:

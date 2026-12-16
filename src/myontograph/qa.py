@@ -69,7 +69,10 @@ def _cached_parse(prompt: str, schema: type[BaseModel], system: str, effort: str
 # --------------------------------------------------------------------------------------
 # 1. What Claude knows about the graph: generated from the ontology (+ a few live values)
 # --------------------------------------------------------------------------------------
-def schema_for_llm(onto: MyOntology, driver) -> str:
+def schema_for_llm(onto: MyOntology, driver, derived_sources: bool = False,
+                   documents: dict[str, str] | None = None) -> str:
+    """derived_sources: derived relationships also carry sources/evidence (GraphRAG experiment, decision t).
+    documents: {document id: short description} for the 'sources' values (default: the two original documents)."""
     m = mapping(onto)
     lines = ["NODE LABELS (every node also carries :Entity and the labels of all its parent classes):"]
     for cls, labels in m["labels"].items():
@@ -86,7 +89,8 @@ def schema_for_llm(onto: MyOntology, driver) -> str:
         notes = []
         if p.chain:
             notes.append(f"DERIVED from {' then '.join(rel_type(c) for c in p.chain)}; has properties derived=true, "
-                         f"via (list of SupplyAgreement ids), rule")
+                         f"via (list of SupplyAgreement ids), rule"
+                         + (", and sources/evidence copied from the relationships it is derived from" if derived_sources else ""))
         if "Transitive" in p.characteristics:
             notes.append(f"transitive: use [:{rel_type(p.name)}*1..] to include indirect ones")
         if "Functional" in p.characteristics:
@@ -115,7 +119,10 @@ def schema_for_llm(onto: MyOntology, driver) -> str:
         lines.append(f"- {cls} names: {', '.join(sorted(names_by_class[cls]))}")
     statuses = run(driver, "MATCH (s:Shipment) WHERE s.status IS NOT NULL RETURN collect(DISTINCT s.status) AS v")[0]["v"]
     lines.append(f"- Shipment.status values in use: {', '.join(sorted(statuses))} (null = unknown)")
-    lines.append("- Document ids in sources: story (company overview, undated), email (supplier email, 2026-03-20)")
+    if documents:
+        lines.append("- Document ids in sources: " + "; ".join(f"{d} ({about})" for d, about in documents.items()))
+    else:
+        lines.append("- Document ids in sources: story (company overview, undated), email (supplier email, 2026-03-20)")
     return "\n".join(lines)
 
 

@@ -1,0 +1,13 @@
+{
+ "result": {
+  "answer": "The only parts quality problem in the excerpts involves Circuitra's BMS-12 boards. Shipment SH-1060 reached Lyon on 15 April 2026 with 3,000 boards, and 2% of them (60 boards) failed the electrical test at incoming inspection and were sent back to Circuitra. Circuitra delivered replacement boards in May and apologised on 15 June. Velo Distribution also complained about late E-Bike X1 deliveries in April and May, but that is a delivery delay, not a parts quality issue.",
+  "sources": [
+   "lyon_weekly_apr",
+   "circuitra_leadtime"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1405,
+  "output_tokens": 212
+ }
+}

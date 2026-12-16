@@ -1,0 +1,79 @@
+{
+  "entities": [
+    {
+      "id": "nordcell",
+      "name": "Nordcell AB",
+      "type": "Supplier"
+    },
+    {
+      "id": "vasteras",
+      "name": "Västerås",
+      "type": "City"
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "type": "Country"
+    },
+    {
+      "id": "cl_21700",
+      "name": "Li-ion cell 21700",
+      "type": "Part"
+    },
+    {
+      "id": "voltcells",
+      "name": "VoltCells Ltd",
+      "type": "Supplier"
+    },
+    {
+      "id": "ag_voltcells_cells",
+      "name": "VoltCells 21700 cell supply agreement",
+      "type": "SupplyAgreement"
+    },
+    {
+      "id": "ag_voltcells_cells_2026_04",
+      "name": "VoltCells 21700 cell supply agreement (from 1 April 2026)",
+      "type": "SupplyAgreement"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "vasteras",
+      "predicate": "inCountry",
+      "object": "sweden",
+      "evidence": "based in Västerås, Sweden"
+    },
+    {
+      "subject": "voltcells",
+      "predicate": "hasAgreement",
+      "object": "ag_voltcells_cells_2026_04",
+      "evidence": "VoltCells has raised its lead time from 21 to 28 days"
+    },
+    {
+      "subject": "ag_voltcells_cells_2026_04",
+      "predicate": "coversPart",
+      "object": "cl_21700",
+      "evidence": "VoltCells is currently our only source for these cells"
+    }
+  ],
+  "attributes": [
+    {
+      "subject": "ag_voltcells_cells",
+      "property": "leadTimeDays",
+      "value": "21",
+      "evidence": "VoltCells has raised its lead time from 21 to 28 days"
+    },
+    {
+      "subject": "ag_voltcells_cells_2026_04",
+      "property": "leadTimeDays",
+      "value": "28",
+      "evidence": "VoltCells has raised its lead time from 21 to 28 days"
+    },
+    {
+      "subject": "cl_21700",
+      "property": "sku",
+      "value": "CL-21700",
+      "evidence": "21700 Li-ion cells (CL-21700)"
+    }
+  ]
+}

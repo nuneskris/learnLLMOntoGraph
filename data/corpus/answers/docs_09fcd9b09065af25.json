@@ -1,0 +1,13 @@
+{
+ "result": {
+  "answer": "On 18 May 2026, Velo Distribution complained that E-Bike X1 deliveries to its bike shop customers arrived about two weeks late in April and May 2026. It said three bike shops cancelled their orders as a result. Velo asked Acme for compensation for the losses and for a firm June delivery plan with reliable dates. The Q2 review (26 June 2026) says Acme is working with Velo to restore reliable delivery performance.",
+  "sources": [
+   "velo_complaint",
+   "q2_review"
+  ]
+ },
+ "usage": {
+  "input_tokens": 10632,
+  "output_tokens": 171
+ }
+}

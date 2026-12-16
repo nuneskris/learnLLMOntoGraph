@@ -1,0 +1,14 @@
+{
+ "result": {
+  "answer": "Based on the excerpts, the parts that still appear to be single-sourced are the hub motors from DriveCo in Shenzhen, with a 60-day lead time that is rising from July, and the BMS boards from Circuitra in Tallinn. The 21700 cells used to come only from VoltCells, but an April 2026 purchasing letter refers to splitting volumes between two suppliers. The Q2 review also cites the cells as the model for reducing single-source risk, so they are no longer single-sourced. Frames have two suppliers: Ferro Frames, and Alu Tech since 2025.",
+  "sources": [
+   "story",
+   "nordcell_agreement",
+   "q2_review"
+  ]
+ },
+ "usage": {
+  "input_tokens": 1452,
+  "output_tokens": 419
+ }
+}
