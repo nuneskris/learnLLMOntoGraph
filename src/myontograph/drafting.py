@@ -1,4 +1,4 @@
-"""Module 2: let the LLM draft an ontology, then compare it with the hand-built one.
+"""Drafting experiment: let the LLM draft an ontology, then compare it with the hand-built one.
 
 Key idea: the LLM never writes OWL syntax. It fills a *typed structure* (Pydantic) via structured
 output, and our code turns that into Turtle. The schema constrains the LLM; the code guarantees valid OWL.
@@ -13,8 +13,8 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal as RDFLiteral, Namespace
 
-from ontograph import llm
-from ontograph.ontology import PROJECT_ROOT, Ontology
+from myontograph import llm
+from myontograph.ontology import PROJECT_ROOT, MyOntology
 
 DOMAIN_DIR = PROJECT_ROOT / "data" / "domain"
 DRAFT_DIR = PROJECT_ROOT / "data" / "drafts"
@@ -190,7 +190,7 @@ def _terms_listing(kind_items) -> str:
     return "\n".join(f"- {kind}: {name} ({detail})" for kind, name, detail in kind_items)
 
 
-def reference_terms(onto: Ontology) -> list[tuple[str, str, str]]:
+def reference_terms(onto: MyOntology) -> list[tuple[str, str, str]]:
     out = [("class", c.name, f"parent={','.join(c.parents) or '-'}") for c in onto.classes.values()]
     out += [("object property", p.name, f"{p.domain} -> {p.range}") for p in onto.object_properties]
     out += [("datatype property", p.name, f"on {p.domain}") for p in onto.datatype_properties]
@@ -204,7 +204,7 @@ def draft_terms(draft: OntologyDraft) -> list[tuple[str, str, str]]:
     return sorted(out)
 
 
-def align(draft: OntologyDraft, onto: Ontology, variant: str, force: bool = False) -> Alignment:
+def align(draft: OntologyDraft, onto: MyOntology, variant: str, force: bool = False) -> Alignment:
     """Ask Claude to match each reference term to the draft. Names differ ('Part' vs 'Component'),
     so exact string matching would badly underestimate the overlap."""
     cache = DRAFT_DIR / f"alignment_{variant}.json"
@@ -221,12 +221,12 @@ def align(draft: OntologyDraft, onto: Ontology, variant: str, force: bool = Fals
     return result
 
 
-def exact_overlap(draft: OntologyDraft, onto: Ontology) -> set[str]:
+def exact_overlap(draft: OntologyDraft, onto: MyOntology) -> set[str]:
     ref = {n.lower() for _, n, _ in reference_terms(onto)}
     return {n for _, n, _ in draft_terms(draft) if n.lower() in ref}
 
 
-def summarize(draft: OntologyDraft, onto: Ontology, alignment: Alignment) -> dict:
+def summarize(draft: OntologyDraft, onto: MyOntology, alignment: Alignment) -> dict:
     found = [m for m in alignment.matches if m.relation in ("equivalent", "draft_is_broader", "draft_is_narrower")]
     matched_draft = {m.draft_term for m in alignment.matches if m.draft_term}
     return {

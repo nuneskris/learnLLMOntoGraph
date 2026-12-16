@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (p:Product) WHERE toLower(p.name) CONTAINS toLower('E-Bike X1') OR toLower(p.sku) CONTAINS toLower('E-Bike X1') MATCH (p)-[:HAS_COMPONENT*1..]->(part:Part) MATCH (s:Supplier)-[r:SUPPLIES]->(part) RETURN s.name AS supplier, collect(DISTINCT part.name) AS parts, collect(DISTINCT coalesce(r.rule, '')) AS rules, reduce(acc = [], x IN collect(coalesce(s.sources, [])) | acc + x) AS sources ORDER BY supplier",
+  "explanation": "Finds the E-Bike X1 product, traverses its component hierarchy at any depth to collect all direct and indirect parts, then returns the suppliers that supply those parts along with the parts, the SUPPLIES derivation rules and the supplier sources."
+}

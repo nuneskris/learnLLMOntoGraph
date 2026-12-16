@@ -1,0 +1,7 @@
+{
+  "answer": "Three parts are single-sourced: Li-ion cell 21700 (CL-21700), supplied only by VoltCells Sp. z o.o.; battery management board BMS-12 (BMS-12), supplied only by Circuitra; and hub motor HM-250 (HM-250), supplied only by DriveCo. These facts come from the 'story' document, and the Li-ion cell facts also come from the 'email' document.",
+  "sources": [
+    "story",
+    "email"
+  ]
+}

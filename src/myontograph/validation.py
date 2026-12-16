@@ -1,6 +1,6 @@
-"""Module 4: closed-world validation of extracted facts with SHACL, plus provenance and conflict handling.
+"""Validation experiment: closed-world validation of extracted facts with SHACL, plus provenance and conflict handling.
 
-OWL (Module 1) answers "what else follows?"  -> open world: it INFERS, never rejects.
+OWL (the ontology experiment) answers "what else follows?"  -> open world: it INFERS, never rejects.
 SHACL (here)   answers "is this data valid?" -> closed world: it REJECTS what doesn't fit.
 We generate the SHACL rules ("shapes") from the OWL ontology, so there is still one source of truth.
 """
@@ -15,9 +15,9 @@ from rdflib import OWL, RDF, BNode, Graph, Literal, Namespace
 from rdflib.collection import Collection
 from rdflib.namespace import XSD
 
-from ontograph import llm
-from ontograph.extraction import EX, SC, _typed_literal
-from ontograph.ontology import PROJECT_ROOT, Ontology, local_name
+from myontograph import llm
+from myontograph.extraction import EX, SC, _typed_literal
+from myontograph.ontology import PROJECT_ROOT, MyOntology, local_name
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
 SHAPE = Namespace("http://example.org/shapes#")
@@ -33,14 +33,14 @@ DOCUMENTS = {
 # --------------------------------------------------------------------------------------
 # 1. OWL ontology -> SHACL shapes
 # --------------------------------------------------------------------------------------
-def disjoint_groups(onto: Ontology) -> list[list[str]]:
+def disjoint_groups(onto: MyOntology) -> list[list[str]]:
     groups = []
     for node in onto.graph.subjects(RDF.type, OWL.AllDisjointClasses):
         groups.append([local_name(m) for m in Collection(onto.graph, onto.graph.value(node, OWL.members))])
     return groups
 
 
-def shapes_from_ontology(onto: Ontology) -> Graph:
+def shapes_from_ontology(onto: MyOntology) -> Graph:
     """One small shape per rule, each with a human-readable message.
 
     domain          -> the subject of p must be an instance of the domain class   (sh:class on the node)
@@ -115,7 +115,7 @@ KIND = {
 }
 
 
-def validate(data: Graph, onto: Ontology, shapes: Graph, inference: str = "none") -> tuple[bool, list[dict]]:
+def validate(data: Graph, onto: MyOntology, shapes: Graph, inference: str = "none") -> tuple[bool, list[dict]]:
     """Validate `data` against `shapes`. The ontology is mixed in so that the class hierarchy is known
     (a Manufacturer counts as an Organization). inference="none" = pure closed world;
     inference="rdfs" first lets RDFS rules ADD facts (see the notebook for why that's a trap)."""
@@ -147,7 +147,7 @@ def print_violations(violations: list[dict]) -> None:
 # --------------------------------------------------------------------------------------
 # 3. Provenance: which document said what (and the quote)
 # --------------------------------------------------------------------------------------
-def provenance_index(extractions: dict[str, BaseModel], onto: Ontology) -> dict[tuple[str, str, str], list[dict]]:
+def provenance_index(extractions: dict[str, BaseModel], onto: MyOntology) -> dict[tuple[str, str, str], list[dict]]:
     """(entity, property, value) -> [{document, evidence}] for every extracted fact."""
     index = defaultdict(list)
     for doc, result in extractions.items():

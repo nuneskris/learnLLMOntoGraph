@@ -1,7 +1,7 @@
 """Load an OWL ontology (Turtle) and describe it as plain Python objects.
 
-Later modules build on this: the same description drives the LLM extraction
-schema (Module 3), validation (Module 4) and the OWL -> Neo4j mapping (Module 5).
+Later experiments build on this: the same description drives the LLM extraction
+schema (the extraction experiment), validation (the validation experiment) and the OWL -> Neo4j mapping (the Neo4j experiment).
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ V02_DIR = ONTOLOGY_DIR / "versions" / "v0.2"       # frozen version used by note
 
 
 @dataclass
-class OntClass:
+class MyOntClass:
     iri: URIRef
     name: str
     parents: list[str] = field(default_factory=list)
@@ -26,7 +26,7 @@ class OntClass:
 
 
 @dataclass
-class OntProperty:
+class MyOntProperty:
     iri: URIRef
     name: str
     kind: str  # "object" | "datatype"
@@ -39,17 +39,17 @@ class OntProperty:
 
 
 @dataclass
-class Ontology:
+class MyOntology:
     graph: Graph
-    classes: dict[str, OntClass]
-    properties: dict[str, OntProperty]
+    classes: dict[str, MyOntClass]
+    properties: dict[str, MyOntProperty]
 
     @property
-    def object_properties(self) -> list[OntProperty]:
+    def object_properties(self) -> list[MyOntProperty]:
         return [p for p in self.properties.values() if p.kind == "object"]
 
     @property
-    def datatype_properties(self) -> list[OntProperty]:
+    def datatype_properties(self) -> list[MyOntProperty]:
         return [p for p in self.properties.values() if p.kind == "datatype"]
 
     def ancestors(self, cls: str) -> list[str]:
@@ -68,18 +68,18 @@ def local_name(term) -> str:
     return s.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
 
 
-def load_ontology(path: str | Path = ONTOLOGY_DIR / "supply_chain.ttl") -> Ontology:
+def load_ontology(path: str | Path = ONTOLOGY_DIR / "supply_chain.ttl") -> MyOntology:
     g = Graph()
     g.parse(path, format="turtle")
 
     def comment(s) -> str:
         return str(g.value(s, RDFS.comment) or "")
 
-    classes: dict[str, OntClass] = {}
+    classes: dict[str, MyOntClass] = {}
     for c in g.subjects(RDF.type, OWL.Class):
         if not isinstance(c, URIRef):
             continue
-        classes[local_name(c)] = OntClass(
+        classes[local_name(c)] = MyOntClass(
             iri=c,
             name=local_name(c),
             parents=sorted(local_name(p) for p in g.objects(c, RDFS.subClassOf) if isinstance(p, URIRef)),
@@ -92,12 +92,12 @@ def load_ontology(path: str | Path = ONTOLOGY_DIR / "supply_chain.ttl") -> Ontol
         OWL.SymmetricProperty: "Symmetric",
         OWL.InverseFunctionalProperty: "InverseFunctional",
     }
-    properties: dict[str, OntProperty] = {}
+    properties: dict[str, MyOntProperty] = {}
     for kind, rdf_type in (("object", OWL.ObjectProperty), ("datatype", OWL.DatatypeProperty)):
         for p in g.subjects(RDF.type, rdf_type):
             dom, rng, inv = g.value(p, RDFS.domain), g.value(p, RDFS.range), g.value(p, OWL.inverseOf)
             chain_head = g.value(p, OWL.propertyChainAxiom)  # an RDF list: (p1 p2 ...)
-            properties[local_name(p)] = OntProperty(
+            properties[local_name(p)] = MyOntProperty(
                 chain=[local_name(x) for x in Collection(g, chain_head)] if chain_head else [],
                 iri=p,
                 name=local_name(p),
@@ -109,10 +109,10 @@ def load_ontology(path: str | Path = ONTOLOGY_DIR / "supply_chain.ttl") -> Ontol
                 comment=comment(p),
             )
 
-    return Ontology(graph=g, classes=classes, properties=properties)
+    return MyOntology(graph=g, classes=classes, properties=properties)
 
 
-def print_class_tree(onto: Ontology) -> None:
+def print_class_tree(onto: MyOntology) -> None:
     children: dict[str | None, list[str]] = {}
     for c in onto.classes.values():
         for parent in c.parents or [None]:

@@ -2,7 +2,7 @@
 @prefix ex:  <http://example.org/data#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# A handful of hand-written facts ("individuals") used in Module 1
+# A handful of hand-written facts ("individuals") used in the ontology experiment
 # to see what an OWL reasoner adds. Notice how little is stated:
 # no ex:Acme a sc:Organization, no suppliedBy, no indirect components.
 
@@ -27,5 +27,5 @@ ex:Lyon        a sc:Location ; sc:name "Lyon" ; sc:country "France" .
 
 # A deliberately sloppy fact: 'stores' has domain Warehouse,
 # so a reasoner will *infer* that AcmePlant is a Warehouse too.
-# (Open world: OWL infers, it does not reject. Remember this in Module 4.)
+# (Open world: OWL infers, it does not reject. Remember this in the validation experiment.)
 ex:AcmePlant   sc:stores ex:Cell .

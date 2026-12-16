@@ -5,7 +5,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  Supply Chain Ontology  (Module 1 - hand-crafted baseline)
+#  Supply Chain Ontology  (ontology experiment - hand-crafted baseline)
 #  Deliberately small: the point is the technology, not the domain.
 #################################################################
 

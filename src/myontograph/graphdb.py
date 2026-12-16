@@ -1,4 +1,4 @@
-"""Module 5: map the validated RDF graph onto a Neo4j property graph, driven by the ontology.
+"""Neo4j experiment: map the validated RDF graph onto a Neo4j property graph, driven by the ontology.
 
 Mapping rules (all derived from the OWL file, nothing hand-coded per class):
   class C                    -> labels  :Entity:C:<every ancestor of C>        (decision 2)
@@ -19,8 +19,8 @@ from collections import defaultdict
 from neo4j import GraphDatabase
 from rdflib import RDF, Graph, Literal, URIRef
 
-from ontograph.extraction import EX, SC
-from ontograph.ontology import Ontology, PROJECT_ROOT, local_name
+from myontograph.extraction import EX, SC
+from myontograph.ontology import MyOntology, PROJECT_ROOT, local_name
 
 VALIDATED_DIR = PROJECT_ROOT / "data" / "validated"
 _NAME_OK = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")  # labels/types are spliced into Cypher text, so be strict
@@ -59,7 +59,7 @@ def run(driver, cypher: str, **params) -> list[dict]:
 # --------------------------------------------------------------------------------------
 # 2. The mapping, generated from the ontology
 # --------------------------------------------------------------------------------------
-def mapping(onto: Ontology) -> dict:
+def mapping(onto: MyOntology) -> dict:
     return {
         "labels": {c: ["Entity", c, *onto.ancestors(c)] for c in sorted(onto.classes)},
         "relationships": {p.name: rel_type(p.name) for p in onto.object_properties if not p.inverse_of},
@@ -78,7 +78,7 @@ def _py(o: Literal):
     return o.toPython()  # xsd:integer -> int, xsd:date -> datetime.date (Neo4j Date), xsd:string -> str
 
 
-def to_rows(g: Graph, onto: Ontology, provenance: list[dict]) -> tuple[list[dict], list[dict]]:
+def to_rows(g: Graph, onto: MyOntology, provenance: list[dict]) -> tuple[list[dict], list[dict]]:
     """Returns (nodes, relationships) as plain dicts. Provenance is attached from provenance.json."""
     prov = {(r["entity"], r["property"], r["value"]): r["sources"] for r in provenance}
     nodes = {}
@@ -117,7 +117,7 @@ def to_rows(g: Graph, onto: Ontology, provenance: list[dict]) -> tuple[list[dict
     return list(nodes.values()), rels
 
 
-def load_validated(onto: Ontology) -> tuple[list[dict], list[dict]]:
+def load_validated(onto: MyOntology) -> tuple[list[dict], list[dict]]:
     g = Graph().parse(VALIDATED_DIR / "graph.ttl")
     provenance = json.loads((VALIDATED_DIR / "provenance.json").read_text(encoding="utf-8"))
     return to_rows(g, onto, provenance)
@@ -145,7 +145,7 @@ def rel_cypher(rtype: str) -> str:
             f"SET r.sources = row.sources, r.evidence = row.evidence")
 
 
-def write_nodes(driver, nodes: list[dict], onto: Ontology) -> dict[str, int]:
+def write_nodes(driver, nodes: list[dict], onto: MyOntology) -> dict[str, int]:
     labels = mapping(onto)["labels"]
     by_class = defaultdict(list)
     for n in nodes:
@@ -176,7 +176,7 @@ def derived_cypher(name: str, chain: list[str]) -> str:
             f"RETURN count(r) AS created")
 
 
-def write_derived(driver, onto: Ontology) -> dict[str, int]:
+def write_derived(driver, onto: MyOntology) -> dict[str, int]:
     out = {}
     for name, chain in mapping(onto)["derived"].items():
         out[rel_type(name)] = run(driver, derived_cypher(name, chain))[0]["created"]

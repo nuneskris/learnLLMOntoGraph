@@ -1,4 +1,4 @@
-"""Module 6: ask the graph questions in plain English (text-to-Cypher), safely, and evaluate it.
+"""Question-answering experiment: ask the graph questions in plain English (text-to-Cypher), safely, and evaluate it.
 
 Pipeline:  question -> 🤖 Cypher (from an ontology-generated schema) -> 🔒 read-only check
            -> 🗄️ Neo4j (read-only transaction) -> [on error: 🤖 one retry] -> 🤖 answer with sources
@@ -12,9 +12,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from ontograph import llm
-from ontograph.graphdb import mapping, rel_type, run
-from ontograph.ontology import PROJECT_ROOT, Ontology
+from myontograph import llm
+from myontograph.graphdb import mapping, rel_type, run
+from myontograph.ontology import PROJECT_ROOT, MyOntology
 
 QA_DIR = PROJECT_ROOT / "data" / "qa"
 
@@ -34,7 +34,7 @@ def _cached_parse(prompt: str, schema: type[BaseModel], system: str, effort: str
 # --------------------------------------------------------------------------------------
 # 1. What Claude knows about the graph: generated from the ontology (+ a few live values)
 # --------------------------------------------------------------------------------------
-def schema_for_llm(onto: Ontology, driver) -> str:
+def schema_for_llm(onto: MyOntology, driver) -> str:
     m = mapping(onto)
     lines = ["NODE LABELS (every node also carries :Entity and the labels of all its parent classes):"]
     for cls, labels in m["labels"].items():
@@ -189,7 +189,7 @@ def write_answer(question: str, cypher: str, rows: list[dict]) -> Answer:
 # --------------------------------------------------------------------------------------
 # 5. The whole pipeline
 # --------------------------------------------------------------------------------------
-def ask(question: str, onto: Ontology, driver, schema: str, as_of: str) -> dict:
+def ask(question: str, onto: MyOntology, driver, schema: str, as_of: str) -> dict:
     trace = {"question": question, "attempts": []}
     query = write_cypher(question, schema)
     for attempt in range(2):                                   # first try + one retry (decision s)
@@ -293,7 +293,7 @@ def judge(question: str, reference_rows: list[dict], answer: str) -> Judgement:
     return _cached_parse(prompt, Judgement, JUDGE_SYSTEM, "low", "judge")
 
 
-def evaluate(questions: dict[str, str], reference_rows: dict[str, list], onto: Ontology, driver,
+def evaluate(questions: dict[str, str], reference_rows: dict[str, list], onto: MyOntology, driver,
              schema: str, as_of: str, workers: int = 4) -> list[dict]:
     """Run every question through the pipeline and score it two ways: value recall (objective) and a Claude judge."""
     from concurrent.futures import ThreadPoolExecutor

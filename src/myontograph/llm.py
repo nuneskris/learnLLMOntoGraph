@@ -1,4 +1,4 @@
-"""Thin wrapper around the Claude API used by every module.
+"""Thin wrapper around the Claude API used by every experiment.
 
 * `ask()`   -> free text answer
 * `parse()` -> answer validated against a Pydantic model (structured output);
@@ -15,7 +15,7 @@ import anthropic
 from dotenv import load_dotenv
 from pydantic import BaseModel
 
-from ontograph.ontology import PROJECT_ROOT
+from myontograph.ontology import PROJECT_ROOT
 
 load_dotenv(PROJECT_ROOT / ".env")
 

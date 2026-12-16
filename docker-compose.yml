@@ -1,4 +1,4 @@
-# Neo4j for Modules 5+.  Start:  docker compose up -d
+# Neo4j for the Neo4j and question-answering experiments.  Start:  docker compose up -d
 # Browser UI: http://localhost:7474   (user: neo4j / password from .env)
 services:
   neo4j:

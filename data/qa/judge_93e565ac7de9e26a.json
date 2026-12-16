@@ -1,0 +1,4 @@
+{
+  "verdict": "partially_correct",
+  "reason": "The answer gets the longest lead time right (hub motor HM-250, 60 days) and the other parts' values, but it folds the frame into a single 35-day figure, leaving out that Alu Tech supplies it at 28 days."
+}

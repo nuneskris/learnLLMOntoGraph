@@ -1,0 +1,4 @@
+{
+  "cypher": "MATCH (s:Supplier) WHERE toLower(s.name) CONTAINS 'voltcells' OR any(a IN coalesce(s.aliases, []) WHERE toLower(a) CONTAINS 'voltcells') MATCH (s)-[:SUPPLIES]->(p:Part) MATCH path = (prod:Product)-[:HAS_COMPONENT*1..6]->(p) WITH s, prod, p, [r IN relationships(path) | coalesce(r.sources, [])] AS relSrcs WITH s, prod, collect(DISTINCT p.name) AS atRiskParts, reduce(acc = [], x IN collect(relSrcs) | acc + reduce(a2 = [], y IN x | a2 + y)) AS pathSources RETURN s.name AS supplier, prod.name AS product, prod.sku AS sku, atRiskParts, [src IN apoc.coll.toSet(pathSources + coalesce(prod.sources, []) + coalesce(s.sources, [])) | src] AS sources ORDER BY product",
+  "explanation": "Finds the supplier VoltCells (by name or alias), the parts it supplies, and every product that contains those parts directly or through nested sub-components, returning each at-risk product with the affected parts and the supporting document sources."
+}

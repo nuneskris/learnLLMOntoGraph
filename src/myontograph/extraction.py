@@ -1,4 +1,4 @@
-"""Module 3: ontology-guided extraction of facts from text.
+"""Extraction experiment: ontology-guided extraction of facts from text.
 
 The central idea: the extraction *form* (Pydantic schema) and the extraction *prompt* are both
 GENERATED FROM THE ONTOLOGY. Change supply_chain.ttl and the LLM's allowed vocabulary changes with it.
@@ -14,8 +14,8 @@ from typing import Literal
 from pydantic import BaseModel, Field, create_model
 from rdflib import RDF, XSD, Graph, Literal as RDFLiteral, Namespace
 
-from ontograph import llm
-from ontograph.ontology import PROJECT_ROOT, Ontology
+from myontograph import llm
+from myontograph.ontology import PROJECT_ROOT, MyOntology
 
 DOMAIN_DIR = PROJECT_ROOT / "data" / "domain"
 EXTRACT_DIR = PROJECT_ROOT / "data" / "extracted"
@@ -26,7 +26,7 @@ EX = Namespace("http://example.org/data#")
 # --------------------------------------------------------------------------------------
 # 1. Which ontology terms may the LLM use?
 # --------------------------------------------------------------------------------------
-def extraction_vocabulary(onto: Ontology) -> dict:
+def extraction_vocabulary(onto: MyOntology) -> dict:
     """Classes, relations and attributes the extractor may use, plus what we leave out and why.
 
     We extract only *base* facts. Inverse and chain-derived properties are left out: they can be
@@ -51,7 +51,7 @@ def extraction_vocabulary(onto: Ontology) -> dict:
 # --------------------------------------------------------------------------------------
 # 2. Build the extraction form (Pydantic) from the ontology
 # --------------------------------------------------------------------------------------
-def build_schema(onto: Ontology) -> type[BaseModel]:
+def build_schema(onto: MyOntology) -> type[BaseModel]:
     v = extraction_vocabulary(onto)
     ClassName = Literal[tuple(v["classes"])]        # e.g. Literal["City", "Country", ...]
     RelationName = Literal[tuple(v["relations"])]
@@ -98,7 +98,7 @@ Rules:
 - If the text contains no fact for some part of the ontology, simply extract nothing for it."""
 
 
-def describe_ontology(onto: Ontology) -> str:
+def describe_ontology(onto: MyOntology) -> str:
     """The ontology rendered as plain text for the prompt."""
     v = extraction_vocabulary(onto)
     lines = ["CLASSES (indented = subclass of the line above):"]
@@ -124,7 +124,7 @@ def describe_ontology(onto: Ontology) -> str:
     return "\n".join(lines)
 
 
-def build_prompt(text: str, onto: Ontology, known_entities: list[dict] | None = None) -> str:
+def build_prompt(text: str, onto: MyOntology, known_entities: list[dict] | None = None) -> str:
     parts = [f"<ontology>\n{describe_ontology(onto)}\n</ontology>"]
     if known_entities:
         listing = "\n".join(f"- {e['id']} ({e['type']}): {e['name']}" for e in known_entities)
@@ -144,7 +144,7 @@ def read_document(name: str) -> str:
     return (DOMAIN_DIR / name).read_text(encoding="utf-8")
 
 
-def extract(text: str, onto: Ontology, run_id: str, known_entities: list[dict] | None = None,
+def extract(text: str, onto: MyOntology, run_id: str, known_entities: list[dict] | None = None,
             force: bool = False) -> BaseModel:
     """Ask Claude to extract facts. Cached in data/extracted/<run_id>.json."""
     schema = build_schema(onto)
@@ -169,7 +169,7 @@ def _typed_literal(value: str, range_: str | None):
     return RDFLiteral(value, datatype=XSD.string)
 
 
-def to_graph(result: BaseModel, onto: Ontology) -> tuple[Graph, list[str]]:
+def to_graph(result: BaseModel, onto: MyOntology) -> tuple[Graph, list[str]]:
     """Extraction -> RDF graph. Returns the graph and a list of mechanical problems found on the way."""
     g = Graph()
     g.bind("sc", SC)
@@ -212,12 +212,12 @@ def _tokens(e: dict) -> set[str]:
     return {w for w in words if w not in _GENERIC and (len(w) >= 3 or w.isdigit())}
 
 
-def types_compatible(a: str, b: str, onto: Ontology) -> bool:
+def types_compatible(a: str, b: str, onto: MyOntology) -> bool:
     """Same class, or one is a superclass of the other (an Organization may be the same thing as a Manufacturer)."""
     return a == b or a in onto.ancestors(b) or b in onto.ancestors(a)
 
 
-def likely_duplicates(known: list[dict], new: list[dict], onto: Ontology) -> list[tuple[dict, dict]]:
+def likely_duplicates(known: list[dict], new: list[dict], onto: MyOntology) -> list[tuple[dict, dict]]:
     """Pairs (known, new) with different ids that probably denote the same thing:
     compatible types AND at least one shared distinctive word. A cheap heuristic, good enough to show the problem."""
     known_ids = {k["id"] for k in known}

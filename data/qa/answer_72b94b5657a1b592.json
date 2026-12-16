@@ -1,0 +1,7 @@
+{
+  "answer": "Five suppliers provide parts used in the E-Bike X1: Alu Tech (aluminium frame FR-AL7), Ferro Frames (aluminium frame FR-AL7), Circuitra (battery management board BMS-12), DriveCo (hub motor HM-250) and VoltCells Sp. z o.o. (Li-ion cell 21700). Each link is inferred from a supplier agreement that covers the part. All facts come from the 'story' document, and VoltCells is also supported by the 'email' document.",
+  "sources": [
+    "story",
+    "email"
+  ]
+}
