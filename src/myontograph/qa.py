@@ -19,15 +19,50 @@ from myontograph.ontology import PROJECT_ROOT, MyOntology
 QA_DIR = PROJECT_ROOT / "data" / "qa"
 
 
-def _cached_parse(prompt: str, schema: type[BaseModel], system: str, effort: str, tag: str) -> BaseModel:
+# --- logging (log=True): print every step, including exactly what is sent to and received from Claude
+def _log(title: str, body: str = "", max_lines: int | None = None) -> None:
+    print(f"\n{'═' * 4} {title}")
+    lines = body.splitlines()
+    if max_lines and len(lines) > max_lines:
+        lines = lines[:max_lines] + [f"... ({len(lines) - max_lines} more lines)"]
+    for line in lines:
+        print("   " + line)
+
+
+def _stage(title: str, in_out: str) -> None:
+    print(f"\n{'━' * 100}\n{title}\n   {in_out}\n{'━' * 100}")
+
+
+def _short_schema(prompt: str, keep: int = 6) -> str:
+    """The schema is ~55 lines and identical in every call: show its first lines only (Step 2 prints it in full)."""
+    head, sep, rest = prompt.partition("<schema>\n")
+    if not sep:
+        return prompt
+    body, _, tail = rest.partition("\n</schema>")
+    lines = body.splitlines()
+    shown = lines[:keep] + [f"... ({len(lines) - keep} more schema lines, printed in full in Step 2)"] if len(lines) > keep else lines
+    return head + sep + "\n".join(shown) + "\n</schema>" + tail
+
+
+def _cached_parse(prompt: str, schema: type[BaseModel], system: str, effort: str, tag: str,
+                  log: bool = False) -> BaseModel:
     """Claude call cached on disk by content: same prompt -> same saved answer (no cost on re-runs)."""
     key = hashlib.sha1(f"{schema.__name__}|{effort}|{system}|{prompt}".encode()).hexdigest()[:16]
     path = QA_DIR / f"{tag}_{key}.json"
-    if path.exists():
-        return schema.model_validate_json(path.read_text(encoding="utf-8"))
-    result = llm.parse(prompt, schema, system=system, effort=effort)
-    QA_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    cached = path.exists()
+    if log:
+        print(f"   (call: model={llm.MODEL}, effort={effort}, reply must fit the form {schema.__name__})")
+        _log("IN  system prompt (the rules):", system)
+        _log("IN  user message (the data, fenced in tags):", _short_schema(prompt))
+    if cached:
+        result = schema.model_validate_json(path.read_text(encoding="utf-8"))
+    else:
+        result = llm.parse(prompt, schema, system=system, effort=effort)
+        QA_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    if log:
+        where = f"saved answer reused: data/qa/{path.name}" if cached else f"answered by Claude now, saved to data/qa/{path.name}"
+        _log(f"OUT Claude's reply ({where}):", result.model_dump_json(indent=2))
     return result
 
 
@@ -134,15 +169,15 @@ def cypher_prompt(question: str, schema: str) -> str:
     return f"<schema>\n{schema}\n</schema>\n\n<question>\n{question}\n</question>"
 
 
-def write_cypher(question: str, schema: str) -> CypherQuery:
-    return _cached_parse(cypher_prompt(question, schema), CypherQuery, CYPHER_SYSTEM, "medium", "cypher")
+def write_cypher(question: str, schema: str, log: bool = False) -> CypherQuery:
+    return _cached_parse(cypher_prompt(question, schema), CypherQuery, CYPHER_SYSTEM, "medium", "cypher", log)
 
 
-def fix_cypher(question: str, schema: str, failed: str, error: str) -> CypherQuery:
+def fix_cypher(question: str, schema: str, failed: str, error: str, log: bool = False) -> CypherQuery:
     prompt = (cypher_prompt(question, schema) +
               f"\n\nYour previous query failed.\n<previous_query>\n{failed}\n</previous_query>\n"
               f"<error>\n{error}\n</error>\nWrite a corrected query.")
-    return _cached_parse(prompt, CypherQuery, CYPHER_SYSTEM, "medium", "fix")
+    return _cached_parse(prompt, CypherQuery, CYPHER_SYSTEM, "medium", "fix", log)
 
 
 # --------------------------------------------------------------------------------------
@@ -180,32 +215,50 @@ Do not add outside knowledge. If the results are empty, say the graph contains n
 Mention which documents the facts come from when the results include sources. Be concise (1-4 sentences or a short list)."""
 
 
-def write_answer(question: str, cypher: str, rows: list[dict]) -> Answer:
+def write_answer(question: str, cypher: str, rows: list[dict], log: bool = False) -> Answer:
     prompt = (f"<question>{question}</question>\n<query>\n{cypher}\n</query>\n"
               f"<results>\n{json.dumps(rows, ensure_ascii=False, indent=1)}\n</results>")
-    return _cached_parse(prompt, Answer, ANSWER_SYSTEM, "low", "answer")
+    return _cached_parse(prompt, Answer, ANSWER_SYSTEM, "low", "answer", log)
 
 
 # --------------------------------------------------------------------------------------
 # 5. The whole pipeline
 # --------------------------------------------------------------------------------------
-def ask(question: str, onto: MyOntology, driver, schema: str, as_of: str) -> dict:
+def ask(question: str, onto: MyOntology, driver, schema: str, as_of: str, log: bool = False) -> dict:
+    """The pipeline. log=True prints every step: the prompts sent to Claude, its replies, the locks, the rows."""
     trace = {"question": question, "attempts": []}
-    query = write_cypher(question, schema)
+    if log:
+        _stage("① 🤖 CLAUDE WRITES ONE CYPHER QUERY", "IN schema + question  →  OUT one Cypher query")
+    query = write_cypher(question, schema, log)
     for attempt in range(2):                                   # first try + one retry (decision s)
         step = {"cypher": query.cypher, "explanation": query.explanation}
         trace["attempts"].append(step)
-        if not looks_read_only(query.cypher):
+        ok = looks_read_only(query.cypher)
+        if log:
+            _stage("② 🔒 LOCK 1: KEYWORD CHECK", "IN the query  →  OUT pass / refuse")
+            _log("IN  the query (no CREATE, MERGE, SET, DELETE, ... allowed):", query.cypher)
+            _log(f"OUT {'passed' if ok else 'REFUSED: the query is not run'}")
+        if not ok:
             step["error"] = "refused: query contains a write keyword"
             break
         try:
+            if log:
+                _stage("③ 🗄️ NEO4J RUNS THE QUERY (LOCK 2: inside a READ transaction)", "IN query + parameters  →  OUT rows")
+                _log("IN  the same query, with parameters:", json.dumps({"asOf": as_of}))
             rows = jsonable(run_read_only(driver, query.cypher, asOf=as_of))
-            trace.update(rows=rows, answer=write_answer(question, query.cypher, rows).model_dump())
+            if log:
+                _log(f"OUT {len(rows)} row(s):", "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) or "(none)")
+                _stage("④ 🤖 CLAUDE WRITES THE ANSWER FROM THE ROWS ONLY", "IN question + query + rows  →  OUT answer + sources")
+            trace.update(rows=rows, answer=write_answer(question, query.cypher, rows, log).model_dump())
             return trace
         except Exception as e:                                 # syntax or runtime error from Neo4j
             step["error"] = f"{type(e).__name__}: {e}"[:600]
+            if log:
+                _log("Neo4j refused the query:", step["error"])
             if attempt == 0:
-                query = fix_cypher(question, schema, query.cypher, step["error"])
+                if log:
+                    _stage("①b 🤖 ONE RETRY", "IN schema + question + failed query + error  →  OUT a corrected query")
+                query = fix_cypher(question, schema, query.cypher, step["error"], log)
     trace.update(rows=None, answer={"answer": "Could not answer: the query failed.", "sources": []})
     return trace
 
@@ -286,11 +339,26 @@ correct = same facts as the reference (wording and extra helpful context are fin
 partially_correct = some reference facts missing or one wrong detail; incorrect = wrong or no answer."""
 
 
-def judge(question: str, reference_rows: list[dict], answer: str) -> Judgement:
+def judge(question: str, reference_rows: list[dict], answer: str, log: bool = False) -> Judgement:
     prompt = (f"<question>{question}</question>\n"
               f"<reference_result>\n{json.dumps(reference_rows, ensure_ascii=False, indent=1)}\n</reference_result>\n"
               f"<answer>{answer}</answer>")
-    return _cached_parse(prompt, Judgement, JUDGE_SYSTEM, "low", "judge")
+    return _cached_parse(prompt, Judgement, JUDGE_SYSTEM, "low", "judge", log)
+
+
+def score(question: str, reference_rows: list[dict], trace: dict, log: bool = False) -> dict:
+    """Score one pipeline run two ways: value recall (objective, Python) and a verdict (semantic, Claude as judge)."""
+    recall = value_recall(reference_rows, trace["rows"])
+    if log:
+        ref, got = _values(reference_rows), _values(trace["rows"])
+        _stage("⑤ 🐍 VALUE RECALL (objective)", "IN reference rows + pipeline rows  →  OUT share of reference values found")
+        _log("IN  values in the reference rows (the answer key):", ", ".join(sorted(ref)))
+        _log("IN  values in the rows the pipeline got:", ", ".join(sorted(got)) or "(none)")
+        _log(f"OUT recall = {len(ref & got)}/{len(ref)} = {recall:.2f}",
+             "missing: " + (", ".join(sorted(ref - got)) or "nothing"))
+        _stage("⑥ 🤖 CLAUDE AS JUDGE (semantic)", "IN question + reference rows + the answer  →  OUT verdict + reason")
+    verdict = judge(question, reference_rows, trace["answer"]["answer"], log)
+    return {"recall": recall, "verdict": verdict.verdict, "reason": verdict.reason, "retried": len(trace["attempts"]) > 1}
 
 
 def evaluate(questions: dict[str, str], reference_rows: dict[str, list], onto: MyOntology, driver,
@@ -300,9 +368,7 @@ def evaluate(questions: dict[str, str], reference_rows: dict[str, list], onto: M
 
     def one(cq):
         trace = ask(questions[cq], onto, driver, schema, as_of)
-        verdict = judge(questions[cq], reference_rows[cq], trace["answer"]["answer"])
-        return {"cq": cq, "trace": trace, "recall": value_recall(reference_rows[cq], trace["rows"]),
-                "verdict": verdict.verdict, "reason": verdict.reason, "retried": len(trace["attempts"]) > 1}
+        return {"cq": cq, "trace": trace, **score(questions[cq], reference_rows[cq], trace)}
 
     with ThreadPoolExecutor(workers) as pool:
         return list(pool.map(one, questions))

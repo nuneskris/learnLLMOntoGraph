@@ -1,0 +1,4 @@
+{
+  "verdict": "correct",
+  "reason": "The answer gives every part's lead time and names the hub motor at 60 days as the longest; collapsing the frame's two supplier rows into a stated maximum of 35 days is a reasonable aggregation that keeps the reference facts."
+}
